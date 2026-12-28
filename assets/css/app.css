@@ -287,6 +287,22 @@ body {
 
 /* --- User preferences ----------------------------------------------------- */
 
+/* In-site "Effects off" toggle (cc.v1.prefs.reducedEffects, set from the header by chrome.js).
+ * It damps the decorative chrome without touching OS settings; the media queries below still apply
+ * on top of it, so this can only ever remove effects, never restore them. */
+
+body.cc-reduced-effects .cc-glow::before {
+  display: none !important;
+  animation: none !important;
+}
+
+body.cc-reduced-effects *,
+body.cc-reduced-effects *::before,
+body.cc-reduced-effects *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

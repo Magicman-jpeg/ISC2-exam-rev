@@ -30,6 +30,9 @@ const ALLOWED_DIFFICULTY = ["core", "stretch"];
 const MAX_CLAIM_WORDS = 30;
 /* docs/EXAM-DAY-ADDENDUM.md R1: the BEST / MOST / FIRST drill ships with at least this many items. */
 const MIN_MANAGERS_ANSWER_ITEMS = 25;
+/* plan.md A1 floor: every domain must stay drillable and the bank must fill a weighted mock draw. */
+const MIN_ITEMS_PER_DOMAIN = 30;
+const MIN_TOTAL_ITEMS = 150;
 
 const violations = [];
 
@@ -231,6 +234,22 @@ function main() {
       }
       if (Array.isArray(item?.tags) && item.tags.includes("managers-answer")) managersAnswer += 1;
     });
+  }
+
+  /* The per-domain floor and the total floor are enforced, not merely reported: deleting most of a
+   * domain used to leave tools/check.sh green. */
+  let bankTotal = 0;
+  for (const n of [1, 2, 3, 4, 5]) {
+    bankTotal += perDomain[n];
+    if (perDomain[n] < MIN_ITEMS_PER_DOMAIN) {
+      fail(
+        `domain ${n}`,
+        `has only ${perDomain[n]} items; every domain needs at least ${MIN_ITEMS_PER_DOMAIN} (data/questions/d${n}.js)`
+      );
+    }
+  }
+  if (bankTotal < MIN_TOTAL_ITEMS) {
+    fail("bank", `has only ${bankTotal} items in total; at least ${MIN_TOTAL_ITEMS} are required`);
   }
 
   if (managersAnswer < MIN_MANAGERS_ANSWER_ITEMS) {

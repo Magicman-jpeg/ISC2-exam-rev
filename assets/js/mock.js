@@ -256,9 +256,21 @@
 
   /* --- Scoring ------------------------------------------------------------ */
 
+  /** Did the candidate actually reach this item and choose an option? */
+  function isAnswered(item) {
+    return Object.prototype.hasOwnProperty.call(state.answers, item.id);
+  }
+
   /**
    * Score the current paper. Returns the raw counts, the scaled /1000 score (the raw fraction
    * mapped linearly onto the scale), the pass verdict and a per-domain correct/total breakdown.
+   *
+   * Two kinds of not-correct, kept deliberately separate (review finding 1):
+   *   - MISSED: the candidate reached the item, chose an option and was wrong.
+   *   - UNREACHED: the clock ran out (or the paper was submitted early) before the item was seen.
+   * Both count against the 700/1000 scaled score, exactly as a real paper would score them, so
+   * `total` stays the length of the whole form. Only `missed` feeds the review queue and the
+   * per-domain progress counters; see submit().
    */
   function score() {
     var byDomain = {};
@@ -266,16 +278,20 @@
 
     var correct = 0;
     var missed = [];
+    var unreached = [];
 
     state.items.forEach(function (item) {
-      var chosen = state.answers[item.id];
-      var isCorrect = chosen === item.answer;
+      var answered = isAnswered(item);
+      var chosen = answered ? state.answers[item.id] : null;
+      var isCorrect = answered && chosen === item.answer;
       byDomain[item.domain].total += 1;
       if (isCorrect) {
         byDomain[item.domain].correct += 1;
         correct += 1;
+      } else if (answered) {
+        missed.push({ item: item, chosen: chosen });
       } else {
-        missed.push({ item: item, chosen: chosen || null });
+        unreached.push(item);
       }
     });
 
@@ -285,10 +301,12 @@
     return {
       correct: correct,
       total: total,
+      answered: Object.keys(state.answers).length,
       scaled: scaled,
       passed: scaled >= PASS_SCORE,
       byDomain: byDomain,
-      missed: missed
+      missed: missed,
+      unreached: unreached
     };
   }
 
@@ -300,9 +318,24 @@
 
     var result = score();
 
-    /* Feed progress and the missed set, so the review queue picks every miss up. */
+    /*
+     * Feed progress and the missed set with the items the candidate ACTUALLY ANSWERED only.
+     * An unreached item is not a mistake: recording it would put a question the candidate has
+     * never seen into the review queue and add a phantom wrong answer to the per-domain counters,
+     * so "Review mistakes (N)" would stop meaning "what you got wrong". The scaled score above
+     * still counts those items as not-correct.
+     *
+     * Hearts are deliberately not touched in mock mode: a mock is a full paper that must run to
+     * its own end, so a run of wrong answers may not shorten it. progress.js keeps hearts as a
+     * lesson-level signal; { hearts: false } opts this paper out of them.
+     */
     state.items.forEach(function (item) {
-      CC_STORE.recordAnswer(item, state.answers[item.id] === item.answer);
+      if (!isAnswered(item)) return;
+      var isCorrect = state.answers[item.id] === item.answer;
+      CC_STORE.recordAnswer(item, isCorrect);
+      if (global.CC_PROGRESS && typeof global.CC_PROGRESS.recordAnswer === "function") {
+        global.CC_PROGRESS.recordAnswer(item, isCorrect, { hearts: false });
+      }
     });
 
     renderResult(result, auto);
@@ -406,7 +439,6 @@
           escapeHTML(item.id) +
           " \u00b7 Objective " +
           escapeHTML(item.objectiveRef) +
-          (entry.chosen ? "" : " \u00b7 left blank") +
           "</p>" +
           '<h4 class="cc-stem font-semibold mt-1 mb-2">' +
           escapeHTML(item.stem) +
@@ -464,7 +496,18 @@
       '<h3 class="text-lg font-semibold">Everything you missed</h3>' +
       '<p class="text-sm" style="color:var(--cc-text-muted)">All ' +
       result.missed.length +
-      " added to your review queue, with every option explained.</p>" +
+      " answered wrongly, added to your review queue with every option explained." +
+      (result.unreached.length > 0
+        ? " The " +
+          result.unreached.length +
+          " question" +
+          (result.unreached.length === 1 ? "" : "s") +
+          " you never reached scored as not-correct on the " +
+          MAX_SCORE +
+          "-point scale above, but are not treated as mistakes: they stay out of your review queue " +
+          "and out of your per-domain progress."
+        : "") +
+      "</p>" +
       "</div>" +
       '<ul class="list-none p-0 space-y-3 mt-3">' +
       missedHTML(result.missed) +
@@ -532,5 +575,14 @@
     document.addEventListener("keydown", onKeyDown);
   }
 
-  global.CC_MOCK = { init: init, start: start, score: score, submit: submit, WEIGHTS: WEIGHTS };
+  /* `state` is exposed so tools/smoke.mjs can seat a part-finished paper and submit it. */
+  global.CC_MOCK = {
+    init: init,
+    start: start,
+    score: score,
+    submit: submit,
+    isAnswered: isAnswered,
+    state: state,
+    WEIGHTS: WEIGHTS
+  };
 })(window);

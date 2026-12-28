@@ -50,10 +50,62 @@
       '<nav class="cc-nav flex flex-wrap items-center gap-1 text-sm" aria-label="Main">' +
       links +
       "</nav>" +
-      '<div class="ml-auto" id="cc-sound-mount"></div>' +
+      '<div class="ml-auto flex items-center gap-2">' +
+      '<div id="cc-effects-mount"></div>' +
+      '<div id="cc-sound-mount"></div>' +
+      "</div>" +
       "</div>" +
       "</header>"
     );
+  }
+
+  /* --- Reduced effects ---------------------------------------------------
+   * cc.v1.prefs.reducedEffects is the in-site way to damp the decorative glow without changing OS
+   * settings. It is additive to the prefers-reduced-motion and prefers-reduced-transparency media
+   * queries in app.css, never a way to switch those off: the body class only ever removes effects.
+   */
+
+  function effectsReduced() {
+    return !!(global.CC_STORE && global.CC_STORE.get("prefs").reducedEffects);
+  }
+
+  /** Put (or remove) the body class the CSS gates decorative effects on. */
+  function applyEffectsPreference() {
+    if (!document.body) return;
+    if (effectsReduced()) {
+      document.body.classList.add("cc-reduced-effects");
+    } else {
+      document.body.classList.remove("cc-reduced-effects");
+    }
+  }
+
+  function renderEffectsToggle() {
+    var mount = document.getElementById("cc-effects-mount");
+    if (!mount) return;
+    var reduced = effectsReduced();
+
+    mount.innerHTML =
+      '<button type="button" class="cc-btn cc-btn--ghost text-sm" id="cc-effects-toggle"' +
+      ' aria-pressed="' + String(reduced) + '">' +
+      '<span aria-hidden="true">' + (reduced ? "\u25cb" : "\u2728") + "</span> " +
+      "Effects " + (reduced ? "off" : "on") +
+      "</button>";
+
+    var button = document.getElementById("cc-effects-toggle");
+    if (button) {
+      button.addEventListener("click", function () {
+        if (global.CC_STORE) {
+          global.CC_STORE.update("prefs", function (current) {
+            current.reducedEffects = !effectsReduced();
+            return current;
+          });
+        }
+        applyEffectsPreference();
+        renderEffectsToggle();
+        var again = document.getElementById("cc-effects-toggle");
+        if (again) again.focus();
+      });
+    }
   }
 
   /**
@@ -68,6 +120,8 @@
       document.body.insertBefore(mount, document.body.firstChild);
     }
     mount.innerHTML = bannerHTML() + headerHTML(currentPage());
+    applyEffectsPreference();
+    renderEffectsToggle();
     return mount;
   }
 
@@ -201,6 +255,8 @@
   }
 
   global.renderChrome = renderChrome;
+  global.renderEffectsToggle = renderEffectsToggle;
+  global.applyEffectsPreference = applyEffectsPreference;
   global.renderDomainList = renderDomainList;
   global.renderSources = renderSources;
   global.renderUncertainSubtopics = renderUncertainSubtopics;

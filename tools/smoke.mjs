@@ -228,6 +228,145 @@ if (!readFileSync(join(ROOT, "assets/js/selfcheck.js"), "utf8").includes("HEAVIE
 }
 ok(`self-check: ${bulletCount} objective bullets to rate, heaviest domains highlighted`);
 
+/* --- 8. A mock that ran out of time records only what was answered ---------------------------- */
+
+/* The failure this pins down: a paper that times out at question 90 used to push all 125 items into
+ * the review queue and the per-domain counters, so 35 questions the candidate never saw counted as
+ * mistakes. Unreached items must still score as not-correct on the 1000-point scale. mock.js is a
+ * browser IIFE, so it runs here against a minimal document stub and its own storage backing. */
+
+const stubEl = {
+  innerHTML: "",
+  textContent: "",
+  className: "",
+  querySelector: () => stubEl,
+  querySelectorAll: () => [],
+  addEventListener: () => {},
+  setAttribute: () => {},
+  getAttribute: () => null,
+  focus: () => {}
+};
+const stubDocument = { getElementById: () => stubEl, addEventListener: () => {} };
+
+const mockBacking = new Map();
+const mockStoreWindow = {
+  localStorage: {
+    getItem: (k) => (mockBacking.has(k) ? mockBacking.get(k) : null),
+    setItem: (k, v) => mockBacking.set(k, String(v)),
+    removeItem: (k) => mockBacking.delete(k)
+  }
+};
+const mockStore = new Function("window", `${storageSrc}\n;return CC_STORE;`)(mockStoreWindow);
+
+const progressWindow = { CC_STORE: mockStore, CC_OUTLINE, CC_BANK };
+const progressSrc = readFileSync(join(ROOT, "assets/js/progress.js"), "utf8");
+const CC_PROGRESS = new Function(
+  "window",
+  "document",
+  `${progressSrc}\n;return CC_PROGRESS;`
+)(progressWindow, stubDocument);
+
+const mockWindow = {
+  location: { search: "", pathname: "/mock.html" },
+  CC_OUTLINE,
+  CC_BANK,
+  CC_PROGRESS,
+  setInterval: () => 0,
+  clearInterval: () => {}
+};
+const CC_MOCK = new Function(
+  "window",
+  "document",
+  "CC_BANK",
+  "CC_STORE",
+  `${mockSrc}\n;return window.CC_MOCK;`
+)(mockWindow, stubDocument, CC_BANK, mockStore);
+
+CC_MOCK.init();
+
+const form = CC_BANK.sample(WEIGHTS, 125);
+const REACHED = 90;
+const expectedWrong = [];
+
+CC_MOCK.state.items = form;
+CC_MOCK.state.answers = {};
+CC_MOCK.state.index = 0;
+CC_MOCK.state.phase = "running";
+CC_MOCK.state.endsAt = Date.now() + 1000;
+
+form.slice(0, REACHED).forEach((item, i) => {
+  const wrong = item.options.find((o) => o.key !== item.answer);
+  const key = i % 3 === 0 ? wrong.key : item.answer;
+  CC_MOCK.state.answers[item.id] = key;
+  if (key !== item.answer) expectedWrong.push(item.id);
+});
+
+const unreachedIds = form.slice(REACHED).map((item) => item.id);
+const mockResult = CC_MOCK.score();
+CC_MOCK.submit(true);
+
+if (mockResult.total !== form.length) {
+  fail("mock timeout", `scored ${mockResult.total} items, not the whole ${form.length}-item form`);
+}
+if (mockResult.answered !== REACHED) fail("mock timeout", `counted ${mockResult.answered} answered, not ${REACHED}`);
+if (mockResult.unreached.length !== form.length - REACHED) {
+  fail("mock timeout", `counted ${mockResult.unreached.length} unreached items, not ${form.length - REACHED}`);
+}
+if (mockResult.missed.length !== expectedWrong.length) {
+  fail("mock timeout", `listed ${mockResult.missed.length} missed items, not the ${expectedWrong.length} answered wrongly`);
+}
+
+/* The scale: unreached items are not-correct, so the score is out of the full form. */
+const expectedScaled = Math.round(((REACHED - expectedWrong.length) / form.length) * 1000);
+if (mockResult.scaled !== expectedScaled) {
+  fail("mock timeout", `scaled score ${mockResult.scaled} does not treat unreached items as not-correct (expected ${expectedScaled})`);
+}
+
+/* The review queue: answered-and-wrong only. */
+const queued = mockStore.missedIds().slice().sort();
+const expectedQueue = expectedWrong.slice().sort();
+if (queued.join(",") !== expectedQueue.join(",")) {
+  const strays = queued.filter((id) => !expectedWrong.includes(id));
+  fail(
+    "mock timeout",
+    `the review queue holds ${queued.length} ids, expected ${expectedQueue.length}` +
+      (strays.length ? `; ${strays.length} were never answered, e.g. ${strays[0]}` : "")
+  );
+}
+
+/* The progress counters: one entry per answered item, nothing for an unreached one. */
+const mockProgress = mockStore.get("progress");
+const recordedIds = Object.keys(mockProgress.items || {});
+if (recordedIds.length !== REACHED) {
+  fail("mock timeout", `per-item progress holds ${recordedIds.length} items, not the ${REACHED} answered`);
+}
+for (const id of unreachedIds) {
+  if (mockProgress.items[id]) {
+    fail("mock timeout", `${id} was never reached but has a progress entry`);
+    break;
+  }
+}
+const answeredPerDomain = [1, 2, 3, 4, 5].reduce(
+  (sum, n) => sum + ((mockProgress.domains || {})[String(n)] || { answered: 0 }).answered,
+  0
+);
+if (answeredPerDomain !== REACHED) {
+  fail("mock timeout", `per-domain counters total ${answeredPerDomain} answers, not the ${REACHED} answered`);
+}
+
+/* Hearts stay out of mock mode, so a paper cannot be shortened or coloured by a run of misses. */
+if (CC_PROGRESS.state().hearts !== CC_PROGRESS.MAX_HEARTS) {
+  fail("mock timeout", `a mock spent hearts (${CC_PROGRESS.state().hearts} left); a full paper must not touch them`);
+}
+if (CC_PROGRESS.state().xp <= 0) {
+  fail("mock timeout", "a mock awarded no XP, so progress.js is not wired into the paper");
+}
+ok(
+  `mock timed out at ${REACHED} of ${form.length}: ${expectedWrong.length} wrong answers queued for review, ` +
+    `${form.length - REACHED} unreached items excluded from the queue and the counters but scored as not-correct ` +
+    `(${mockResult.scaled}/1000), hearts untouched`
+);
+
 /* --- Report ------------------------------------------------------------------------------------ */
 
 for (const note of notes) console.log(`ok  ${note}`);
