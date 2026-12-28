@@ -201,7 +201,7 @@ var CC_EXPLAINERS = (function (global) {
       );
     }
     if (count === 0) {
-      return '<span class="cc-tag">No practice questions yet</span>';
+      return '<span class="cc-meta">No practice questions yet</span>';
     }
     return (
       '<a class="cc-btn" href="quiz.html?objective=' +
@@ -257,7 +257,7 @@ var CC_EXPLAINERS = (function (global) {
       "whole domain, marked the same way as practice, with every option explained.</p>" +
       '<div class="mt-3 flex flex-wrap gap-2 items-center">' +
       (count === 0
-        ? '<span class="cc-tag">No questions in this domain yet</span>'
+        ? '<span class="cc-meta">No questions in this domain yet</span>'
         : '<a class="cc-btn" href="quiz.html?domain=' +
           domain.number +
           '&amp;mode=checkpoint">Start the domain ' +

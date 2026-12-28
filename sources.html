@@ -18,7 +18,7 @@
 <a class="cc-skip-link" href="#main">Skip to main content</a>
 <div id="cc-chrome"></div>
 
-<main id="main" class="max-w-5xl mx-auto px-4 py-6">
+<main id="main" class="max-w-5xl mx-auto px-4 py-6 cc-enter">
   <h1 class="cc-title mb-1">Sources and freshness</h1>
   <p class="mb-5" style="color:var(--cc-text-muted)">
     The ISC2 CC exam outline changed on <strong>1 September 2026</strong>: a new Security Governance
@@ -108,15 +108,18 @@
   </div>
 </main>
 
-<script src="data/outline.js"></script>
-<script src="data/sources.js"></script>
-<script src="assets/js/chrome.js"></script>
-<script src="assets/js/sound.js"></script>
+<script src="data/outline.js" defer></script>
+<script src="data/sources.js" defer></script>
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/chrome.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
 <script>
-  renderChrome();
-  CC_SOUND.mount();
-  renderUncertainSubtopics();
-  renderSources();
+  document.addEventListener("DOMContentLoaded", function () {
+    renderChrome();
+    CC_SOUND.mount();
+    renderUncertainSubtopics();
+    renderSources();
+  });
 </script>
 </body>
 </html>

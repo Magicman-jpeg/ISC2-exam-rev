@@ -191,7 +191,7 @@ var CC_PROGRESS = (function (global) {
     if (!mount) return;
     var s = state();
 
-    mount.className = "cc-card cc-glow p-3 flex flex-wrap gap-x-6 gap-y-1 items-center text-sm";
+    mount.className = "cc-card p-3 flex flex-wrap gap-x-6 gap-y-1 items-center text-sm";
     mount.innerHTML =
       '<p><span class="cc-meta font-semibold" style="color:var(--cc-text)">' + s.xp + " XP</span> earned</p>" +
       '<p><span class="cc-meta font-semibold" style="color:var(--cc-text)">' + s.days + "</span> day" + (s.days === 1 ? "" : "s") +
@@ -253,7 +253,7 @@ var CC_PROGRESS = (function (global) {
         : "Questions you answered wrongly. A question leaves this queue only after you answer it correctly twice in a row.") +
       "</p>" +
       (count === 0
-        ? '<span class="cc-tag">Empty queue</span>'
+        ? '<span class="cc-meta">Empty queue</span>'
         : '<a class="cc-btn" href="quiz.html?mode=missed">Review these ' + count + " now</a>") +
       "</div>";
   }

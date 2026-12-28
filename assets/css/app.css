@@ -100,6 +100,7 @@
   --cc-focus: #0a0a0a;
   --cc-btn-lip: #404040;
   --cc-shadow-card: 0 8px 22px -14px rgb(0 0 0 / 0.25);
+  --cc-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.5' cy='4.5' r='1' fill='%230a0a0a' fill-opacity='0.9'/%3E%3C/svg%3E");
 
   --cc-font-sans: "Geist", system-ui, sans-serif;
   --cc-font-mono: "Geist Mono", ui-monospace, monospace;
@@ -146,6 +147,7 @@
   --cc-focus: #f4f4f5;
   --cc-btn-lip: #8a8a92;
   --cc-shadow-card: 0 1px 0 rgb(0 0 0 / 0.4);
+  --cc-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.5' cy='4.5' r='1' fill='%23f4f4f5' fill-opacity='0.42'/%3E%3C/svg%3E");
 }
 
 /* --- Tokens: dark, following the OS (keep identical to the explicit block above) --- */
@@ -184,6 +186,7 @@
     --cc-focus: #f4f4f5;
     --cc-btn-lip: #8a8a92;
     --cc-shadow-card: 0 1px 0 rgb(0 0 0 / 0.4);
+    --cc-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.5' cy='4.5' r='1' fill='%23f4f4f5' fill-opacity='0.42'/%3E%3C/svg%3E");
   }
 }
 
@@ -364,27 +367,280 @@ main a:hover,
 
 /* --- Chrome ------------------------------------------------------------- */
 
-.cc-header {
-  background: var(--cc-bg);
-  border-bottom: 1px solid var(--cc-border);
+/* #cc-chrome is only a mount point. Without a box of its own, the sticky top bar sticks to the
+ * page instead of to this wrapper. */
+#cc-chrome {
+  display: contents;
 }
 
-.cc-nav a {
+.cc-brand {
+  font-family: var(--cc-font-pixel);
+  font-size: 1.125rem;
+  line-height: 1.2;
   color: var(--cc-text);
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
   text-decoration: none;
 }
 
-.cc-nav a:hover {
-  background: var(--cc-surface-raised);
-  text-decoration: underline;
+.cc-icon {
+  flex: 0 0 auto;
 }
 
-.cc-nav a[aria-current="page"] {
-  background: var(--cc-accent);
-  color: var(--cc-accent-ink);
+.cc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Below 1024px: sticky top bar, about 90% opaque with a blur behind it. */
+.cc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--cc-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-topbar-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* 1024px and up: fixed 14rem sidebar; body padding moves the content clear of it. */
+.cc-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  width: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+  background: var(--cc-bg);
+  border-right: 1px solid var(--cc-border);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cc-sidebar .cc-brand {
+  padding: 0 0.5rem;
+}
+
+.cc-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.cc-nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  color: var(--cc-text-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.cc-nav-list a:hover {
+  color: var(--cc-text);
+  background: var(--cc-surface-raised);
+}
+
+.cc-nav-list a[aria-current="page"] {
+  color: var(--cc-text);
   font-weight: 600;
+}
+
+.cc-prefs-slot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--cc-border);
+}
+
+.cc-sidebar .cc-prefs-slot {
+  margin-top: auto;
+}
+
+.cc-prefs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.cc-theme-toggle {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.cc-theme-toggle legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--cc-text-muted);
+}
+
+.cc-theme-toggle label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 0.75rem;
+  cursor: pointer;
+}
+
+/* Below 1024px the menu is a native modal <dialog>, full viewport. Escape closes it natively. */
+.cc-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cc-menu::backdrop {
+  background: color-mix(in srgb, var(--cc-ink, #0a0a0a) 30%, transparent);
+}
+
+html:has(.cc-menu[open]) {
+  overflow: hidden;
+}
+
+.cc-menu-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 0.5rem 1rem 1.5rem;
+}
+
+.cc-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+}
+
+.cc-menu .cc-nav-list a {
+  font-size: 1.0625rem;
+  padding: 0.6rem 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-left: 14rem;
+  }
+
+  .cc-topbar {
+    display: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .cc-sidebar {
+    display: none;
+  }
+}
+
+/* --- Footer and privacy note ------------------------------------------------ */
+
+.cc-footer {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--cc-border);
+  color: var(--cc-text-muted);
+}
+
+.cc-privacy summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--cc-text);
+}
+
+/* --- Page header and the one halftone accent (index.html only) ------------- */
+
+@media (min-width: 640px) {
+  .cc-page-head {
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .cc-page-head > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* Decorative dots in their own column, never behind text: an SVG dot tile, not a gradient. */
+.cc-halftone {
+  flex: 0 0 12rem;
+  min-height: 10rem;
+  background-image: var(--cc-halftone);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+  mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+  pointer-events: none;
+}
+
+@media (max-width: 639.98px) {
+  .cc-halftone {
+    display: none;
+  }
+}
+
+/* --- Entrance stagger (index, exam, selfcheck and sources only) ------------
+ * Content is fully visible by default; the animation only runs from an offset, so with
+ * animations off (Effects off, reduced motion) everything simply shows. */
+
+@keyframes cc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.cc-enter > * {
+  animation: cc-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 330ms;
+}
+
+.cc-enter > :nth-child(1) {
+  animation-delay: 50ms;
+}
+
+.cc-enter > :nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.cc-enter > :nth-child(3) {
+  animation-delay: 190ms;
+}
+
+.cc-enter > :nth-child(4) {
+  animation-delay: 260ms;
 }
 
 /* Pills carry meaning (domain, new-in-2026, provenance); the text label always says what it is,
@@ -585,6 +841,16 @@ body.cc-reduced-effects *::after {
   transition: none !important;
 }
 
+body.cc-reduced-effects .cc-topbar {
+  background: var(--cc-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.cc-reduced-effects .cc-halftone {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -594,16 +860,30 @@ body.cc-reduced-effects *::after {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* No waiting out the stagger delays with the content hidden. */
+  .cc-enter > * {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .cc-card,
   .cc-stem,
   .cc-option,
-  .cc-explanation,
-  .cc-header {
+  .cc-explanation {
     background: var(--cc-surface) !important;
     backdrop-filter: none !important;
     opacity: 1 !important;
+  }
+
+  .cc-topbar {
+    background: var(--cc-bg) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .cc-halftone {
+    display: none;
   }
 }

@@ -260,7 +260,7 @@ var CC_SCHEDULE = (function (global) {
     if (!mount) return;
     var left = remaining();
 
-    mount.className = "cc-card cc-glow p-4";
+    mount.className = "cc-card p-4";
     mount.innerHTML =
       '<h2 class="text-lg font-semibold">Exam: 30 December 2026, 09:00</h2>' +
       '<p class="text-2xl font-bold mt-1" role="timer" aria-live="off">' +

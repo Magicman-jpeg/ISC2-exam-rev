@@ -19,7 +19,7 @@
 <a class="cc-skip-link" href="#main">Skip to main content</a>
 <div id="cc-chrome"></div>
 
-<main id="main" class="max-w-3xl mx-auto px-4 py-6">
+<main id="main" class="max-w-3xl mx-auto px-4 py-6 cc-enter">
   <h1 class="cc-title mb-1">One sentence per bullet</h1>
   <p class="mb-4" style="color:var(--cc-text-muted)">
     Every bullet of the objective list, one at a time. Read it, say the explanation out loud in a
@@ -45,14 +45,17 @@
   <div id="cc-selfcheck"></div>
 </main>
 
-<script src="data/outline.js"></script>
-<script src="assets/js/chrome.js"></script>
-<script src="assets/js/sound.js"></script>
-<script src="assets/js/selfcheck.js"></script>
+<script src="data/outline.js" defer></script>
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/chrome.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/selfcheck.js" defer></script>
 <script>
-  renderChrome();
-  CC_SOUND.mount();
-  CC_SELFCHECK.start();
+  document.addEventListener("DOMContentLoaded", function () {
+    renderChrome();
+    CC_SOUND.mount();
+    CC_SELFCHECK.start();
+  });
 </script>
 </body>
 </html>

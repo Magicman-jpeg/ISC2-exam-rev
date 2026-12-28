@@ -1,5 +1,5 @@
 /*
- * assets/js/chrome.js — the shared page chrome: staleness banner + header nav.
+ * assets/js/chrome.js — the shared page chrome: staleness banner, navigation and footer.
  *
  * Every page calls renderChrome() once. The banner is rendered first, in the normal document
  * flow above the page heading, so keyboard users reach it and screen readers read it in order.
@@ -37,32 +37,176 @@
     );
   }
 
-  function headerHTML(page) {
-    var links = NAV.map(function (item) {
-      var current = item.href === page ? ' aria-current="page"' : "";
-      return '<a href="' + item.href + '"' + current + ">" + item.label + "</a>";
-    }).join("");
+  function icon(n) {
+    return (global.CC_ICONS && global.CC_ICONS[n]) || "";
+  }
 
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  /* The sidebar shows at this width and up; below it the top bar and the menu dialog take over. */
+  var DESKTOP = "(min-width: 1024px)";
+
+  function navListHTML(page) {
     return (
-      '<header class="cc-header">' +
-      '<div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">' +
-      '<a href="index.html" class="font-bold tracking-tight text-lg">CC Revision</a>' +
-      '<nav class="cc-nav flex flex-wrap items-center gap-1 text-sm" aria-label="Main">' +
-      links +
-      "</nav>" +
-      '<div class="ml-auto flex items-center gap-2">' +
-      '<div id="cc-effects-mount"></div>' +
-      '<div id="cc-sound-mount"></div>' +
-      "</div>" +
-      "</div>" +
-      "</header>"
+      '<ul class="cc-nav-list">' +
+      NAV.map(function (item) {
+        var current = item.href === page;
+        return (
+          '<li><a href="' + item.href + '"' + (current ? ' aria-current="page"' : "") + ">" +
+          (current ? '<span class="cc-nav-arrow" aria-hidden="true">\u2192</span>' : "") +
+          item.label +
+          "</a></li>"
+        );
+      }).join("") +
+      "</ul>"
     );
   }
 
+  /**
+   * Below 1024px: a sticky top bar with the brand and a Menu button that opens a native <dialog>.
+   * At 1024px and up: a fixed 14rem sidebar. One #cc-prefs block (theme, effects, sound) moves
+   * between the sidebar and the dialog, so its ids stay unique.
+   */
+  function headerHTML(page) {
+    var links = navListHTML(page);
+
+    return (
+      '<header class="cc-topbar">' +
+      '<div class="cc-topbar-inner">' +
+      '<a href="index.html" class="cc-brand">CC Revision</a>' +
+      '<button type="button" class="cc-btn cc-btn--ghost text-sm cc-icon-btn" id="cc-menu-button"' +
+      ' aria-haspopup="dialog" aria-controls="cc-menu">' +
+      icon("menu") + "Menu</button>" +
+      "</div>" +
+      "</header>" +
+      '<nav class="cc-sidebar cc-nav" aria-label="Main">' +
+      '<a href="index.html" class="cc-brand">CC Revision</a>' +
+      links +
+      '<div id="cc-prefs-slot-side" class="cc-prefs-slot"></div>' +
+      "</nav>" +
+      '<dialog id="cc-menu" class="cc-menu" aria-label="Menu">' +
+      '<div class="cc-menu-inner">' +
+      '<div class="cc-menu-head">' +
+      '<a href="index.html" class="cc-brand">CC Revision</a>' +
+      '<button type="button" class="cc-btn cc-btn--ghost text-sm cc-icon-btn" id="cc-menu-close" autofocus>' +
+      icon("close") + "Close</button>" +
+      "</div>" +
+      '<nav class="cc-nav" aria-label="Main menu">' + links + "</nav>" +
+      '<div id="cc-prefs-slot-menu" class="cc-prefs-slot"></div>' +
+      "</div>" +
+      "</dialog>" +
+      '<div id="cc-prefs" class="cc-prefs">' +
+      '<div id="cc-theme-mount"></div>' +
+      '<div id="cc-effects-mount"></div>' +
+      '<div id="cc-sound-mount"></div>' +
+      "</div>"
+    );
+  }
+
+  function isDesktop() {
+    return !!(global.matchMedia && global.matchMedia(DESKTOP).matches);
+  }
+
+  /** Move the single prefs block into whichever navigation is visible at this width. */
+  function placePrefs() {
+    var prefs = byId("cc-prefs");
+    var slot = byId(isDesktop() ? "cc-prefs-slot-side" : "cc-prefs-slot-menu");
+    if (prefs && slot && prefs.parentNode !== slot) slot.appendChild(prefs);
+  }
+
+  var viewportWatched = false;
+
+  function watchViewport() {
+    if (viewportWatched || !global.matchMedia) return;
+    var query = global.matchMedia(DESKTOP);
+    var onChange = function () {
+      var menu = byId("cc-menu");
+      if (query.matches && menu && menu.open && typeof menu.close === "function") menu.close();
+      placePrefs();
+    };
+    if (typeof query.addEventListener === "function") {
+      query.addEventListener("change", onChange);
+    } else if (typeof query.addListener === "function") {
+      query.addListener(onChange);
+    }
+    viewportWatched = true;
+  }
+
+  /* Native <dialog>: Escape closes it, focus is trapped while open, and on close focus returns to
+   * the Menu button. Following a link closes it too. */
+  function bindMenu() {
+    var menu = byId("cc-menu");
+    var openButton = byId("cc-menu-button");
+    var closeButton = byId("cc-menu-close");
+    if (!menu || !openButton) return;
+
+    function closeMenu() {
+      if (typeof menu.close === "function") {
+        menu.close();
+      } else {
+        menu.removeAttribute("open");
+        openButton.focus();
+      }
+    }
+
+    openButton.addEventListener("click", function () {
+      placePrefs();
+      if (typeof menu.showModal === "function") {
+        menu.showModal();
+      } else {
+        menu.setAttribute("open", "");
+        if (closeButton) closeButton.focus();
+      }
+    });
+    if (closeButton) closeButton.addEventListener("click", closeMenu);
+    menu.addEventListener("click", function (event) {
+      var target = event.target;
+      if (target && target.closest && target.closest("a")) closeMenu();
+    });
+    menu.addEventListener("close", function () {
+      openButton.focus();
+    });
+  }
+
+  /* --- Theme -----------------------------------------------------------------
+   * Light, dark or system, stored as the optional cc.v1.prefs.theme by assets/js/theme.js. */
+
+  function renderThemeToggle() {
+    var mount = byId("cc-theme-mount");
+    if (!mount || !global.CC_THEME) return;
+    var current = global.CC_THEME.get();
+    var choices = [
+      { value: "light", label: "Light" },
+      { value: "dark", label: "Dark" },
+      { value: "system", label: "System" }
+    ];
+
+    mount.innerHTML =
+      '<fieldset class="cc-theme-toggle">' +
+      '<legend>Theme</legend>' +
+      choices.map(function (choice) {
+        return (
+          '<label><input type="radio" name="cc-theme" value="' + choice.value + '"' +
+          (choice.value === current ? " checked" : "") + "> " + choice.label + "</label>"
+        );
+      }).join("") +
+      "</fieldset>";
+
+    var inputs = mount.querySelectorAll('input[name="cc-theme"]');
+    Array.prototype.forEach.call(inputs, function (input) {
+      input.addEventListener("change", function () {
+        if (input.checked) global.CC_THEME.set(input.value);
+      });
+    });
+  }
+
   /* --- Reduced effects ---------------------------------------------------
-   * cc.v1.prefs.reducedEffects is the in-site way to damp the decorative glow without changing OS
-   * settings. It is additive to the prefers-reduced-motion and prefers-reduced-transparency media
-   * queries in app.css, never a way to switch those off: the body class only ever removes effects.
+   * cc.v1.prefs.reducedEffects is the in-site way to switch off decorative motion and texture
+   * without changing OS settings. It is additive to the prefers-reduced-motion and
+   * prefers-reduced-transparency media queries in app.css, never a way to switch those off: the
+   * body class only ever removes effects.
    */
 
   function effectsReduced() {
@@ -85,9 +229,9 @@
     var reduced = effectsReduced();
 
     mount.innerHTML =
-      '<button type="button" class="cc-btn cc-btn--ghost text-sm" id="cc-effects-toggle"' +
+      '<button type="button" class="cc-btn cc-btn--ghost text-sm cc-icon-btn" id="cc-effects-toggle"' +
       ' aria-pressed="' + String(reduced) + '">' +
-      '<span aria-hidden="true">' + (reduced ? "\u25cb" : "\u2728") + "</span> " +
+      icon(reduced ? "circle" : "sparkle") +
       "Effects " + (reduced ? "off" : "on") +
       "</button>";
 
@@ -108,8 +252,40 @@
     }
   }
 
+  /* --- Footer and privacy note (docs/design/REDESIGN-ADDENDUM.md section 6) --- */
+
+  function footerHTML() {
+    return (
+      '<div class="max-w-5xl mx-auto px-4 py-6">' +
+      '<details class="cc-privacy">' +
+      "<summary>Privacy</summary>" +
+      '<ul class="mt-2 space-y-1 text-sm">' +
+      "<li>Your progress, streak, XP, mistakes and preferences are stored only in this browser's local storage.</li>" +
+      "<li>Nothing is sent to any server.</li>" +
+      "<li>There are no cookies, analytics or trackers.</li>" +
+      "<li>Tailwind CSS loads from cdn.tailwindcss.com, and the fonts are self-hosted on this site.</li>" +
+      "</ul>" +
+      "</details>" +
+      "</div>"
+    );
+  }
+
+  /** Append the footer after <main>, or refresh it on a second call. */
+  function renderFooter() {
+    if (!document.body) return;
+    var footer = byId("cc-footer");
+    if (!footer) {
+      footer = document.createElement("footer");
+      footer.id = "cc-footer";
+      footer.className = "cc-footer";
+      document.body.appendChild(footer);
+    }
+    footer.innerHTML = footerHTML();
+  }
+
   /**
-   * Inject the staleness banner and the header into #cc-chrome (or the top of <body>).
+   * Inject the staleness banner, the top bar, the sidebar and the menu dialog into #cc-chrome
+   * (or the top of <body>), and the footer after <main>.
    * Safe to call once per page load; a second call replaces the existing chrome.
    */
   function renderChrome() {
@@ -120,8 +296,13 @@
       document.body.insertBefore(mount, document.body.firstChild);
     }
     mount.innerHTML = bannerHTML() + headerHTML(currentPage());
+    placePrefs();
+    watchViewport();
+    bindMenu();
     applyEffectsPreference();
+    renderThemeToggle();
     renderEffectsToggle();
+    renderFooter();
     return mount;
   }
 
@@ -148,7 +329,7 @@
         : "";
       var start = items > 0
         ? '<a class="cc-btn" href="quiz.html?domain=' + domain.number + '">Start domain ' + domain.number + ' quiz</a>'
-        : '<span class="cc-tag">No questions yet</span>';
+        : '<span class="cc-meta">No questions yet</span>';
 
       return (
         '<li class="cc-card p-4">' +
@@ -256,6 +437,7 @@
 
   global.renderChrome = renderChrome;
   global.renderEffectsToggle = renderEffectsToggle;
+  global.renderThemeToggle = renderThemeToggle;
   global.applyEffectsPreference = applyEffectsPreference;
   global.renderDomainList = renderDomainList;
   global.renderSources = renderSources;

@@ -393,6 +393,47 @@ if (!rootBlock) {
   ok(`design tokens: ${referenced.size} var(--cc-*) names referenced across ${tokenSources.length} files, all declared in :root`);
 }
 
+/* --- 10. The footer privacy note states the four facts ---------------------------------------- */
+
+/* docs/design/REDESIGN-ADDENDUM.md section 6. "local storage" is spelled as two words because
+ * tools/storage-keys.mjs rejects the API identifier anywhere outside storage.js. */
+const chromeSrc = readFileSync(join(ROOT, "assets/js/chrome.js"), "utf8");
+const PRIVACY_FACTS = ["cc-footer", "<details", "<summary>Privacy</summary>", "local storage", "server", "cookies", "cdn.tailwindcss.com"];
+for (const fact of PRIVACY_FACTS) {
+  if (!chromeSrc.includes(fact)) fail("assets/js/chrome.js", `the footer privacy note no longer contains "${fact}"`);
+}
+ok("footer privacy note: local storage only, nothing sent to a server, no cookies, Tailwind from cdn.tailwindcss.com");
+
+/* --- 11. Page scripts are deferred and bootstraps wait for DOMContentLoaded -------------------- */
+
+/* Only Tailwind, storage.js and theme.js may block parsing (theme.js sets data-theme before the
+ * first paint). Every other local script is deferred, and each inline bootstrap runs on
+ * DOMContentLoaded, which fires after the deferred scripts have run in order. */
+const HEAD_SYNC = ["assets/js/storage.js", "assets/js/theme.js"];
+let deferredCount = 0;
+for (const page of PAGES) {
+  const html = readFileSync(join(ROOT, page), "utf8");
+  const [head, body = ""] = html.split("</head>");
+  const headLocal = [...head.matchAll(/<script\s+src="([^"]+)"([^>]*)>/g)].filter((m) => !/^https?:/.test(m[1]));
+  if (headLocal.map((m) => m[1]).join(",") !== HEAD_SYNC.join(",")) {
+    fail(page, `<head> local scripts are [${headLocal.map((m) => m[1]).join(", ")}], expected [${HEAD_SYNC.join(", ")}]`);
+  }
+  for (const m of headLocal) {
+    if (/\b(defer|async)\b/.test(m[2])) fail(page, `${m[1]} must stay synchronous in <head>`);
+  }
+  for (const m of body.matchAll(/<script\s+src="([^"]+)"([^>]*)>/g)) {
+    if (/^https?:/.test(m[1])) continue;
+    if (!/\bdefer\b/.test(m[2])) fail(page, `<script src="${m[1]}"> at the end of <body> is not deferred`);
+    else deferredCount++;
+  }
+  const bootstraps = inlineScripts(body);
+  if (bootstraps.length === 0) fail(page, "has no inline bootstrap");
+  for (const inline of bootstraps) {
+    if (!inline.includes("DOMContentLoaded")) fail(page, "an inline bootstrap does not wait for DOMContentLoaded");
+  }
+}
+ok(`${PAGES.length} pages: ${deferredCount} body scripts deferred, bootstraps run on DOMContentLoaded, only storage.js and theme.js block in <head>`);
+
 /* --- Report ------------------------------------------------------------------------------------ */
 
 for (const note of notes) console.log(`ok  ${note}`);

@@ -30,25 +30,28 @@
   <div id="cc-learn"></div>
 </main>
 
-<script src="data/outline.js"></script>
-<script src="assets/js/bank.js"></script>
-<script src="data/questions/d1.js"></script>
-<script src="data/questions/d2.js"></script>
-<script src="data/questions/d3.js"></script>
-<script src="data/questions/d4.js"></script>
-<script src="data/questions/d5.js"></script>
-<script src="assets/js/chrome.js"></script>
-<script src="assets/js/sound.js"></script>
-<script src="assets/js/learn.js"></script>
-<script src="data/explainers/d1.js"></script>
-<script src="data/explainers/d2.js"></script>
-<script src="data/explainers/d3.js"></script>
-<script src="data/explainers/d4.js"></script>
-<script src="data/explainers/d5.js"></script>
+<script src="data/outline.js" defer></script>
+<script src="assets/js/bank.js" defer></script>
+<script src="data/questions/d1.js" defer></script>
+<script src="data/questions/d2.js" defer></script>
+<script src="data/questions/d3.js" defer></script>
+<script src="data/questions/d4.js" defer></script>
+<script src="data/questions/d5.js" defer></script>
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/chrome.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/learn.js" defer></script>
+<script src="data/explainers/d1.js" defer></script>
+<script src="data/explainers/d2.js" defer></script>
+<script src="data/explainers/d3.js" defer></script>
+<script src="data/explainers/d4.js" defer></script>
+<script src="data/explainers/d5.js" defer></script>
 <script>
-  renderChrome();
-  CC_SOUND.mount();
-  CC_LEARN.start();
+  document.addEventListener("DOMContentLoaded", function () {
+    renderChrome();
+    CC_SOUND.mount();
+    CC_LEARN.start();
+  });
 </script>
 </body>
 </html>
