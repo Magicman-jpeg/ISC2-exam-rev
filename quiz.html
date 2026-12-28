@@ -18,6 +18,9 @@
   <!-- Verdicts and question changes are announced here for screen readers. -->
   <div id="cc-live" class="cc-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- XP, daily streak and hearts for this lesson (assets/js/progress.js). -->
+  <div id="cc-progress-strip" class="mb-4"></div>
+
   <div id="cc-quiz"></div>
 </main>
 
@@ -30,9 +33,13 @@
 <script src="data/questions/d5.js"></script>
 <script src="assets/js/storage.js"></script>
 <script src="assets/js/chrome.js"></script>
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/progress.js"></script>
 <script src="assets/js/quiz.js"></script>
 <script>
   renderChrome();
+  CC_SOUND.mount();
+  CC_PROGRESS.startLesson();
   CC_QUIZ.start();
 </script>
 </body>

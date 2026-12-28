@@ -61,6 +61,33 @@ const CC_SOURCES = [
       "Vendor-neutral anchor for definitions of risk management, incident response and zero trust where an objective needed an authoritative source."
   },
   {
+    title: "NIST Computer Security Resource Center glossary",
+    url: "https://csrc.nist.gov/glossary",
+    kind: "Primary reference",
+    freshness: "current",
+    use: "reference",
+    note:
+      "Used for the vendor-neutral wording of terms such as incident, indicator of compromise, hashing and threat actor. Definitions on this site are our own paraphrase, not quotations."
+  },
+  {
+    title: "NIST post-quantum cryptography project",
+    url: "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    kind: "Primary reference",
+    freshness: "current",
+    use: "reference",
+    note:
+      "The anchor for the quantum-resistant cryptography material that is new in Domain 5: standardised algorithms intended to resist attack by future quantum computers."
+  },
+  {
+    title: "ISC2 Code of Ethics",
+    url: "https://www.isc2.org/Ethics",
+    kind: "Official page",
+    freshness: "current",
+    use: "built-from",
+    note:
+      "The authority for the four canons and their order, cited by the Domain 1 ethics items and explainer. The canons are paraphrased here rather than reproduced."
+  },
+  {
     title: "QCSP ISC2 CC lecture series — part 1",
     url: "https://youtu.be/h_ZK0MbJhTY",
     kind: "Video lecture (your own source)",

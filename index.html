@@ -19,8 +19,27 @@
     written against the published objectives and attributed to its source.
   </p>
 
+  <!-- Countdown to the exam (assets/js/schedule.js). -->
+  <div id="cc-countdown" class="mb-4"></div>
+
+  <!-- XP, daily streak and hearts (assets/js/progress.js). -->
+  <div id="cc-progress-strip" class="mb-4"></div>
+
+  <!-- The missed-question review queue (assets/js/progress.js). -->
+  <div id="cc-review-entry" class="mb-6"></div>
+
   <h2 class="text-xl font-bold mb-3">The five domains</h2>
   <ul id="cc-domains" class="space-y-3 list-none p-0"></ul>
+
+  <h2 class="text-xl font-bold mt-8 mb-3">Your progress path</h2>
+  <p class="text-sm mb-3" style="color:var(--cc-text-muted)">
+    One line per objective: how many of its questions you have answered correctly at least once.
+    Follow the link to practise just that objective.
+  </p>
+  <ul id="cc-progress-path" class="space-y-3 list-none p-0"></ul>
+
+  <h2 class="text-xl font-bold mt-8 mb-3">Study schedule</h2>
+  <div id="cc-schedule"></div>
 
   <h2 class="text-xl font-bold mt-8 mb-3">Other ways in</h2>
   <ul class="list-disc pl-5 space-y-1">
@@ -40,9 +59,15 @@
 <script src="data/questions/d5.js"></script>
 <script src="assets/js/storage.js"></script>
 <script src="assets/js/chrome.js"></script>
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/schedule.js"></script>
 <script>
   renderChrome();
+  CC_SOUND.mount();
   renderDomainList();
+  CC_PROGRESS.render();
+  CC_SCHEDULE.start();
 </script>
 </body>
 </html>

@@ -161,7 +161,45 @@
     }).join("");
   }
 
+  /**
+   * Render every objective whose research could not be confirmed into #cc-uncertain, straight from
+   * the confidence flags in data/outline.js. Needs data/outline.js on the page.
+   */
+  function renderUncertainSubtopics() {
+    var mount = document.getElementById("cc-uncertain");
+    if (!mount || !global.CC_OUTLINE) return;
+
+    var rows = [];
+    global.CC_OUTLINE.forEach(function (domain) {
+      domain.objectives.forEach(function (objective) {
+        if (objective.confidence !== "uncertain") return;
+        rows.push(
+          '<li class="cc-card p-4">' +
+          '<div class="flex flex-wrap items-baseline gap-2">' +
+          '<h3 class="font-semibold">Domain ' + domain.number + ", objective " +
+          escapeHTML(objective.id) + " \u2014 " + escapeHTML(objective.title) + "</h3>" +
+          '<span class="cc-tag cc-tag--unverified">unverified</span>' +
+          (isNewIn2026(objective) || domain.newIn2026
+            ? '<span class="cc-tag cc-tag--new">New in the Sept 2026 outline</span>'
+            : "") +
+          "</div>" +
+          '<p class="mt-1 text-sm">' + escapeHTML(objective.uncertaintyNote) + "</p>" +
+          "</li>"
+        );
+      });
+    });
+
+    mount.innerHTML = rows.length
+      ? rows.join("")
+      : '<li class="cc-card p-4"><p>Every objective in data/outline.js is marked confirmed.</p></li>';
+  }
+
+  function isNewIn2026(entity) {
+    return entity.newIn2026 === true || (entity.tags || []).indexOf("new-in-2026") !== -1;
+  }
+
   global.renderChrome = renderChrome;
   global.renderDomainList = renderDomainList;
   global.renderSources = renderSources;
+  global.renderUncertainSubtopics = renderUncertainSubtopics;
 })(window);

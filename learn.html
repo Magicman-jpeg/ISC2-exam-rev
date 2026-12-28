@@ -17,7 +17,7 @@
   <p class="mb-5 text-sm" style="color:var(--cc-text-muted)">
     One path per domain: concept explainer, then a worked example, then practice on that objective,
     then a domain checkpoint &mdash; written for someone meeting the topic for the first time.
-    Explainer prose is being written objective by objective; the practice and checkpoint links work now.
+    Every objective in all five domains has its explainer, worked example, practice set and checkpoint.
   </p>
 
   <div id="cc-learn"></div>
@@ -30,7 +30,9 @@
 <script src="data/questions/d3.js"></script>
 <script src="data/questions/d4.js"></script>
 <script src="data/questions/d5.js"></script>
+<script src="assets/js/storage.js"></script>
 <script src="assets/js/chrome.js"></script>
+<script src="assets/js/sound.js"></script>
 <script src="assets/js/learn.js"></script>
 <script src="data/explainers/d1.js"></script>
 <script src="data/explainers/d2.js"></script>
@@ -39,6 +41,7 @@
 <script src="data/explainers/d5.js"></script>
 <script>
   renderChrome();
+  CC_SOUND.mount();
   CC_LEARN.start();
 </script>
 </body>

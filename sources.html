@@ -37,6 +37,29 @@
     </p>
   </div>
 
+  <div class="cc-card p-4 mb-5">
+    <h2 class="text-lg font-semibold mb-1">
+      Legend: <span class="cc-tag cc-tag--new">New in the Sept 2026 outline</span>
+    </h2>
+    <p>
+      This tag appears on an objective in <a class="underline" style="color:var(--cc-accent)" href="learn.html">Learn</a>
+      and under a question in <a class="underline" style="color:var(--cc-accent)" href="quiz.html">Quiz</a> whenever the
+      material arrived with the outline effective 1 September 2026, so you can see at a glance that none of your
+      pre-September-2026 notes covers it. It is carried by the whole <strong>Security Governance</strong> domain, by the
+      AI material in every domain, and in Domain 5 by threat intelligence, threat actors, threat frameworks, data masking,
+      sanitization and quantum-resistant cryptography.
+    </p>
+  </div>
+
+  <h2 class="text-xl font-bold mb-2">Subtopics the research could not confirm</h2>
+  <p class="mb-3" style="color:var(--cc-text-muted)">
+    The official outline page blocks automated fetching, so the subtopic detail on this site was reconstructed from
+    search snippets and post-September-2026 secondary guides. The objectives below carry
+    <code>confidence: "uncertain"</code> in <code>data/outline.js</code>, and this list is generated from those flags.
+    Questions written against them are phrased to stand without the subdomain number.
+  </p>
+  <ul id="cc-uncertain" class="space-y-3 list-none p-0 mb-5"></ul>
+
   <h2 class="text-xl font-bold mb-3">Every source</h2>
   <ul id="cc-sources" class="space-y-3 list-none p-0"></ul>
 
@@ -57,10 +80,15 @@
   </div>
 </main>
 
+<script src="data/outline.js"></script>
 <script src="data/sources.js"></script>
+<script src="assets/js/storage.js"></script>
 <script src="assets/js/chrome.js"></script>
+<script src="assets/js/sound.js"></script>
 <script>
   renderChrome();
+  CC_SOUND.mount();
+  renderUncertainSubtopics();
   renderSources();
 </script>
 </body>

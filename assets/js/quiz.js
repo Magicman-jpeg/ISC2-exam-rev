@@ -252,6 +252,10 @@
       "</ul>";
 
     CC_STORE.recordAnswer(item, isCorrect);
+    if (global.CC_PROGRESS && typeof global.CC_PROGRESS.recordAnswer === "function") {
+      /* XP, the daily streak and hearts. The streak cue, if any, is played by progress.js. */
+      global.CC_PROGRESS.recordAnswer(item, isCorrect);
+    }
     if (global.CC_SOUND && typeof global.CC_SOUND.play === "function") {
       global.CC_SOUND.play(isCorrect ? "correct" : "incorrect");
     }
