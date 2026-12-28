@@ -305,6 +305,22 @@ for (const [k, v] of before) {
 }
 ok(`shape: main-shaped ${Object.keys(FIXTURE).join(", ")} read back field-for-field; additive fields allowed: prefs.theme`);
 
+/* Choosing a theme over main-written prefs adds prefs.theme and keeps every other field. */
+if (existsSync(join(ROOT, "assets/js/theme.js"))) {
+  const themeWindow = { localStorage: seeded.api, CC_STORE: reloaded };
+  const T = new Function("window", "document", `${read("assets/js/theme.js")}\n;return CC_THEME;`)(themeWindow, stubDocument);
+  T.set("dark");
+  const prefs = JSON.parse(seeded.backing.get(PREFIX + "prefs"));
+  const expected = { ...FIXTURE.prefs, theme: "dark" };
+  if (JSON.stringify(prefs) !== JSON.stringify(expected)) {
+    fail("shape prefs", `CC_THEME.set("dark") stored ${JSON.stringify(prefs)}, expected ${JSON.stringify(expected)}`);
+  } else if (T.get() !== "dark") {
+    fail("shape prefs", `CC_THEME.get() returned ${T.get()} after set("dark")`);
+  } else {
+    ok(`shape: CC_THEME.set("dark") over main prefs stored ${JSON.stringify(prefs)}`);
+  }
+}
+
 /* --- Report ------------------------------------------------------------------------------------ */
 
 for (const note of notes) console.log(`ok  ${note}`);

@@ -121,7 +121,7 @@ var CC_EXPLAINERS = (function (global) {
     }
     return paragraphs
       .map(function (text) {
-        return '<p class="mt-2">' + escapeHTML(text) + "</p>";
+        return '<p class="mt-2 cc-prose">' + escapeHTML(text) + "</p>";
       })
       .join("");
   }
@@ -152,7 +152,7 @@ var CC_EXPLAINERS = (function (global) {
     if (!example || (!example.scenario && !example.reasoning)) return "";
     return (
       '<h4 class="font-semibold mt-4">Worked example</h4>' +
-      (example.scenario ? '<p class="mt-1">' + escapeHTML(example.scenario) + "</p>" : "") +
+      (example.scenario ? '<p class="mt-1 cc-prose">' + escapeHTML(example.scenario) + "</p>" : "") +
       (example.reasoning
         ? '<p class="cc-explanation cc-explanation--correct mt-2"><strong>How to think about it:</strong> ' +
           escapeHTML(example.reasoning) +

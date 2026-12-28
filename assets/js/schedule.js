@@ -298,7 +298,7 @@ var CC_SCHEDULE = (function (global) {
 
         return (
           '<li class="cc-card p-3">' +
-          '<p class="text-sm" style="color:var(--cc-text-muted)">' +
+          '<p class="cc-meta">' +
           escapeHTML(when) + " \u00b7 " + escapeHTML(formatHours(block.hours)) +
           ' \u00b7 <span class="cc-tag">' + escapeHTML(block.kind) + "</span></p>" +
           '<p class="font-semibold">' + label + "</p>" +

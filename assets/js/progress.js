@@ -193,8 +193,8 @@ var CC_PROGRESS = (function (global) {
 
     mount.className = "cc-card cc-glow p-3 flex flex-wrap gap-x-6 gap-y-1 items-center text-sm";
     mount.innerHTML =
-      '<p><span class="font-semibold">' + s.xp + " XP</span> earned</p>" +
-      '<p><span class="font-semibold">' + s.days + "</span> day" + (s.days === 1 ? "" : "s") +
+      '<p><span class="cc-meta font-semibold" style="color:var(--cc-text)">' + s.xp + " XP</span> earned</p>" +
+      '<p><span class="cc-meta font-semibold" style="color:var(--cc-text)">' + s.days + "</span> day" + (s.days === 1 ? "" : "s") +
       " in a row</p>" +
       '<p><span aria-hidden="true" style="color:var(--cc-incorrect)">' + heartsHTML(s.hearts) + "</span> " +
       '<span class="cc-sr-only">' + s.hearts + " of " + MAX_HEARTS + " hearts remaining. </span>" +

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# tools/check.sh — the project's whole check suite: syntax, bank schema, page integration, then
-# the localStorage key and shape guard.
+# tools/check.sh — the project's whole check suite: syntax, token contrast (both themes), bank
+# schema, page integration, then the localStorage key and shape guard.
 # Run from anywhere: ./tools/check.sh
 set -euo pipefail
 
@@ -12,6 +12,10 @@ while IFS= read -r -d '' file; do
   node --check "$file"
   echo "ok  $file"
 done < <(find assets/js data -type f -name '*.js' -print0 | sort -z)
+
+echo
+echo "== node tools/contrast.mjs =="
+node tools/contrast.mjs
 
 echo
 echo "== node tools/validate-bank.mjs =="

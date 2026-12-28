@@ -157,22 +157,22 @@
 
     el.root.innerHTML =
       '<div class="cc-card p-4 mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">' +
-      '<p class="font-semibold">Question ' +
+      '<p class="cc-meta">Question ' +
       (state.index + 1) +
       " of " +
       state.items.length +
       "</p>" +
-      '<p class="text-sm" style="color:var(--cc-text-muted)">Answered ' +
+      '<p class="cc-meta">Answered ' +
       Object.keys(state.answers).length +
       " of " +
       state.items.length +
       "</p>" +
-      '<p class="ml-auto font-bold" aria-label="Time remaining">\u23f1 <time id="cc-mock-clock">' +
+      '<p class="ml-auto cc-meta font-bold" style="color:var(--cc-text)" aria-label="Time remaining">\u23f1 <time id="cc-mock-clock">' +
       formatClock(state.endsAt - Date.now()) +
       "</time></p>" +
       "</div>" +
       '<div class="cc-card p-5">' +
-      '<p class="text-sm" style="color:var(--cc-text-muted)">Domain ' +
+      '<p class="cc-meta">Domain ' +
       item.domain +
       " \u00b7 " +
       escapeHTML(domainTitle(item.domain)) +

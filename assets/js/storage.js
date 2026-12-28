@@ -5,6 +5,10 @@
  * cc.v1.streak, cc.v1.selfcheck. Absent, unreadable or corrupt values resolve to the default for that key, so a
  * half-written store never breaks a study session. localStorage itself can throw (private mode,
  * file:// in some browsers), so every access is guarded.
+ *
+ * prefs: { sound, reducedEffects, theme } — theme ("light" | "dark" | "system", default "system")
+ * is an optional field added after v1 shipped. A prefs object written without it reads back with
+ * every stored field unchanged and theme falling back to "system"; no key was added or renamed.
  */
 var CC_STORE = (function (global) {
   "use strict";
@@ -13,7 +17,7 @@ var CC_STORE = (function (global) {
   var PREFIX = "cc." + VERSION + ".";
 
   var DEFAULTS = {
-    prefs: { sound: true, reducedEffects: false },
+    prefs: { sound: true, reducedEffects: false, theme: "system" },
     /* progress: { items: { "D1-001": { seen, correct, wrong, lastCorrect } },
      *             domains: { "1": { answered, correct } } } */
     progress: { items: {}, domains: {} },

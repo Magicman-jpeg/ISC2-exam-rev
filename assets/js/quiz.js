@@ -151,7 +151,7 @@
 
     el.root.innerHTML =
       '<div class="cc-card p-5">' +
-      '<p class="text-sm" style="color:var(--cc-text-muted)">Question ' +
+      '<p class="cc-meta">Question ' +
       (state.index + 1) +
       " of " +
       state.queue.length +

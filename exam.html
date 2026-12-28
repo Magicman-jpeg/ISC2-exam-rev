@@ -5,15 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam technique · ISC2 CC revision</title>
 <meta name="description" content="How ISC2 phrases BEST, MOST and FIRST questions, the ordering rules behind the right answer, option elimination as a method, and how the adaptive exam behaves.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
 <a class="cc-skip-link" href="#main">Skip to main content</a>
 <div id="cc-chrome"></div>
 
 <main id="main" class="max-w-3xl mx-auto px-4 py-6">
-  <h1 class="text-2xl font-bold mb-1">Exam technique</h1>
+  <h1 class="cc-title mb-1">Exam technique</h1>
   <p class="mb-5" style="color:var(--cc-text-muted)">
     The rest of this site teaches the material. This page teaches how the questions are worded and
     how the exam behaves, which is a different skill and is reportedly where candidates lose marks
@@ -39,7 +46,7 @@
 
     <div class="cc-card cc-glow p-5 mb-3">
       <h3 class="text-lg font-bold">Ending early does not mean you failed.</h3>
-      <p class="mt-2">
+      <p class="mt-2 cc-prose">
         The exam is adaptive, so it stops as soon as it has enough evidence to place you on either
         side of the pass mark. Finishing at question 100 rather than 125 tells you the algorithm made
         up its mind. It does not tell you which way. Candidates who pass and candidates who fail both
@@ -103,7 +110,7 @@
     <h2 class="text-xl font-bold mb-3" id="managers-heading">The manager's answer: BEST, MOST and FIRST</h2>
 
     <div class="cc-card p-5 mb-3">
-      <p>
+      <p class="cc-prose">
         Most CC scenario questions have more than one answer that works. The word in capitals is the
         whole question: <strong>BEST</strong> asks which option a security professional would defend
         afterwards, <strong>MOST</strong> asks which has the largest effect on the problem described,
@@ -111,7 +118,7 @@
         all be things you would genuinely do; only one of them is the one you do first, or the one a
         reviewer would call correct.
       </p>
-      <p class="mt-2">
+      <p class="mt-2 cc-prose">
         The habit to build is to stop answering as the person at the keyboard and start answering as
         the person accountable for the outcome. The exam rewards the policy and process choice over
         the quick technical fix, almost every time. That is the single most useful piece of the
@@ -161,7 +168,7 @@
 
     <div class="cc-card p-5 mb-3">
       <h3 class="text-lg font-semibold mb-1">Option elimination as a method</h3>
-      <p class="mb-2">
+      <p class="mb-2 cc-prose">
         Do not read four options looking for the right one. Read them twice, removing options, and
         answer from what survives. The method, in order:
       </p>
@@ -199,7 +206,7 @@
 
     <div class="cc-card p-5">
       <h3 class="text-lg font-semibold mb-1">Drill it</h3>
-      <p class="mb-3">
+      <p class="mb-3 cc-prose">
         Every item in this drill has more than one option that a competent person might choose, and
         the feedback names the rung of the ladder that decides it rather than only marking the answer.
       </p>
@@ -223,7 +230,6 @@
 <script src="data/questions/d3.js"></script>
 <script src="data/questions/d4.js"></script>
 <script src="data/questions/d5.js"></script>
-<script src="assets/js/storage.js"></script>
 <script src="assets/js/chrome.js"></script>
 <script src="assets/js/sound.js"></script>
 <script>

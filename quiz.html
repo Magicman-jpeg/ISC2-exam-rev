@@ -4,15 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz · ISC2 CC revision</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
 <a class="cc-skip-link" href="#main">Skip to main content</a>
 <div id="cc-chrome"></div>
 
 <main id="main" class="max-w-3xl mx-auto px-4 py-6">
-  <h1 class="text-2xl font-bold mb-1">Practice quiz</h1>
+  <h1 class="cc-title mb-1">Practice quiz</h1>
   <p id="cc-quiz-title" class="mb-5" style="color:var(--cc-text-muted)">Loading&hellip;</p>
 
   <!-- Verdicts and question changes are announced here for screen readers. -->
@@ -31,7 +38,6 @@
 <script src="data/questions/d3.js"></script>
 <script src="data/questions/d4.js"></script>
 <script src="data/questions/d5.js"></script>
-<script src="assets/js/storage.js"></script>
 <script src="assets/js/chrome.js"></script>
 <script src="assets/js/sound.js"></script>
 <script src="assets/js/progress.js"></script>
