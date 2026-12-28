@@ -132,3 +132,8 @@ const CC_SOURCES = [
     note: "Login-walled and not scraped. Its provenance and date are unknown, so nothing here depends on it."
   }
 ];
+
+/* Same reason as data/outline.js: expose the lexical const to the page scripts as window.CC_SOURCES. */
+if (typeof window !== "undefined") {
+  window.CC_SOURCES = CC_SOURCES;
+}

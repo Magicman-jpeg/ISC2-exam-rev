@@ -13,31 +13,33 @@
 
 <main id="main" class="max-w-3xl mx-auto px-4 py-6">
   <h1 class="text-2xl font-bold mb-1">Learn</h1>
-  <p class="mb-5" style="color:var(--cc-text-muted)">
-    Concept explainer, then a worked example, then practice, then a domain checkpoint &mdash; one path
-    per domain, written for someone meeting the topic for the first time.
+  <p id="cc-learn-title" class="mb-2" style="color:var(--cc-text-muted)">Loading&hellip;</p>
+  <p class="mb-5 text-sm" style="color:var(--cc-text-muted)">
+    One path per domain: concept explainer, then a worked example, then practice on that objective,
+    then a domain checkpoint &mdash; written for someone meeting the topic for the first time.
+    Explainer prose is being written objective by objective; the practice and checkpoint links work now.
   </p>
 
-  <div class="cc-card p-5">
-    <h2 class="text-lg font-semibold mb-2">Explainers are still being written</h2>
-    <p class="mb-3">
-      The domain explainers land with the content features. The question bank and the quiz engine
-      work now, so you can start practising straight away.
-    </p>
-    <div class="flex flex-wrap gap-2">
-      <a class="cc-btn" href="quiz.html">Start a mixed quiz</a>
-      <a class="cc-btn cc-btn--ghost" href="index.html">See the five domains</a>
-    </div>
-  </div>
-
-  <!-- Explainer mount; data/explainers/dN.js and assets/js/learn.js are wired in a later feature. -->
-  <div id="cc-learn" class="mt-6"></div>
+  <div id="cc-learn"></div>
 </main>
 
 <script src="data/outline.js"></script>
+<script src="assets/js/bank.js"></script>
+<script src="data/questions/d1.js"></script>
+<script src="data/questions/d2.js"></script>
+<script src="data/questions/d3.js"></script>
+<script src="data/questions/d4.js"></script>
+<script src="data/questions/d5.js"></script>
 <script src="assets/js/chrome.js"></script>
+<script src="assets/js/learn.js"></script>
+<script src="data/explainers/d1.js"></script>
+<script src="data/explainers/d2.js"></script>
+<script src="data/explainers/d3.js"></script>
+<script src="data/explainers/d4.js"></script>
+<script src="data/explainers/d5.js"></script>
 <script>
   renderChrome();
+  CC_LEARN.start();
 </script>
 </body>
 </html>

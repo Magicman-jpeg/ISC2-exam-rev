@@ -340,3 +340,11 @@ const CC_EXAM_MECHANICS = {
   maxScore: 1000,
   outlineEffective: "1 September 2026"
 };
+
+/* A top-level `const` in a classic script is a global lexical binding, not a property of window,
+ * so the page scripts (chrome.js, quiz.js, learn.js, mock.js) could not see it as window.CC_OUTLINE.
+ * Export it explicitly. The Node validator loads this file without a window and ignores this block. */
+if (typeof window !== "undefined") {
+  window.CC_OUTLINE = CC_OUTLINE;
+  window.CC_EXAM_MECHANICS = CC_EXAM_MECHANICS;
+}
