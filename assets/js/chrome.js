@@ -174,6 +174,14 @@
     openButton.addEventListener("keydown", function (event) {
       if (event.key === "Enter") event.stopPropagation();
     });
+    /* The prefs block (theme, effects, sound) sits in the always-visible sidebar at 1024px and
+     * up, outside the menu guard above. Keys on its controls must not reach the quiz either. */
+    var prefs = byId("cc-prefs");
+    if (prefs) {
+      prefs.addEventListener("keydown", function (event) {
+        event.stopPropagation();
+      });
+    }
     menu.addEventListener("close", function () {
       // At 1024px and wider the Menu button is display:none; focusing it would drop focus to body.
       if (openButton.getClientRects && openButton.getClientRects().length === 0) return;
