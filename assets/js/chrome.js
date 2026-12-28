@@ -13,6 +13,8 @@
     { href: "index.html", label: "Home" },
     { href: "learn.html", label: "Learn" },
     { href: "quiz.html", label: "Quiz" },
+    { href: "exam.html", label: "Exam technique" },
+    { href: "selfcheck.html", label: "Self-check" },
     { href: "mock.html", label: "Mock exam" },
     { href: "sources.html", label: "Sources" }
   ];

@@ -726,5 +726,239 @@ CC_BANK.register("d2", [
     ],
     tags: ["new-in-2026", "ai", "scenario"],
     difficulty: "stretch"
+  },
+
+  /* --- Manager's answer drill: BEST / MOST / FIRST ------------------------
+   * Several options in each of these items are technically defensible. The reasoningRule field
+   * names the rung of the ordering ladder on exam.html that decides between them. */
+  {
+    id: "D2-036",
+    domain: 2,
+    objectiveRef: "2.2",
+    stem:
+      "Ransomware encrypts a finance file server at 10am on a working day. The organisation has a tested disaster recovery plan and a warm recovery site. What should the responder do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Isolate the affected server from the network.",
+        explanation:
+          "Correct. Ransomware spreads while you decide. Disconnecting the server stops the encryption reaching file shares, backups and the rest of the estate, and it is reversible, cheap and within the responder's authority. Everything else on this list is better done against a scope that has stopped growing."
+      },
+      {
+        key: "B",
+        text: "Declare a disaster and fail over to the warm site.",
+        explanation:
+          "Incorrect as the first action. Declaring a disaster is a formal decision with cost and disruption attached, it belongs to a named authority in the plan, and failing over before containment can replicate the infection into your recovery environment. It may well be the second or third step."
+      },
+      {
+        key: "C",
+        text: "Begin restoring the encrypted files from last night's backup.",
+        explanation:
+          "Incorrect. Restoring onto a machine that is still compromised and still connected re-encrypts the restored data and may expose the backup system to the same malware. Recovery comes after containment and eradication, never before."
+      },
+      {
+        key: "D",
+        text: "Notify the regulator that customer data may have been affected.",
+        explanation:
+          "Incorrect as the first action. Notification is a real obligation on a defined clock, but it is made by the people the plan names, on facts you do not yet have, and nothing about making it first reduces the damage."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Contain and limit the scope before anything else except life safety. Containment is reversible and stops the damage growing; declaration, recovery and notification all depend on knowing how far it spread.",
+    sourceNotes: [
+      {
+        claim: "Domain 2 covers business continuity and disaster recovery, including recovery sites and restoration.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["new-in-2026", "scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D2-037",
+    domain: 2,
+    objectiveRef: "2.3",
+    stem:
+      "An employee opens an email that asks them to confirm their password through a link, realises it looks wrong, and has not clicked anything. What should the employee do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Report the message through the organisation's phishing reporting channel.",
+        explanation:
+          "Correct. One report lets the security team find every other copy in the organisation, block the sender and warn the people who did click. The reporting culture is the control here, and it only works if reporting happens before the evidence is destroyed."
+      },
+      {
+        key: "B",
+        text: "Delete the message and empty the deleted items folder.",
+        explanation:
+          "Incorrect. Deleting protects this one mailbox and loses the only artefact the security team needs to protect the other three hundred. It also leaves the organisation unaware that the campaign is running at all."
+      },
+      {
+        key: "C",
+        text: "Reply to the sender asking them to confirm who they are.",
+        explanation:
+          "Incorrect. Replying confirms the mailbox is live and monitored, which is valuable to the sender, and an attacker will happily confirm any identity you suggest. Never negotiate with the message; report it."
+      },
+      {
+        key: "D",
+        text: "Change their password immediately as a precaution.",
+        explanation:
+          "Incorrect as the first action. Nothing was clicked and no credential was entered, so there is nothing to rotate; changing it is a harmless but irrelevant action that delays the report. It would be the right move if a password had actually been typed into the linked page."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Follow the authorised process: report it so the organisation can act, rather than solving it privately in your own mailbox. Reporting preserves evidence; deleting destroys it.",
+    sourceNotes: [
+      {
+        claim: "Security awareness training covers phishing, social engineering and the importance of reporting.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["new-in-2026", "scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D2-038",
+    domain: 2,
+    objectiveRef: "2.2",
+    stem:
+      "An organisation backs up nightly, keeps copies offsite, and has never restored from them. Which action MOST improves its recovery readiness?",
+    options: [
+      {
+        key: "A",
+        text: "Perform a documented restore test against the stated recovery time objective.",
+        explanation:
+          "Correct. An untested backup is an assumption, not a control: media fails, jobs silently skip files, and nobody knows how long a restore takes until they time one. A documented test converts the assumption into evidence and tells you whether the recovery time objective is achievable."
+      },
+      {
+        key: "B",
+        text: "Increase the backup frequency from nightly to every four hours.",
+        explanation:
+          "Incorrect. More frequent backups shrink the recovery point objective, which is how much data you lose. That is a different problem from not knowing whether any of the copies can be restored at all, and it multiplies the untested copies."
+      },
+      {
+        key: "C",
+        text: "Add a second offsite location for the copies.",
+        explanation:
+          "Incorrect. Geographic redundancy protects the copies from a site-wide loss and is worth having. It still tells you nothing about whether the data in them is usable."
+      },
+      {
+        key: "D",
+        text: "Encrypt the backup media.",
+        explanation:
+          "Incorrect. Encryption protects the confidentiality of backups in transit and storage, which matters, but it addresses a different risk and, done without testing the key handling, is a new way for a restore to fail."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Verified process beats more technology. When a question describes a control that has never been tested, the highest-value action is almost always to test it and document the result.",
+    sourceNotes: [
+      {
+        claim: "Backup types, restore readiness, RTO and RPO are part of the continuity objective.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["new-in-2026", "scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D2-039",
+    domain: 2,
+    objectiveRef: "2.4",
+    stem:
+      "A security dashboard shows the proportion of servers patched within policy falling for the third month running. What should the security manager do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Report the trend to the risk owner with what it means for the organisation's exposure.",
+        explanation:
+          "Correct. A key risk indicator exists to trigger a decision by somebody accountable. Three consecutive months is a trend, not noise, and the manager's job is to put it in front of the owner in business terms so a decision is made on the record."
+      },
+      {
+        key: "B",
+        text: "Investigate the measurement itself, in case the dashboard is counting wrongly.",
+        explanation:
+          "Incorrect as the first action, though checking the metric is good practice and should run alongside. Delaying escalation until the number is perfect is how a known trend goes unreported for a fourth month."
+      },
+      {
+        key: "C",
+        text: "Tighten the patching deadline in the policy so the target is more demanding.",
+        explanation:
+          "Incorrect. The organisation is already missing the existing deadline. Making the target harder changes the number on the dashboard and nothing in reality, and it is a policy change made without the owner's decision."
+      },
+      {
+        key: "D",
+        text: "Start patching the overdue servers personally to bring the figure back up.",
+        explanation:
+          "Incorrect. It treats three months of systemic drift as a backlog to be cleared by hand, hides the underlying cause by fixing the symptom, and takes the manager out of the role the situation actually needs."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Escalate to the accountable owner before acting. Metrics and key risk indicators are decision triggers, so the correct response to one moving the wrong way is to make sure the decision gets made, not to quietly absorb it.",
+    sourceNotes: [
+      {
+        claim: "Measuring cybersecurity effectiveness covers key metrics, key risk indicators and reporting.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["new-in-2026", "scenario", "managers-answer"],
+    difficulty: "stretch"
+  },
+  {
+    id: "D2-040",
+    domain: 2,
+    objectiveRef: "2.1",
+    stem:
+      "New legislation will apply to an organisation's industry in nine months. Which action should the governance team take FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Assess the new requirements against what the organisation already does, and record the gaps.",
+        explanation:
+          "Correct. A gap assessment is the only action that tells you how much of the work is already done, which obligations are genuinely new, and therefore what the plan, the budget and the priorities should be. Every other sensible step depends on its output."
+      },
+      {
+        key: "B",
+        text: "Buy a compliance platform that advertises support for the new legislation.",
+        explanation:
+          "Incorrect. Buying a tool before knowing the gap is paying to automate requirements you may already meet, and no product makes an organisation compliant by itself. Tooling is a means of meeting obligations you have already identified."
+      },
+      {
+        key: "C",
+        text: "Appoint an external auditor to certify the organisation against the legislation.",
+        explanation:
+          "Incorrect, and badly sequenced. An audit measures how well you meet requirements you have already implemented. Auditing before the gap work means paying to be told you have gaps."
+      },
+      {
+        key: "D",
+        text: "Rewrite the information security policy to quote the new legislation.",
+        explanation:
+          "Incorrect. The policy probably will need updating, but drafting text before you know which controls change produces a document that describes obligations nobody has implemented, which is worse than silence."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Understand the obligation before you act on it. Governance, risk and compliance work starts with assessing where you stand against the requirement; tools, audits and policy text are downstream of that answer.",
+    sourceNotes: [
+      {
+        claim: "Domain 2 covers planning governance, risk and compliance, including frameworks and tools.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["new-in-2026", "scenario", "managers-answer"],
+    difficulty: "core"
   }
 ]);

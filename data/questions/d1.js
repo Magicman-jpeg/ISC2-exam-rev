@@ -952,5 +952,239 @@ CC_BANK.register("d1", [
     ],
     tags: ["new-in-2026", "ai", "scenario"],
     difficulty: "stretch"
+  },
+
+  /* --- Manager's answer drill: BEST / MOST / FIRST ------------------------
+   * Several options in each of these items are technically defensible. The reasoningRule field
+   * names the rung of the ordering ladder on exam.html that decides between them. */
+  {
+    id: "D1-049",
+    domain: 1,
+    objectiveRef: "1.4",
+    stem:
+      "While tidying a shared project folder, an analyst finds a spreadsheet containing the live passwords for three service accounts. What should the analyst do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Report the exposure through the organisation's defined reporting process.",
+        explanation:
+          "Correct. The analyst found something they do not own. Reporting it starts the authorised process, puts the decision with the people accountable for those accounts, and creates the record that anything done next depends on. It also takes seconds, so it costs nothing to do first."
+      },
+      {
+        key: "B",
+        text: "Delete the spreadsheet so nobody else can read it.",
+        explanation:
+          "Incorrect. Deleting it destroys the evidence of how long the file was there and who opened it, and does nothing about copies, backups or the passwords themselves, which are still valid. Acting unilaterally on someone else's asset is the improvisation the process exists to prevent."
+      },
+      {
+        key: "C",
+        text: "Change the three passwords immediately.",
+        explanation:
+          "Incorrect, and tempting because it is the real fix. The analyst is probably not authorised to rotate those credentials, and changing a service account password without warning breaks whatever depends on it. The rotation does need to happen; it happens as part of the response, not instead of raising it."
+      },
+      {
+        key: "D",
+        text: "Message the colleague who owns the folder and ask them to sort it out.",
+        explanation:
+          "Incorrect. A private message keeps the incident inside an informal channel with no record, no timeline and no guarantee anyone acts. It may be a courteous second step; it is not the reporting step."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Authorised process and escalation outrank the technical fix. When the question describes something you found rather than something you own, reporting it beats fixing it yourself.",
+    sourceNotes: [
+      {
+        claim: "The ISC2 Code of Ethics requires acting honourably and providing diligent service to principals.",
+        url: "https://www.isc2.org/Ethics",
+        label: "ISC2 Code of Ethics",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D1-050",
+    domain: 1,
+    objectiveRef: "1.2",
+    stem:
+      "A vulnerability scan flags a critical flaw on a payment server during the busiest trading hours of the year. The patch requires a reboot. Which action is BEST?",
+    options: [
+      {
+        key: "A",
+        text: "Raise the finding to the system owner with the risk and the options, so the treatment decision is theirs.",
+        explanation:
+          "Correct. Choosing between patching now, patching in a window, or compensating with another control is a risk treatment decision, and risk treatment belongs to the owner of the asset, not to whoever ran the scan. Presenting the risk and the options is the whole job here."
+      },
+      {
+        key: "B",
+        text: "Apply the patch at once, because the flaw is rated critical.",
+        explanation:
+          "Incorrect. A critical rating describes the vulnerability, not the business impact of a reboot during peak trading. Rebooting a payment server unannounced converts a possible loss of confidentiality into a certain loss of availability, and does it without authorisation."
+      },
+      {
+        key: "C",
+        text: "Take the server off the network until it can be patched safely.",
+        explanation:
+          "Incorrect. Isolation is a containment action for an incident in progress. Nothing here says the flaw is being exploited, so isolating the server causes the outage you were trying to avoid, with the same authorisation problem as patching."
+      },
+      {
+        key: "D",
+        text: "Record it as an accepted risk and close the finding.",
+        explanation:
+          "Incorrect. Acceptance is a legitimate treatment, but only the risk owner may accept it, only within the organisation's risk tolerance, and only with the acceptance documented. An analyst closing their own finding is not acceptance; it is the finding disappearing."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Policy over improvisation, and the decision sits with whoever is accountable. Risk treatment \u2014 accept, avoid, mitigate or transfer \u2014 is the asset owner's call, so the right first move is to put the decision in front of them.",
+    sourceNotes: [
+      {
+        claim: "Risk treatment options are to accept, avoid, mitigate or transfer the risk.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D1-051",
+    domain: 1,
+    objectiveRef: "1.3",
+    stem:
+      "An analyst is halfway through collecting evidence from a compromised workstation in the server room when the building fire alarm sounds. What should the analyst do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Leave the equipment and evacuate by the nearest route.",
+        explanation:
+          "Correct. Human life and safety sit above everything else in security, with no exceptions and no trade-offs. Evidence, availability and confidentiality are all recoverable; a person is not. Evacuating is also the documented procedure, so it is both the safe answer and the compliant one."
+      },
+      {
+        key: "B",
+        text: "Finish copying the volatile memory first, because it is lost once the machine powers down.",
+        explanation:
+          "Incorrect, and it is the trap. The reasoning about volatile evidence is correct and it does not matter. No evidence justifies staying in a building that may be on fire, and an answer that weighs an investigation against a person's safety is wrong however well argued."
+      },
+      {
+        key: "C",
+        text: "Shut the workstation down cleanly and lock the server room on the way out.",
+        explanation:
+          "Incorrect. It sounds responsible, but a clean shutdown and a locking routine add minutes inside the hazard for no safety benefit, and locking up can obstruct the fire service. Physical security controls are designed to fail open for life safety precisely so nobody has to make this choice."
+      },
+      {
+        key: "D",
+        text: "Call the security operations centre to report that evidence collection was interrupted.",
+        explanation:
+          "Incorrect. The notification matters and belongs after evacuation, from the assembly point. Making a phone call before leaving is simply standing in a hazard while talking about it."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Human life and safety come before every other consideration. When any option protects a person and another protects data, evidence or uptime, the person wins without further analysis.",
+    sourceNotes: [
+      {
+        claim: "Physical controls and life safety are part of the security controls objective in Domain 1.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D1-052",
+    domain: 1,
+    objectiveRef: "1.4",
+    stem:
+      "A project is a day from launch when the manager asks an analyst to disable logging on the new service, just for the launch weekend, so the team can meet its performance target. Which response is BEST?",
+    options: [
+      {
+        key: "A",
+        text: "Decline the request as written and escalate it as a documented exception for the risk owner to decide.",
+        explanation:
+          "Correct. The analyst does not have to win the argument or refuse outright: the exception process exists exactly for a request that conflicts with policy but has a business reason. Escalating puts the decision with the person who can carry the risk, and documents it either way."
+      },
+      {
+        key: "B",
+        text: "Disable logging for the weekend and switch it back on afterwards, noting it in the handover.",
+        explanation:
+          "Incorrect. This is improvisation around a control at the moment attack surface is highest, and a note in a handover is not an authorisation. It also removes the only record of what happened during the window you most need a record of."
+      },
+      {
+        key: "C",
+        text: "Refuse, and say nothing further because the policy is clear.",
+        explanation:
+          "Incorrect. The refusal is right and stopping there is not. An unescalated refusal leaves a real performance problem unsolved, invites somebody less careful to do it anyway, and leaves no record that the request was ever made."
+      },
+      {
+        key: "D",
+        text: "Comply, because the manager is accountable for the service and it is their decision to make.",
+        explanation:
+          "Incorrect. Accountability for the service does not make an instruction compliant with policy, and the ISC2 canons oblige a member to act honourably and to protect society and the common good, which includes not quietly weakening a control because they were asked to."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Policy over improvisation, resolved through escalation. The right answer is almost never to quietly comply or to quietly refuse: it is to route the conflict to the authority that can accept the risk, in writing.",
+    sourceNotes: [
+      {
+        claim: "The canons require protecting society, acting honourably, serving principals diligently and advancing the profession.",
+        url: "https://www.isc2.org/Ethics",
+        label: "ISC2 Code of Ethics",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "stretch"
+  },
+  {
+    id: "D1-053",
+    domain: 1,
+    objectiveRef: "1.1",
+    stem:
+      "Staff have begun pasting extracts of customer contracts into a free public AI assistant to summarise them. Which action addresses the problem MOST directly?",
+    options: [
+      {
+        key: "A",
+        text: "Publish an acceptable-use rule for AI tools, train staff on it, and provide an approved tool that meets it.",
+        explanation:
+          "Correct. The behaviour is people solving a real problem with the only tool they had. A rule that says what may be put into which tool, training so people know it, and a sanctioned alternative so they are not choosing between the rule and their work, is what actually changes the behaviour."
+      },
+      {
+        key: "B",
+        text: "Block the assistant's website at the network firewall.",
+        explanation:
+          "Incorrect as the main answer, though it is a reasonable supporting control. A network block stops nothing from a phone or a home connection, and staff still need contracts summarised, so the usual result is that the same data goes into a different service you have not blocked yet."
+      },
+      {
+        key: "C",
+        text: "Discipline the staff who used it.",
+        explanation:
+          "Incorrect. Punishing people for breaking a rule that was never published is unjust and it teaches the rest of the organisation to hide what they are doing, which is the opposite of the reporting culture security depends on."
+      },
+      {
+        key: "D",
+        text: "Encrypt the contract repository so the files cannot be read without a key.",
+        explanation:
+          "Incorrect. Encryption at rest protects files from someone who should not have them. These are staff who are authorised to read the contracts and are copying the plaintext out, so the control never engages."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Policy, training and a sanctioned path outrank a technical block when the root cause is human behaviour. Ask what the person was trying to achieve: if the control leaves that need unmet, it will be worked around.",
+    sourceNotes: [
+      {
+        claim: "AI material, including keeping data confidential when using AI tools, was added across the CC domains in 2026.",
+        url: "https://www.isc2.org/insights/2026/08/inside-the-updated-isc2-cc-exam",
+        label: "ISC2 Insights, August 2026",
+        freshness: "current"
+      }
+    ],
+    tags: ["new-in-2026", "ai", "scenario", "managers-answer"],
+    difficulty: "core"
   }
 ]);

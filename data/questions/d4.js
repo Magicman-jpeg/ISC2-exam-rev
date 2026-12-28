@@ -881,5 +881,239 @@ CC_BANK.register("d4", [
     ],
     tags: ["new-in-2026", "definition"],
     difficulty: "core"
+  },
+
+  /* --- Manager's answer drill: BEST / MOST / FIRST ------------------------
+   * Several options in each of these items are technically defensible. The reasoningRule field
+   * names the rung of the ordering ladder on exam.html that decides between them. */
+  {
+    id: "D4-044",
+    domain: 4,
+    objectiveRef: "4.2",
+    stem:
+      "Monitoring shows a workstation on the office network scanning hundreds of internal hosts and attempting logins against file servers. What should the responder do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Isolate the workstation from the network.",
+        explanation:
+          "Correct. The machine is actively moving laterally, so every minute it stays connected widens the incident. Isolation stops the spread, keeps the system powered and intact for analysis, and is squarely within a responder's authority."
+      },
+      {
+        key: "B",
+        text: "Power the workstation off to stop the activity.",
+        explanation:
+          "Incorrect. Powering off also stops the activity, and destroys the memory contents, the live network connections and the running processes that tell you what the malware is and whether it reached anywhere else. Isolate rather than shut down."
+      },
+      {
+        key: "C",
+        text: "Reimage the workstation from the standard build.",
+        explanation:
+          "Incorrect. Reimaging is eradication and recovery, and it is where this will probably end. Doing it first destroys the evidence and leaves you unable to say which accounts were used, what was taken, or whether a second machine is doing the same thing."
+      },
+      {
+        key: "D",
+        text: "Block the scanned file servers' ports at the firewall.",
+        explanation:
+          "Incorrect. This reaches for a perimeter control to stop east-west traffic inside the same zone, which the firewall mostly never sees, and it degrades service for every legitimate user while the compromised host keeps going."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Containment comes before eradication and recovery. Prefer the containment action that preserves evidence: isolate, do not power off, and do not rebuild until you know the scope.",
+    sourceNotes: [
+      {
+        claim: "Segmentation limits lateral movement; containment precedes eradication and recovery.",
+        url: "https://csrc.nist.gov/publications",
+        label: "NIST Computer Security Resource Center",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D4-045",
+    domain: 4,
+    objectiveRef: "4.3",
+    stem:
+      "A researcher reports that a cloud storage bucket holding customer invoices is readable by anyone on the internet. What should the cloud team do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Remove the public access so the data stops being exposed.",
+        explanation:
+          "Correct. The exposure is live and every minute of it is more copies made. Restricting the permission takes one change, stops the bleeding, and does not prevent anything that follows: the access logs, the notification decision and the root-cause work all still happen, against a scope that has stopped growing."
+      },
+      {
+        key: "B",
+        text: "Review the access logs to work out who downloaded the invoices.",
+        explanation:
+          "Incorrect as the first action, and essential as the second. The logs determine the notification obligation, but they take time to analyse and the bucket is open for all of it. Containment first, analysis immediately after."
+      },
+      {
+        key: "C",
+        text: "Raise a change request to correct the bucket policy at the next release.",
+        explanation:
+          "Incorrect. Change control exists to manage risk, not to outrank it. Every change process has an emergency path precisely for a live data exposure, and waiting for a release window here would be using the process as an excuse."
+      },
+      {
+        key: "D",
+        text: "Ask the cloud provider to confirm whether the exposure was their fault.",
+        explanation:
+          "Incorrect. Under the shared responsibility model the customer owns their data, their access configuration and their permissions, so a publicly readable bucket is a customer-side setting. Asking the provider misdirects the first minutes of the response."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Stop the exposure first, then investigate. Containment outranks analysis, notification and root cause, and an emergency change path exists so that process never becomes the reason data stayed public.",
+    sourceNotes: [
+      {
+        claim: "Under the shared responsibility model the customer secures their data, accounts and configuration.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D4-046",
+    domain: 4,
+    objectiveRef: "4.1",
+    stem:
+      "Sales staff routinely work from hotel and airport networks and reach internal systems from there. Which control BEST protects their traffic in transit?",
+    options: [
+      {
+        key: "A",
+        text: "Require a VPN for all remote connections, enforced by policy and by device configuration.",
+        explanation:
+          "Correct. A VPN builds an encrypted tunnel across the untrusted network, so an eavesdropper on the hotel Wi-Fi sees ciphertext. Enforcing it in both policy and configuration is what makes it the control rather than the suggestion, and transit protection is exactly what the question asks about."
+      },
+      {
+        key: "B",
+        text: "Tell staff to avoid public Wi-Fi and use their phone's connection instead.",
+        explanation:
+          "Incorrect. Advice without enforcement fails the first time the mobile signal is poor, and a mobile network is another network someone else operates. It also leaves the traffic unencrypted, which was the actual problem."
+      },
+      {
+        key: "C",
+        text: "Require multi-factor authentication on all the internal systems they reach.",
+        explanation:
+          "Incorrect for this question, and worth doing anyway. Multi-factor authentication limits what a stolen credential is worth; it does nothing to stop the session itself being read or altered in transit."
+      },
+      {
+        key: "D",
+        text: "Enable full-disk encryption on the laptops.",
+        explanation:
+          "Incorrect. Disk encryption protects data at rest on a lost or stolen laptop. It is a different control for a different risk and has no effect on traffic crossing a hostile network."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Match the control to the stated risk, and prefer the one that is enforced over the one that is advised. Read what the question asks: traffic in transit is encryption on the path, not authentication or storage.",
+    sourceNotes: [
+      {
+        claim: "A VPN is an encrypted tunnel protecting traffic across an untrusted network.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D4-047",
+    domain: 4,
+    objectiveRef: "4.2",
+    stem:
+      "A vendor releases a security patch for the controllers running a production line. The line is mid-shift and a controller reboot halts it. Which action is BEST?",
+    options: [
+      {
+        key: "A",
+        text: "Schedule the patch through change management for the next maintenance window, with compensating controls until then.",
+        explanation:
+          "Correct. In operational technology, safety and availability come first, and an unplanned halt can injure someone or ruin a batch. The professional answer is to plan the change, keep the risk visible, and reduce it meanwhile by tightening the segment and watching it closely."
+      },
+      {
+        key: "B",
+        text: "Apply the patch now, because an unpatched controller is a known vulnerability.",
+        explanation:
+          "Incorrect, and it is the instinct the question is testing. Patching promptly is right for corporate IT; on a running line it stops a physical process without authorisation and can create a safety event, which outranks the vulnerability."
+      },
+      {
+        key: "C",
+        text: "Disconnect the controllers from the network until the patch can be applied.",
+        explanation:
+          "Incorrect. The controllers need their network path to run the line, so disconnecting them causes the outage you were avoiding. Isolation is for an incident in progress, not for a vulnerability advisory."
+      },
+      {
+        key: "D",
+        text: "Accept the risk permanently, since operational technology cannot be patched during production.",
+        explanation:
+          "Incorrect. Production ends, maintenance windows exist, and permanent acceptance of a vendor security patch is a decision for the risk owner on the record, not a default for anything inconvenient."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Safety and availability lead in operational technology, and change control is the authorised route. Where an action must be deferred, the complete answer always names the compensating control that covers the gap.",
+    sourceNotes: [
+      {
+        claim: "Operational technology prioritises safety and availability, with patching constrained by production.",
+        url: "https://csrc.nist.gov/publications",
+        label: "NIST Computer Security Resource Center",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "stretch"
+  },
+  {
+    id: "D4-048",
+    domain: 4,
+    objectiveRef: "4.3",
+    stem:
+      "A managed security service provider failed to escalate an alert that turned out to be a real intrusion. What should the customer organisation do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Respond to the intrusion under its own incident response plan.",
+        explanation:
+          "Correct. There is an active intrusion and the organisation is accountable for the outcome regardless of who was watching the screen. The contractual conversation is necessary and it is not urgent; the response is."
+      },
+      {
+        key: "B",
+        text: "Review the service level agreement to establish whether the escalation was in scope.",
+        explanation:
+          "Incorrect as the first action. This determines the remedy and whether the scope needs rewriting, both of which matter once the incident is closed. Reading a contract while an attacker is inside is the wrong order."
+      },
+      {
+        key: "C",
+        text: "Terminate the contract and move the monitoring to a different provider.",
+        explanation:
+          "Incorrect. Changing provider mid-incident removes what monitoring you have at the worst possible moment, and the decision needs evidence this is systemic rather than a single miss."
+      },
+      {
+        key: "D",
+        text: "Require the provider to lead the investigation, since the failure was theirs.",
+        explanation:
+          "Incorrect. Outsourcing the work never outsources the accountability. The provider should be instructed and involved, but the organisation's own plan and its own people own the response and the notification obligations."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Handle the live incident before the commercial consequence, and remember that accountability never transfers to a provider. Contracts, service level agreements and provider changes are post-incident work.",
+    sourceNotes: [
+      {
+        claim: "Managed service providers and service level agreements do not transfer accountability to the provider.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "stretch"
   }
 ]);

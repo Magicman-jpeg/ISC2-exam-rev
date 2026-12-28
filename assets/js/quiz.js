@@ -5,6 +5,7 @@
  *   quiz.html?domain=1        all items in domain 1
  *   quiz.html?objective=4.3   all items for one objective
  *   quiz.html?mode=missed     the missed-question review queue from storage
+ *   quiz.html?mode=managers   the BEST / MOST / FIRST "manager's answer" drill (tag managers-answer)
  *   quiz.html                 the whole bank
  * Optional &limit=10 caps the queue.
  *
@@ -60,6 +61,15 @@
     if (mode === "missed") {
       items = CC_BANK.byIds(CC_STORE.missedIds());
       label = "Review mistakes";
+    } else if (mode === "managers") {
+      items = CC_BANK.byTag("managers-answer");
+      if (domain) {
+        items = items.filter(function (item) {
+          return item.domain === parseInt(domain, 10);
+        });
+      }
+      label = "Manager's answer drill \u2014 BEST, MOST and FIRST" +
+        (domain ? " (domain " + domain + ")" : "");
     } else if (objective) {
       items = CC_BANK.byObjective(objective);
       label = "Objective " + objective + (objectiveTitle(objective) ? " \u2014 " + objectiveTitle(objective) : "");
@@ -113,6 +123,9 @@
     var newTag = (item.tags || []).indexOf("new-in-2026") !== -1
       ? ' <span class="cc-tag cc-tag--new">New in the Sept 2026 outline</span>'
       : "";
+    var managerTag = (item.tags || []).indexOf("managers-answer") !== -1
+      ? ' <span class="cc-tag">BEST / MOST / FIRST</span>'
+      : "";
 
     var optionsHTML = item.options
       .map(function (option, i) {
@@ -147,6 +160,7 @@
       " \u00b7 " +
       escapeHTML(item.difficulty) +
       newTag +
+      managerTag +
       "</p>" +
       '<h2 class="cc-stem text-lg font-semibold mt-2 mb-4">' +
       escapeHTML(item.stem) +
@@ -155,6 +169,7 @@
       optionsHTML +
       "</ul>" +
       '<p class="mt-4" data-verdict></p>' +
+      '<div class="mt-3 hidden" data-rule hidden></div>' +
       '<div class="mt-2 hidden" data-sources hidden></div>' +
       '<div class="mt-4 flex gap-2">' +
       '<button type="button" class="cc-btn" data-action="submit" disabled>Submit (Enter)</button>' +
@@ -168,6 +183,7 @@
     el.submit = el.root.querySelector('[data-action="submit"]');
     el.next = el.root.querySelector('[data-action="next"]');
     el.verdict = el.root.querySelector("[data-verdict]");
+    el.rule = el.root.querySelector("[data-rule]");
     el.sources = el.root.querySelector("[data-sources]");
 
     Array.prototype.forEach.call(el.root.querySelectorAll(".cc-option"), function (button) {
@@ -226,6 +242,16 @@
     el.verdict.textContent = isCorrect
       ? "Correct. " + item.answer + " is the right answer."
       : "Incorrect. You chose " + state.selected + "; the right answer is " + item.answer + ".";
+
+    /* The reasoning rule behind a BEST / MOST / FIRST item: why this answer outranks the others. */
+    if (el.rule && item.reasoningRule) {
+      el.rule.hidden = false;
+      el.rule.className = "mt-3 cc-explanation cc-explanation--correct";
+      el.rule.innerHTML =
+        "<strong>The rule behind it:</strong> " +
+        escapeHTML(item.reasoningRule) +
+        ' <a class="underline" style="color:var(--cc-accent)" href="exam.html#ordering">The full ordering ladder</a>.';
+    }
 
     el.sources.hidden = false;
     el.sources.className = "mt-2 text-sm";

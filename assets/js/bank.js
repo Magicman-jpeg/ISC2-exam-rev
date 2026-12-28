@@ -39,6 +39,13 @@ var CC_BANK = (function (global) {
     });
   }
 
+  /** Items carrying a tag, e.g. byTag("managers-answer") — used by the BEST/MOST/FIRST drill. */
+  function byTag(tag) {
+    return all().filter(function (item) {
+      return (item.tags || []).indexOf(tag) !== -1;
+    });
+  }
+
   /** Items by id, e.g. byIds(["D1-001"]) — used by the missed-question queue. */
   function byIds(ids) {
     var wanted = {};
@@ -146,6 +153,7 @@ var CC_BANK = (function (global) {
     all: all,
     byDomain: byDomain,
     byObjective: byObjective,
+    byTag: byTag,
     byIds: byIds,
     sample: sample,
     shuffle: shuffle,

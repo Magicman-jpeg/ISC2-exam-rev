@@ -1528,5 +1528,239 @@ CC_BANK.register("d5", [
     ],
     tags: ["scenario"],
     difficulty: "core"
+  },
+
+  /* --- Manager's answer drill: BEST / MOST / FIRST ------------------------
+   * Several options in each of these items are technically defensible. The reasoningRule field
+   * names the rung of the ordering ladder on exam.html that decides between them. */
+  {
+    id: "D5-035",
+    domain: 5,
+    objectiveRef: "5.3",
+    stem:
+      "An analyst confirms that a web server has been compromised. The organisation has an incident response plan naming an incident response lead. What should the analyst do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Notify the incident response lead so the plan is formally activated.",
+        explanation:
+          "Correct. The analyst has confirmed an incident, and the plan already says who decides what happens next, who talks to the business, and who contacts the regulator. Activating it is one message and it puts every subsequent action on an authorised footing."
+      },
+      {
+        key: "B",
+        text: "Power the server down to stop any further damage.",
+        explanation:
+          "Incorrect. Shutting down destroys memory, live connections and running processes, which is often the only evidence of how the attacker got in and where else they went. If containment is urgent, isolate the server from the network instead and keep it running."
+      },
+      {
+        key: "C",
+        text: "Start collecting a forensic image of the disk.",
+        explanation:
+          "Incorrect as the first action. Evidence collection is part of the detection and analysis phase and has to happen, but it takes hours and should be done under the plan's direction, with the handling and chain-of-custody rules the plan sets."
+      },
+      {
+        key: "D",
+        text: "Email the business owner to warn them the service may need to be taken offline.",
+        explanation:
+          "Incorrect. Communications during an incident run through the channels and the people the plan names, for consistency and for legal reasons. Informal warnings to individual stakeholders fragment the response before it has started."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Activate the authorised process. Once an incident is confirmed, the plan and the person it names decide the sequence, so notifying them outranks unilateral technical action \u2014 and never power off when you can isolate.",
+    sourceNotes: [
+      {
+        claim: "The incident response plan defines roles and the phases of preparation, detection, containment, eradication and recovery.",
+        url: "https://csrc.nist.gov/publications",
+        label: "NIST Computer Security Resource Center",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D5-036",
+    domain: 5,
+    objectiveRef: "5.3",
+    stem:
+      "During a confirmed intrusion, a systems administrator offers to rebuild the affected server immediately so the business can keep trading. Which response is BEST?",
+    options: [
+      {
+        key: "A",
+        text: "Hold the rebuild until containment and evidence collection are complete, and bring the business need to the incident lead.",
+        explanation:
+          "Correct. The administrator's motive is sound and the sequence is wrong. Rebuilding destroys the evidence that tells you how the attacker got in, so the same hole is rebuilt with the server. The business need is real and belongs to the incident lead, who can authorise a temporary service elsewhere."
+      },
+      {
+        key: "B",
+        text: "Let the rebuild proceed, because restoring service is the priority during an incident.",
+        explanation:
+          "Incorrect. Recovery is the third phase for a reason: a server rebuilt before the root cause is known is usually recompromised within days, and the investigation can no longer explain what was taken or notify the right people."
+      },
+      {
+        key: "C",
+        text: "Let the rebuild proceed but keep a copy of the server's log files first.",
+        explanation:
+          "Incorrect, though it is the closest wrong answer. Logs on a compromised host may have been altered or cleared by the attacker, and they omit memory, running processes and file system artefacts. Partial evidence collected outside the plan is not a substitute for the sequence."
+      },
+      {
+        key: "D",
+        text: "Refuse the rebuild and tell the administrator the business will have to wait.",
+        explanation:
+          "Incorrect. Holding the rebuild is right; ending the conversation there is not. Someone must own the business impact, which means routing it to the incident lead rather than leaving the trading problem unanswered by whoever happens to be on the call."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Containment and analysis before eradication and recovery, with the business impact escalated rather than absorbed. A technically correct action in the wrong phase is still the wrong action.",
+    sourceNotes: [
+      {
+        claim: "The response life cycle runs preparation, detection and analysis, containment, eradication and recovery, then post-incident activity.",
+        url: "https://csrc.nist.gov/publications",
+        label: "NIST Computer Security Resource Center",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "stretch"
+  },
+  {
+    id: "D5-037",
+    domain: 5,
+    objectiveRef: "5.1",
+    stem:
+      "An employee finds an unlabelled USB drive in the car park and brings it to the service desk. What should the service desk do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Hand it to the security team unopened, as the data handling policy requires.",
+        explanation:
+          "Correct. An unknown device is a potential attack delivered by hand, and it may also hold somebody's classified data. The policy already says where found media goes, and handing it over is the authorised action that keeps both possibilities intact for someone equipped to deal with them."
+      },
+      {
+        key: "B",
+        text: "Plug it into an isolated workstation to see whose it is.",
+        explanation:
+          "Incorrect, and the most popular wrong answer. Dropping prepared media where staff will find it is a standard physical social-engineering test, and an isolated workstation still gets compromised, can still be reached by the payload, and does not stay isolated for long."
+      },
+      {
+        key: "C",
+        text: "Dispose of it through the secure destruction process.",
+        explanation:
+          "Incorrect. Destroying it loses the evidence of a possible targeted attack and any chance of returning genuinely lost data to its owner. Sanitization and destruction are what happens to media at end of life, under decision, not to media that has just arrived unexplained."
+      },
+      {
+        key: "D",
+        text: "Keep it in the lost property drawer in case somebody claims it.",
+        explanation:
+          "Incorrect. It treats a possible attack vector and a possible data breach as a lost umbrella, with no classification, no owner and no record, and it leaves the drive available for the next person to plug in."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Follow the handling policy and escalate rather than investigating yourself. Unknown media is both a threat and possibly someone's protected data, so the safe move is to pass it intact to the people authorised to examine it.",
+    sourceNotes: [
+      {
+        claim: "Data handling covers classification, labelling, handling rules, sanitization and destruction.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D5-038",
+    domain: 5,
+    objectiveRef: "5.2",
+    stem:
+      "A security information and event management platform raises four hundred alerts overnight and the analyst on shift can examine perhaps thirty. Which approach is BEST?",
+    options: [
+      {
+        key: "A",
+        text: "Triage the alerts against the documented prioritisation criteria and work the highest-priority ones first.",
+        explanation:
+          "Correct. Triage is the discipline for exactly this situation: the incident use cases and prioritisation criteria already say which combinations of asset value, credibility and potential impact come first, so the analyst spends the shift on the alerts most likely to matter and can show why."
+      },
+      {
+        key: "B",
+        text: "Work through the alerts newest first, so nothing recent is missed.",
+        explanation:
+          "Incorrect. Arrival time is not a measure of importance. Ordering by timestamp guarantees that a critical alert at 11pm is examined after ninety routine ones from 4am, and it cannot be defended afterwards."
+      },
+      {
+        key: "C",
+        text: "Raise every alert as an incident so none of them is left unreviewed.",
+        explanation:
+          "Incorrect. Declaring four hundred incidents consumes the response capability on noise and devalues the word, which means the genuine one is buried among them. Alert volume is managed by triage and by tuning, not by escalating everything."
+      },
+      {
+        key: "D",
+        text: "Suppress the alert rules producing the highest volume so the queue becomes manageable.",
+        explanation:
+          "Incorrect as an immediate response, though tuning noisy rules is a legitimate and necessary task. Suppressing a rule before anyone has triaged what it is reporting can silence the detection that mattered, and it is a change that needs review rather than a quick fix on shift."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Use the documented prioritisation rather than an ad hoc ordering. When volume exceeds capacity, the defensible answer is the process the organisation agreed in advance, not newest-first and not escalate-everything.",
+    sourceNotes: [
+      {
+        claim: "Security operations covers logging, monitoring, SIEM and security event triage with prioritisation and correlation.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["new-in-2026", "scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D5-039",
+    domain: 5,
+    objectiveRef: "5.5",
+    stem:
+      "Midway through an authorised penetration test, the tester discovers a flaw that is already being exploited by someone else. What should the tester do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Stop and notify the client's named contact immediately, as the rules of engagement require.",
+        explanation:
+          "Correct. The rules of engagement for any authorised test define the stop conditions and the escalation path, and finding an intrusion in progress is the clearest one there is. The client has an incident, not a test finding, and only they can activate their response."
+      },
+      {
+        key: "B",
+        text: "Continue the test and include the finding in the final report.",
+        explanation:
+          "Incorrect. A report delivered next week describes an attacker who had another week inside. Deferring notification of an active compromise to a deliverable is both operationally and ethically wrong."
+      },
+      {
+        key: "C",
+        text: "Close the vulnerability so the other attacker loses access.",
+        explanation:
+          "Incorrect. The tester is authorised to find weaknesses, not to change production systems, and an unannounced fix destroys evidence, may break the service, and interferes with an incident response the client has not yet begun."
+      },
+      {
+        key: "D",
+        text: "Collect evidence of the other attacker's activity to strengthen the finding.",
+        explanation:
+          "Incorrect as the first action. The client's own responders will need evidence, gathered under their plan and their chain-of-custody rules. Time spent collecting it first is time the client does not know they are compromised."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Escalate under the authorisation you were given. Testing authority is narrow and explicit, so when a test uncovers a live incident the correct action is the stop-and-notify condition the rules of engagement already define.",
+    sourceNotes: [
+      {
+        claim: "Security testing covers readiness testing, application testing and physical penetration testing.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "stretch"
   }
 ]);

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-check · ISC2 CC revision</title>
+<meta name="description" content="Walk the ISC2 CC objective list bullet by bullet and rate whether you can explain each one in a single sentence.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="cc-skip-link" href="#main">Skip to main content</a>
+<div id="cc-chrome"></div>
+
+<main id="main" class="max-w-3xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold mb-1">One sentence per bullet</h1>
+  <p class="mb-4" style="color:var(--cc-text-muted)">
+    Every bullet of the objective list, one at a time. Read it, say the explanation out loud in a
+    single sentence, then rate yourself honestly. Ratings are saved in this browser, so you can come
+    back to the shaky ones.
+  </p>
+
+  <div class="cc-card p-4 mb-4">
+    <h2 class="text-base font-semibold mb-1">Why this mode exists</h2>
+    <p class="text-sm">
+      Guidance from a candidate who recently passed, supplied by the user, was that in the last hours
+      you should stop collecting new material and work the official outline line by line, able to
+      explain every bullet in one sentence. That is
+      <strong>reported candidate experience, not official ISC2 instruction</strong>, and the
+      bullets here are our reconstruction of the outline, not ISC2's own wording
+      (<a class="underline" style="color:var(--cc-accent)" href="sources.html">see the sources and what could not be confirmed</a>).
+    </p>
+  </div>
+
+  <div id="cc-live" class="cc-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="cc-selfcheck-summary"></div>
+  <div id="cc-selfcheck"></div>
+</main>
+
+<script src="data/outline.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/selfcheck.js"></script>
+<script>
+  renderChrome();
+  CC_SOUND.mount();
+  CC_SELFCHECK.start();
+</script>
+</body>
+</html>

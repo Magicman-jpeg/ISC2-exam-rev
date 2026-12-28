@@ -10,6 +10,9 @@
  *            "stale"       — the user's own material, kept listed but flagged
  *            "excluded-by-integrity-rule"
  *            "not-used"
+ *            "candidate-opinion" — named in the first-hand account the user supplied
+ *                                  (docs/EXAM-DAY-ADDENDUM.md). These notes are ONE PERSON'S
+ *                                  EXPERIENCE, not our assessment and not ISC2 fact.
  *
  * Rendered by sources.html. No source is quoted beyond short factual labels; all prose on this
  * site is original, rephrased for licensing compliance.
@@ -148,7 +151,43 @@ const CC_SOURCES = [
     freshness: "current",
     use: "not-used",
     note:
-      "Login-walled, and you confirmed no course is enrolled on your account. Not scraped. This site therefore teaches each domain from zero rather than assuming the course."
+      "Login-walled, and you confirmed no course is enrolled on your account. Not scraped. This site therefore teaches each domain from zero rather than assuming the course. One candidate who passed reports it was the backbone of their own study, which is exactly the gap these explainers exist to fill \u2014 their opinion, not our assessment."
+  },
+  {
+    title: "First-hand account from a candidate who passed the CC exam",
+    url: "https://www.isc2.org/Certifications/CC",
+    kind: "Candidate anecdote (supplied by you)",
+    freshness: "unverified",
+    use: "candidate-opinion",
+    note:
+      "Summarised, never reproduced, in the exam technique page and in docs/EXAM-DAY-ADDENDUM.md. It is the source of the BEST / MOST / FIRST emphasis, the reported 124 items, the unconfirmed claim that around 20 items are unscored trial questions, and the report of a drag-and-drop item type. One person's sitting. ISC2 confirms none of it; the link goes to the official CC page instead."
+  },
+  {
+    title: "Prabh Nair ISC2 CC video playlist",
+    url: "https://www.youtube.com/results?search_query=prabh+nair+isc2+cc",
+    kind: "Video lecture (third party)",
+    freshness: "unverified",
+    use: "candidate-opinion",
+    note:
+      "Widely recommended. The candidate found it hard to follow because of the pace and because it assumes basics such as the access control models rather than teaching them. That is one person's experience of the delivery, not a judgement on the author's expertise, and not something we verified. We could not confirm a canonical playlist URL, so this links to a search rather than to a guessed address. Nothing here was written from it."
+  },
+  {
+    title: "Mike Chapple ISC2 CC material on LinkedIn Learning",
+    url: "https://www.linkedin.com/learning/",
+    kind: "Paid course and practice tests (third party)",
+    freshness: "unverified",
+    use: "candidate-opinion",
+    note:
+      "The candidate found it clearer and deeper, and rated reviewing the wrong answers from its four practice tests on the morning of the exam as the single most useful last-minute activity. Needs a paid LinkedIn Learning subscription. Again one person's opinion; we did not evaluate the material and nothing here was written from it."
+  },
+  {
+    title: "Generative AI tools used to generate single-topic quizzes",
+    url: "https://www.isc2.org/insights/2026/08/inside-the-updated-isc2-cc-exam",
+    kind: "Study technique (third party)",
+    freshness: "unverified",
+    use: "candidate-opinion",
+    note:
+      "The candidate rated asking an AI tool for focused quizzes on a weak topic as an effective drill, which is essentially what this site automates with its per-objective practice. Two cautions of our own: a generated question can be confidently wrong, so check it against the outline, and do not paste anything confidential into a public tool \u2014 which is itself an objective in Domains 1 and 4."
   },
   {
     title: "Shared Google Doc study notes",

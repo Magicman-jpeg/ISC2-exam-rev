@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# tools/check.sh — the project's whole check suite: syntax, then bank schema.
+# tools/check.sh — the project's whole check suite: syntax, bank schema, then page integration.
 # Run from anywhere: ./tools/check.sh
 set -euo pipefail
 
@@ -15,3 +15,7 @@ done < <(find assets/js data -type f -name '*.js' -print0 | sort -z)
 echo
 echo "== node tools/validate-bank.mjs =="
 node tools/validate-bank.mjs
+
+echo
+echo "== node tools/smoke.mjs =="
+node tools/smoke.mjs

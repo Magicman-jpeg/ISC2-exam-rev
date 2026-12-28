@@ -834,5 +834,239 @@ CC_BANK.register("d3", [
     ],
     tags: ["scenario", "uncertain-numbering"],
     difficulty: "stretch"
+  },
+
+  /* --- Manager's answer drill: BEST / MOST / FIRST ------------------------
+   * Several options in each of these items are technically defensible. The reasoningRule field
+   * names the rung of the ordering ladder on exam.html that decides between them. */
+  {
+    id: "D3-041",
+    domain: 3,
+    objectiveRef: "3.1",
+    stem:
+      "An access review finds that a developer who left the company six weeks ago still has an active account with access to source code. What should the administrator do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Disable the account, following the organisation's leaver procedure.",
+        explanation:
+          "Correct. The account is an open door that should have been shut six weeks ago, and disabling is the authorised, reversible step the leaver procedure already specifies. It stops the exposure immediately while preserving the account, its group memberships and its logs for the review that follows."
+      },
+      {
+        key: "B",
+        text: "Delete the account so it cannot be re-enabled.",
+        explanation:
+          "Incorrect. Deletion destroys the group memberships, the audit trail and sometimes the data the account owned, all of which the follow-up investigation needs. Deprovisioning disables first and deletes later, after retention requirements are satisfied."
+      },
+      {
+        key: "C",
+        text: "Review the account's activity logs for the past six weeks before touching it.",
+        explanation:
+          "Incorrect as the first action, and the log review genuinely matters. It takes hours or days, and the account stays usable for every one of them. Disable takes seconds and does not hinder the review afterwards."
+      },
+      {
+        key: "D",
+        text: "Raise a ticket with human resources to confirm the person has really left.",
+        explanation:
+          "Incorrect. The access review has already established the leaving date. Waiting for a confirmation you already hold keeps the exposure open for the sake of a formality, and the leaver procedure authorises the administrator to act on it."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Contain the exposure using the authorised, reversible step. Disable before delete, always: it closes the access now and keeps the evidence for the investigation that follows.",
+    sourceNotes: [
+      {
+        claim: "Identity life cycle management covers provisioning, access review and deprovisioning.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D3-042",
+    domain: 3,
+    objectiveRef: "3.2",
+    stem:
+      "A developer needs administrative rights on a production database for two days to diagnose a performance fault. Which approach is BEST?",
+    options: [
+      {
+        key: "A",
+        text: "Grant time-bound privileged access through the approval process, scoped to what the diagnosis needs and logged.",
+        explanation:
+          "Correct. The business need is real, so the answer is not to refuse: it is to meet the need with the narrowest, shortest, most accountable grant available. Approval, scope, an expiry and logging are what separate privileged access management from simply handing over the keys."
+      },
+      {
+        key: "B",
+        text: "Add the developer to the database administrators group and remove them when the work is finished.",
+        explanation:
+          "Incorrect. A standing group membership with a manual removal is how permanent privilege is created: the removal depends on somebody remembering, and the grant is far wider than the diagnosis requires. This is the privilege creep that access reviews keep finding."
+      },
+      {
+        key: "C",
+        text: "Let the developer use the shared database administrator account for the two days.",
+        explanation:
+          "Incorrect. A shared account destroys accountability, because nothing in the logs can tell the developer's actions from anyone else's, and that defeats non-repudiation. Privileged actions must be attributable to a person."
+      },
+      {
+        key: "D",
+        text: "Refuse, and ask the developer to reproduce the fault in the test environment instead.",
+        explanation:
+          "Incorrect as the best answer, though it is the right instinct and worth trying. Some production faults depend on production data volume or load and cannot be reproduced, and a blanket refusal that leaves a production problem undiagnosed is how people end up working around the control entirely."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "When a legitimate need conflicts with least privilege, the answer is the narrowest authorised grant, not a refusal and not a wide one. Time-bound, scoped, approved and logged is the pattern.",
+    sourceNotes: [
+      {
+        claim: "Logical access controls cover least privilege, privileged access and the access control models.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D3-043",
+    domain: 3,
+    objectiveRef: "3.3",
+    stem:
+      "An employee badges into a secure floor and a stranger carrying boxes follows them through the door before it closes. What should the employee do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Report the entry to security straight away so they can locate and verify the person.",
+        explanation:
+          "Correct. Tailgating is defeated by the report, not by the challenge. Security can find the person on camera, verify whether they are an expected contractor, and escort them if not, all without the employee putting themselves in front of a stranger whose intentions are unknown."
+      },
+      {
+        key: "B",
+        text: "Physically stop the stranger and demand to see their badge.",
+        explanation:
+          "Incorrect. Challenging politely is encouraged in many organisations, but physically blocking an unknown person risks a confrontation, and no asset on that floor is worth an employee's safety. Awareness training that tells staff to intervene physically is training them badly."
+      },
+      {
+        key: "C",
+        text: "Make a note of it and raise it at the next team meeting as an awareness issue.",
+        explanation:
+          "Incorrect. The person is inside the controlled area now. A delayed report is an observation about a control weakness, which is useful, but it does nothing about the unverified individual currently on the floor."
+      },
+      {
+        key: "D",
+        text: "Hold the door open and ask the stranger to badge in behind them.",
+        explanation:
+          "Incorrect. This defeats the point of the control: the door is already open, so the second badge read proves nothing about whether the person was admitted. Each person passes the control on their own badge or they do not pass it."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Personal safety first, then the authorised process. Report rather than confront: security staff are trained and equipped for the verification, and an employee is not.",
+    sourceNotes: [
+      {
+        claim: "Physical access controls cover badges, visitor management, monitoring and tailgating.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "core"
+  },
+  {
+    id: "D3-044",
+    domain: 3,
+    objectiveRef: "3.2",
+    stem:
+      "An audit finds that the password for a service account running a payroll integration is known to five members of staff and has not changed in three years. Which action is MOST appropriate?",
+    options: [
+      {
+        key: "A",
+        text: "Bring the account under managed privileged access with an owner, rotation and no shared knowledge of the credential.",
+        explanation:
+          "Correct. The problem is not the age of one password, it is that a privileged credential sits outside any lifecycle: no owner, no rotation, no accountability for use. Managing it addresses all three at once and stops the situation recurring next year."
+      },
+      {
+        key: "B",
+        text: "Change the password and give the new one to the same five people.",
+        explanation:
+          "Incorrect. It resets the clock and leaves every structural problem in place: five people can still act indistinguishably as the account, and in three years an auditor will write the same finding again."
+      },
+      {
+        key: "C",
+        text: "Require multi-factor authentication on the service account.",
+        explanation:
+          "Incorrect. A service account authenticates unattended, so a factor that needs a human to approve it will break the payroll integration. Non-human identities are controlled through managed secrets, scoping and monitoring rather than through interactive factors."
+      },
+      {
+        key: "D",
+        text: "Replace the service account with each staff member's personal account.",
+        explanation:
+          "Incorrect. The integration runs unattended and must not depend on an individual who may leave or change role, which is exactly why service accounts exist. The fix is to manage the non-human identity properly, not to abolish it."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Fix the process, not the instance. When a finding describes a control that was never applied to a class of thing, the best answer brings that class into the lifecycle rather than patching this one occurrence.",
+    sourceNotes: [
+      {
+        claim: "Service accounts and AI bots are managed through the same identity life cycle as human users.",
+        url: "https://www.isc2.org/Certifications/CC/Certification-Exam-Outline",
+        label: "ISC2 CC exam outline (effective 1 September 2026)",
+        freshness: "current"
+      }
+    ],
+    tags: ["scenario", "managers-answer"],
+    difficulty: "stretch"
+  },
+  {
+    id: "D3-045",
+    domain: 3,
+    objectiveRef: "3.1",
+    stem:
+      "A team has connected an AI assistant to the customer records system using an API key one engineer created on their own account. What should the identity team do FIRST?",
+    options: [
+      {
+        key: "A",
+        text: "Register the integration as an owned identity in the normal life cycle, with its own credential and scoped access.",
+        explanation:
+          "Correct. The integration is a non-human identity operating with no owner, no review and no access scope of its own, and it inherits the privileges of whichever engineer made the key. Registering it is what puts it inside provisioning, review and deprovisioning like any other account."
+      },
+      {
+        key: "B",
+        text: "Revoke the API key immediately and leave the integration broken until it is approved.",
+        explanation:
+          "Incorrect as the first action. Revocation is a containment step, and it would be right if the integration were known to be abusing its access or handling data it must not touch. Here the fault is governance, so breaking a working business process before anyone has assessed it is a disproportionate first move."
+      },
+      {
+        key: "C",
+        text: "Ask the engineer to rename the key so it is clear what it is used for.",
+        explanation:
+          "Incorrect. A clearer label documents the problem without changing anything: the credential still belongs to a person, still carries their privileges, and still disappears or lingers when they change role."
+      },
+      {
+        key: "D",
+        text: "Add the AI assistant's network address to the allow list for the records system.",
+        explanation:
+          "Incorrect. Network-level permission is not identity. Allow-listing confirms where the traffic comes from and says nothing about who the integration is, what it may do, or who is accountable for it."
+      }
+    ],
+    answer: "A",
+    reasoningRule:
+      "Put the thing inside the authorised process before optimising it. Service accounts and AI integrations go through the same joiner-mover-leaver life cycle as people, so the first fix is an owner and a scope, not a label or an allow list.",
+    sourceNotes: [
+      {
+        claim: "AI material was added across the CC domains with the outline effective September 2026.",
+        url: "https://www.isc2.org/insights/2026/08/inside-the-updated-isc2-cc-exam",
+        label: "ISC2 Insights, August 2026",
+        freshness: "current"
+      }
+    ],
+    tags: ["new-in-2026", "ai", "scenario", "managers-answer"],
+    difficulty: "stretch"
   }
 ]);

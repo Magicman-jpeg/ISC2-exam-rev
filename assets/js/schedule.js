@@ -5,9 +5,9 @@
  *
  * THE 44 HOURS ARE A CEILING, NOT A TARGET (docs/BRIEF-ADDENDUM.md section 1). The arithmetic:
  *   44 h available  -  16 h sleep (two 8 h nights)  -  4 h meals and breaks  =  24 h at the desk,
- *   of which 5 h are fixed (orientation 0.5, mock exam 2, mistake review 1.5, final light review 1),
- *   leaving 19 h of domain study split in proportion to the official exam weights
- *   (24 / 17.3 / 20 / 21.3 / 17.3).
+ *   of which 6 h are fixed (orientation 0.5, exam technique 1, mock exam 2, mistake review 1.5,
+ *   final light review 1), leaving 18 h of domain study split in proportion to the official exam
+ *   weights (24 / 17.3 / 20 / 21.3 / 17.3).
  * The sleep and break blocks are scheduled explicitly so the plan cannot be read as "study for
  * 44 hours straight", and the whole plan fits inside the 44 h window.
  *
@@ -28,15 +28,21 @@ var CC_SCHEDULE = (function (global) {
   var BREAK_HOURS = 4;
   var DESK_HOURS = AVAILABLE_HOURS - SLEEP_HOURS * SLEEP_BLOCKS - BREAK_HOURS; /* 24 */
 
-  /* Fixed blocks that are not domain study: orientation, mock, mistake review, final review. */
+  /* Fixed blocks that are not domain study: orientation, exam technique, mock, mistake review,
+   * final review. */
   var ORIENTATION_HOURS = 0.5;
+  var TECHNIQUE_HOURS = 1;
   var MOCK_HOURS = 2;
   var MISTAKE_REVIEW_HOURS = 1.5;
   var FINAL_REVIEW_HOURS = 1;
-  var FIXED_HOURS = ORIENTATION_HOURS + MOCK_HOURS + MISTAKE_REVIEW_HOURS + FINAL_REVIEW_HOURS;
+  var FIXED_HOURS =
+    ORIENTATION_HOURS + TECHNIQUE_HOURS + MOCK_HOURS + MISTAKE_REVIEW_HOURS + FINAL_REVIEW_HOURS;
 
   /* What is left for the five domains, split by weight. */
-  var DOMAIN_STUDY_HOURS = DESK_HOURS - FIXED_HOURS; /* 19 */
+  var DOMAIN_STUDY_HOURS = DESK_HOURS - FIXED_HOURS; /* 18 */
+
+  /* The three heaviest domains, in weight order, which the final review block concentrates on. */
+  var HEAVIEST_DOMAINS = [1, 4, 3];
 
   /* Break lengths, chosen so the breaks total the 4 h allowance above. */
   var SHORT_BREAK = 0.25; /* between a domain's reading and its practice */
@@ -115,7 +121,7 @@ var CC_SCHEDULE = (function (global) {
           kind: "sleep",
           label: "Sleep",
           hours: SLEEP_HOURS,
-          note: "Not optional. Recall collapses without it, and this is a recall exam."
+          note: "Scheduled, because this is a recall exam and recall needs sleep."
         });
       }
     }
@@ -126,6 +132,14 @@ var CC_SCHEDULE = (function (global) {
       hours: ORIENTATION_HOURS,
       href: "sources.html",
       note: "Read this first so you know which of your own notes are out of date."
+    });
+
+    push({
+      kind: "review",
+      label: "Exam technique: BEST / MOST / FIRST and how the adaptive exam behaves",
+      hours: TECHNIQUE_HOURS,
+      href: "exam.html",
+      note: "Learn how the questions are worded before you spend 18 hours on the content."
     });
 
     [1, 2, 3, 4, 5].forEach(function (n) {
@@ -176,16 +190,24 @@ var CC_SCHEDULE = (function (global) {
         kind: "sleep",
         label: "Sleep before the exam",
         hours: SLEEP_HOURS,
-        note: "The last night matters more than the last hour of cramming."
+        note: "Scheduled, because this is a recall exam and recall needs sleep."
       });
     }
 
     push({
       kind: "rest",
-      label: "Light review and stop",
+      label:
+        "Final review: one sentence per bullet across domains " +
+        HEAVIEST_DOMAINS.join(", ") +
+        ", then stop",
       hours: FINAL_REVIEW_HOURS,
-      href: "quiz.html?mode=missed",
-      note: "Skim your weakest domain, then close the laptop. No new material today."
+      href: "selfcheck.html?filter=weak",
+      note:
+        "No new material. Work the objective bullets for the three heaviest domains first \u2014 " +
+        HEAVIEST_DOMAINS.map(function (n) {
+          return "domain " + n + " at " + WEIGHTS[n] + "%";
+        }).join(", ") +
+        " \u2014 then close the laptop."
     });
 
     return list;
@@ -299,7 +321,7 @@ var CC_SCHEDULE = (function (global) {
       '<p class="mb-3">' +
       "Your " + AVAILABLE_HOURS + " available hours, spent deliberately: <strong>" +
       data.totals.study + " hours of domain study</strong> split by the official exam weights, " +
-      data.totals.other + " hours of orientation, mock exam and mistake review, " +
+      data.totals.other + " hours of orientation, exam technique, mock exam and mistake review, " +
       data.totals.break + " hours of breaks and " + data.totals.sleep + " hours of sleep in " +
       SLEEP_BLOCKS + " blocks \u2014 " + data.totals.all + " hours in all. The " + AVAILABLE_HOURS +
       " hours are a ceiling on what you said is available, not a target to fill." +
@@ -328,6 +350,7 @@ var CC_SCHEDULE = (function (global) {
     AVAILABLE_HOURS: AVAILABLE_HOURS,
     DESK_HOURS: DESK_HOURS,
     DOMAIN_STUDY_HOURS: DOMAIN_STUDY_HOURS,
+    HEAVIEST_DOMAINS: HEAVIEST_DOMAINS,
     WEIGHTS: WEIGHTS,
     domainHours: domainHours,
     remaining: remaining,

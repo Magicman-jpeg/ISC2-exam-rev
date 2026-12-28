@@ -2,7 +2,7 @@
  * assets/js/storage.js — the only place that touches localStorage.
  *
  * Keys are namespaced and carry the schema version: cc.v1.prefs, cc.v1.progress, cc.v1.missed,
- * cc.v1.streak. Absent, unreadable or corrupt values resolve to the default for that key, so a
+ * cc.v1.streak, cc.v1.selfcheck. Absent, unreadable or corrupt values resolve to the default for that key, so a
  * half-written store never breaks a study session. localStorage itself can throw (private mode,
  * file:// in some browsers), so every access is guarded.
  */
@@ -19,7 +19,10 @@ var CC_STORE = (function (global) {
     progress: { items: {}, domains: {} },
     /* missed: { "D1-001": { streak: 0, addedAt: <ms> } } — an item retires at streak 2. */
     missed: {},
-    streak: { days: 0, lastStudyDate: null, xp: 0 }
+    streak: { days: 0, lastStudyDate: null, xp: 0 },
+    /* selfcheck: { "<objectiveId>::<bullet index>": "yes" | "shaky" } — the one-sentence-per-bullet
+     * self-rating. A bullet with no entry is simply unrated. */
+    selfcheck: {}
   };
 
   function defaultFor(key) {

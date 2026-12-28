@@ -18,9 +18,18 @@ const QUESTIONS_DIR = join(ROOT, "data", "questions");
 
 const ID_PATTERN = /^D[1-5]-\d{3}$/;
 const ALLOWED_FRESHNESS = ["current", "pre-2026-outline", "unverified"];
-const ALLOWED_TAGS = ["new-in-2026", "ai", "scenario", "definition", "uncertain-numbering"];
+const ALLOWED_TAGS = [
+  "new-in-2026",
+  "ai",
+  "scenario",
+  "definition",
+  "uncertain-numbering",
+  "managers-answer"
+];
 const ALLOWED_DIFFICULTY = ["core", "stretch"];
 const MAX_CLAIM_WORDS = 30;
+/* docs/EXAM-DAY-ADDENDUM.md R1: the BEST / MOST / FIRST drill ships with at least this many items. */
+const MIN_MANAGERS_ANSWER_ITEMS = 25;
 
 const violations = [];
 
@@ -191,6 +200,18 @@ function validateItem(item, where, refs, seenIds) {
   if (!ALLOWED_DIFFICULTY.includes(item.difficulty)) {
     fail(label, `difficulty ${JSON.stringify(item.difficulty)} is not one of ${ALLOWED_DIFFICULTY.join(", ")}`);
   }
+
+  /* A manager's-answer item must name the reasoning rule, not just mark the answer (R1). */
+  if (Array.isArray(item.tags) && item.tags.includes("managers-answer")) {
+    if (!isNonEmptyString(item.reasoningRule)) {
+      fail(label, 'tagged "managers-answer" but has no reasoningRule naming why this answer outranks the others');
+    }
+    if (isNonEmptyString(item.stem) && !/\b(BEST|MOST|FIRST)\b/.test(item.stem)) {
+      fail(label, 'tagged "managers-answer" but the stem does not ask for the BEST, MOST or FIRST action');
+    }
+  } else if (item.reasoningRule !== undefined) {
+    fail(label, 'has a reasoningRule but is not tagged "managers-answer"');
+  }
 }
 
 /* --- Run ---------------------------------------------------------------- */
@@ -200,6 +221,7 @@ function main() {
   const registered = loadBank();
   const seenIds = new Set();
   const perDomain = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  let managersAnswer = 0;
 
   for (const entry of registered) {
     entry.items.forEach((item, index) => {
@@ -207,7 +229,15 @@ function main() {
       if (Number.isInteger(item?.domain) && perDomain[item.domain] !== undefined) {
         perDomain[item.domain] += 1;
       }
+      if (Array.isArray(item?.tags) && item.tags.includes("managers-answer")) managersAnswer += 1;
     });
+  }
+
+  if (managersAnswer < MIN_MANAGERS_ANSWER_ITEMS) {
+    fail(
+      "bank",
+      `only ${managersAnswer} items are tagged "managers-answer"; the BEST/MOST/FIRST drill needs at least ${MIN_MANAGERS_ANSWER_ITEMS}`
+    );
   }
 
   if (violations.length > 0) {
@@ -222,6 +252,7 @@ function main() {
     total += perDomain[n];
   }
   console.log(`Total: ${total} items`);
+  console.log(`Manager's answer drill (BEST / MOST / FIRST): ${managersAnswer} items`);
   process.exit(0);
 }
 
