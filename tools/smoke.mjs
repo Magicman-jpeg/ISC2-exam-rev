@@ -367,6 +367,32 @@ ok(
     `(${mockResult.scaled}/1000), hearts untouched`
 );
 
+/* --- 9. Every design token in use is declared ------------------------------------------------- */
+
+/* Inline styles in the pages and the JS templates read var(--cc-*) tokens. A token renamed or
+ * dropped from app.css fails silently in the browser (the property just resets), so every name
+ * referenced anywhere must be declared in the light :root block, which is the base theme. */
+const appCss = readFileSync(join(ROOT, "assets/css/app.css"), "utf8");
+const rootBlock = appCss.match(/(?:^|\n)\s*:root\s*\{([^}]*)\}/);
+if (!rootBlock) {
+  fail("assets/css/app.css", "has no plain :root { … } token block");
+} else {
+  const declared = new Set([...rootBlock[1].matchAll(/(--cc-[\w-]+)\s*:/g)].map((m) => m[1]));
+  const tokenSources = [
+    ...PAGES,
+    ...readdirSync(join(ROOT, "assets/js")).filter((n) => n.endsWith(".js")).map((n) => `assets/js/${n}`),
+    "assets/css/app.css"
+  ];
+  const referenced = new Set();
+  for (const rel of tokenSources) {
+    for (const m of readFileSync(join(ROOT, rel), "utf8").matchAll(/var\(\s*(--cc-[\w-]+)/g)) {
+      referenced.add(m[1]);
+      if (!declared.has(m[1])) fail(rel, `uses var(${m[1]}), which the light :root block of app.css does not declare`);
+    }
+  }
+  ok(`design tokens: ${referenced.size} var(--cc-*) names referenced across ${tokenSources.length} files, all declared in :root`);
+}
+
 /* --- Report ------------------------------------------------------------------------------------ */
 
 for (const note of notes) console.log(`ok  ${note}`);

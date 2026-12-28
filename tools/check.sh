@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# tools/check.sh — the project's whole check suite: syntax, bank schema, then page integration.
+# tools/check.sh — the project's whole check suite: syntax, bank schema, page integration, then
+# the localStorage key and shape guard.
 # Run from anywhere: ./tools/check.sh
 set -euo pipefail
 
@@ -19,3 +20,7 @@ node tools/validate-bank.mjs
 echo
 echo "== node tools/smoke.mjs =="
 node tools/smoke.mjs
+
+echo
+echo "== node tools/storage-keys.mjs =="
+node tools/storage-keys.mjs
