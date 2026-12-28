@@ -260,7 +260,7 @@ var CC_SCHEDULE = (function (global) {
     if (!mount) return;
     var left = remaining();
 
-    mount.className = "cc-card cc-glow p-4";
+    mount.className = "cc-card p-4";
     mount.innerHTML =
       '<h2 class="text-lg font-semibold">Exam: 30 December 2026, 09:00</h2>' +
       '<p class="text-2xl font-bold mt-1" role="timer" aria-live="off">' +
@@ -298,7 +298,7 @@ var CC_SCHEDULE = (function (global) {
 
         return (
           '<li class="cc-card p-3">' +
-          '<p class="text-sm" style="color:var(--cc-text-muted)">' +
+          '<p class="cc-meta">' +
           escapeHTML(when) + " \u00b7 " + escapeHTML(formatHours(block.hours)) +
           ' \u00b7 <span class="cc-tag">' + escapeHTML(block.kind) + "</span></p>" +
           '<p class="font-semibold">' + label + "</p>" +

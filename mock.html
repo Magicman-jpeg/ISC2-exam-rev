@@ -4,15 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock exam · ISC2 CC revision</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
 <a class="cc-skip-link" href="#main">Skip to main content</a>
 <div id="cc-chrome"></div>
 
 <main id="main" class="max-w-3xl mx-auto px-4 py-6">
-  <h1 class="text-2xl font-bold mb-1">Timed mock exam</h1>
+  <h1 class="cc-title mb-1">Timed mock exam</h1>
   <p class="mb-4" style="color:var(--cc-text-muted)">
     125 questions drawn at the official domain weights, 120 minutes, scored out of 1000 with the pass
     mark at 700.
@@ -37,24 +44,26 @@
   <div id="cc-mock"></div>
 </main>
 
-<script src="data/outline.js"></script>
-<script src="assets/js/bank.js"></script>
-<script src="data/questions/d1.js"></script>
-<script src="data/questions/d2.js"></script>
-<script src="data/questions/d3.js"></script>
-<script src="data/questions/d4.js"></script>
-<script src="data/questions/d5.js"></script>
-<script src="assets/js/storage.js"></script>
-<script src="assets/js/chrome.js"></script>
-<script src="assets/js/sound.js"></script>
+<script src="data/outline.js" defer></script>
+<script src="assets/js/bank.js" defer></script>
+<script src="data/questions/d1.js" defer></script>
+<script src="data/questions/d2.js" defer></script>
+<script src="data/questions/d3.js" defer></script>
+<script src="data/questions/d4.js" defer></script>
+<script src="data/questions/d5.js" defer></script>
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/chrome.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
 <!-- progress.js so a mock awards XP and advances the daily streak like a quiz does. Hearts are
      left alone in mock mode: a full paper must not be shortened or coloured by them. -->
-<script src="assets/js/progress.js"></script>
-<script src="assets/js/mock.js"></script>
+<script src="assets/js/progress.js" defer></script>
+<script src="assets/js/mock.js" defer></script>
 <script>
-  renderChrome();
-  CC_SOUND.mount();
-  CC_MOCK.init();
+  document.addEventListener("DOMContentLoaded", function () {
+    renderChrome();
+    CC_SOUND.mount();
+    CC_MOCK.init();
+  });
 </script>
 </body>
 </html>

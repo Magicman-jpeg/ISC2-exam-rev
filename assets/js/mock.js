@@ -48,6 +48,10 @@
       .replace(/"/g, "&quot;");
   }
 
+  function icon(n) {
+    return (global.CC_ICONS && global.CC_ICONS[n]) || "";
+  }
+
   function announce(message) {
     if (el.live) el.live.textContent = message;
   }
@@ -157,22 +161,25 @@
 
     el.root.innerHTML =
       '<div class="cc-card p-4 mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">' +
-      '<p class="font-semibold">Question ' +
+      '<p class="cc-meta">Question ' +
       (state.index + 1) +
       " of " +
       state.items.length +
       "</p>" +
-      '<p class="text-sm" style="color:var(--cc-text-muted)">Answered ' +
+      '<p class="cc-meta">Answered ' +
       Object.keys(state.answers).length +
       " of " +
       state.items.length +
       "</p>" +
-      '<p class="ml-auto font-bold" aria-label="Time remaining">\u23f1 <time id="cc-mock-clock">' +
+      '<p class="ml-auto cc-meta font-bold tabular-nums" style="color:var(--cc-text)" aria-label="Time remaining">\u23f1 <time id="cc-mock-clock">' +
       formatClock(state.endsAt - Date.now()) +
       "</time></p>" +
+      '<div class="cc-bar basis-full" aria-hidden="true"><span style="width:' +
+      Math.round((Object.keys(state.answers).length / state.items.length) * 100) +
+      '%"></span></div>' +
       "</div>" +
       '<div class="cc-card p-5">' +
-      '<p class="text-sm" style="color:var(--cc-text-muted)">Domain ' +
+      '<p class="cc-meta">Domain ' +
       item.domain +
       " \u00b7 " +
       escapeHTML(domainTitle(item.domain)) +
@@ -401,6 +408,7 @@
               '<li class="cc-explanation ' +
               (right ? "cc-explanation--correct" : "cc-explanation--incorrect") +
               '"><strong>' +
+              icon(right ? "check" : "cross") +
               escapeHTML(option.key) +
               " \u2014 " +
               (right ? "correct" : "incorrect") +
@@ -460,11 +468,16 @@
   function renderResult(result, auto) {
     el.root.innerHTML =
       '<div class="cc-card p-5">' +
-      '<h2 class="text-xl font-bold mb-1">' +
+      '<h2 class="text-xl font-bold mb-1 cc-icon-inline">' +
+      '<span class="' +
+      (result.passed ? "cc-verdict--correct" : "cc-verdict--incorrect") +
+      '">' +
+      icon(result.passed ? "check" : "cross") +
+      "</span>" +
       (result.passed ? "Pass on this form" : "Below the pass mark on this form") +
       "</h2>" +
       (auto ? '<p class="mb-2"><strong>Time ran out, so the paper was submitted for you.</strong></p>' : "") +
-      '<p class="text-3xl font-bold ' +
+      '<p class="cc-title my-3 tabular-nums ' +
       (result.passed ? "cc-verdict--correct" : "cc-verdict--incorrect") +
       '">' +
       result.scaled +

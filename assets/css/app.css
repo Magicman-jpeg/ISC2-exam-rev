@@ -1,37 +1,311 @@
 /*
- * assets/css/app.css — palette tokens, focus visibility, skip link and motion preferences.
- * Tailwind (CDN) handles layout; this file owns accessibility and the few custom effects.
+ * assets/css/app.css — design tokens, fonts, focus visibility, skip link and motion preferences.
+ * Tailwind (CDN) handles layout; this file owns the bryl-minimal visual layer and accessibility.
+ * Tailwind injects its own <style> after this file, so equal-specificity rules there win: style
+ * through cc-* classes, and set the font family on body (preflight sets it on html).
  *
  * Rule enforced here: decorative effects live on page chrome and backgrounds only. Question and
  * option text never sits on top of an animated or translucent surface.
+ *
+ * Themes: no data-theme attribute on <html> follows the OS; data-theme="light" or "dark" is an
+ * explicit choice (assets/js/theme.js, stored as the optional cc.v1.prefs.theme). The dark tokens
+ * are declared twice, identically, and tools/contrast.mjs fails if the two copies drift apart.
  */
 
-:root {
-  /* All foreground/background pairs below meet WCAG AA (>= 4.5:1) at body text size. */
-  --cc-bg: #0f172a;            /* slate-900 */
-  --cc-surface: #1e293b;       /* slate-800 */
-  --cc-surface-raised: #273449;
-  --cc-border: #475569;        /* slate-600 */
-  --cc-text: #f1f5f9;          /* slate-100 on --cc-bg  => 15.4:1 */
-  --cc-text-muted: #cbd5e1;    /* slate-300 on --cc-surface => 10.3:1 */
-  --cc-accent: #7dd3fc;        /* sky-300 on --cc-bg => 10.6:1 */
-  --cc-accent-ink: #082f49;    /* for text on an accent fill */
-  --cc-correct: #86efac;       /* green-300 on --cc-surface => 9.9:1 */
-  --cc-incorrect: #fca5a5;     /* red-300 on --cc-surface => 7.6:1 */
-  --cc-notice-bg: #fef3c7;     /* amber-100 */
-  --cc-notice-ink: #452c03;    /* on --cc-notice-bg => 11.2:1 */
-  --cc-focus: #fde047;         /* yellow-300 */
+/* --- Self-hosted fonts (SIL Open Font License, see assets/fonts/*OFL*) ------ */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("../fonts/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/SourceSerif4-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/SourceSerif4-It.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/SourceSerif4-Semibold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Tokens: light (default) ------------------------------------------------
+ * Every text-on-background pair is checked against WCAG AA in both themes by tools/contrast.mjs.
+ * Monochrome except --cc-correct / --cc-incorrect, which only answer feedback may use, and only
+ * next to an icon and a text label. */
+
+:root {
+  color-scheme: light dark;
+
+  --cc-gray-50: #fafafa;
+  --cc-gray-100: #f5f5f5;
+  --cc-gray-200: #e9e9e9;
+  --cc-gray-300: #d4d4d4;
+  --cc-gray-400: #a3a3a3;
+  --cc-gray-500: #737373;
+  --cc-gray-600: #525252;
+  --cc-gray-700: #404040;
+  --cc-gray-800: #262626;
+  --cc-gray-900: #171717;
+  --cc-gray-950: #0a0a0a;
+
+  --cc-bg: #ffffff;
+  --cc-surface: #fafafa;
+  --cc-surface-raised: #f5f5f5;
+  --cc-border: #e9e9e9;
+  --cc-border-strong: #d4d4d4;
+  --cc-ink: #0a0a0a;
+  --cc-text: #0a0a0a;
+  --cc-text-muted: #6b6b6b;
+  --cc-text-faint: #6b6b6b;
+  --cc-accent: #0a0a0a;
+  --cc-accent-ink: #ffffff;
+  --cc-correct: #15803d;
+  --cc-incorrect: #b91c1c;
+  --cc-notice-bg: #0a0a0a;
+  --cc-notice-ink: #ffffff;
+  --cc-focus: #0a0a0a;
+  --cc-btn-lip: #404040;
+  --cc-shadow-card: 0 8px 22px -14px rgb(0 0 0 / 0.25);
+  --cc-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.5' cy='4.5' r='1' fill='%230a0a0a' fill-opacity='0.9'/%3E%3C/svg%3E");
+
+  --cc-font-sans: "Geist", system-ui, sans-serif;
+  --cc-font-mono: "Geist Mono", ui-monospace, monospace;
+  --cc-font-pixel: "Geist Pixel", "Geist Mono", ui-monospace, monospace;
+  --cc-font-serif: "Source Serif 4", Georgia, serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* --- Tokens: dark, explicit choice (keep identical to the system block below) --- */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --cc-gray-50: #18181b;
+  --cc-gray-100: #1e1e22;
+  --cc-gray-200: #2a2a30;
+  --cc-gray-300: #3a3a42;
+  --cc-gray-400: #8a8a92;
+  --cc-gray-500: #a0a0a8;
+  --cc-gray-600: #b4b4bb;
+  --cc-gray-700: #c8c8ce;
+  --cc-gray-800: #dcdce0;
+  --cc-gray-900: #ececee;
+  --cc-gray-950: #f4f4f5;
+
+  --cc-bg: #0c0c0f;
+  --cc-surface: #18181b;
+  --cc-surface-raised: #1e1e22;
+  --cc-border: #2a2a30;
+  --cc-border-strong: #3a3a42;
+  --cc-ink: #f4f4f5;
+  --cc-text: #f4f4f5;
+  --cc-text-muted: #a0a0a8;
+  --cc-text-faint: #8a8a92;
+  --cc-accent: #f4f4f5;
+  --cc-accent-ink: #0c0c0f;
+  --cc-correct: #4ade80;
+  --cc-incorrect: #f87171;
+  --cc-notice-bg: #f4f4f5;
+  --cc-notice-ink: #0c0c0f;
+  --cc-focus: #f4f4f5;
+  --cc-btn-lip: #8a8a92;
+  --cc-shadow-card: 0 1px 0 rgb(0 0 0 / 0.4);
+  --cc-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.5' cy='4.5' r='1' fill='%23f4f4f5' fill-opacity='0.42'/%3E%3C/svg%3E");
+}
+
+/* --- Tokens: dark, following the OS (keep identical to the explicit block above) --- */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --cc-gray-50: #18181b;
+    --cc-gray-100: #1e1e22;
+    --cc-gray-200: #2a2a30;
+    --cc-gray-300: #3a3a42;
+    --cc-gray-400: #8a8a92;
+    --cc-gray-500: #a0a0a8;
+    --cc-gray-600: #b4b4bb;
+    --cc-gray-700: #c8c8ce;
+    --cc-gray-800: #dcdce0;
+    --cc-gray-900: #ececee;
+    --cc-gray-950: #f4f4f5;
+
+    --cc-bg: #0c0c0f;
+    --cc-surface: #18181b;
+    --cc-surface-raised: #1e1e22;
+    --cc-border: #2a2a30;
+    --cc-border-strong: #3a3a42;
+    --cc-ink: #f4f4f5;
+    --cc-text: #f4f4f5;
+    --cc-text-muted: #a0a0a8;
+    --cc-text-faint: #8a8a92;
+    --cc-accent: #f4f4f5;
+    --cc-accent-ink: #0c0c0f;
+    --cc-correct: #4ade80;
+    --cc-incorrect: #f87171;
+    --cc-notice-bg: #f4f4f5;
+    --cc-notice-ink: #0c0c0f;
+    --cc-focus: #f4f4f5;
+    --cc-btn-lip: #8a8a92;
+    --cc-shadow-card: 0 1px 0 rgb(0 0 0 / 0.4);
+    --cc-halftone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Ccircle cx='4.5' cy='4.5' r='1' fill='%23f4f4f5' fill-opacity='0.42'/%3E%3C/svg%3E");
+  }
+}
+
+/* --- Base ------------------------------------------------------------------ */
 
 html {
   background-color: var(--cc-bg);
   color: var(--cc-text);
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: 6rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cc-gray-300) transparent;
 }
 
 body {
   background-color: var(--cc-bg);
   color: var(--cc-text);
+  font-family: var(--cc-font-sans);
+  font-size: 15px;
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Theme crossfade: named properties only, never `all`. Effects off and reduced motion cancel it. */
+body,
+.cc-card,
+.cc-option {
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s;
+}
+
+::selection {
+  background: var(--cc-ink);
+  color: var(--cc-bg);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cc-gray-300);
+  border-radius: 999px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--cc-ink);
+}
+
+/* --- Type roles -------------------------------------------------------------- */
+
+/* Page titles: pixel display face, authored casing. */
+.cc-title {
+  font-family: var(--cc-font-pixel);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-wrap: balance;
+  font-synthesis: none;
+}
+
+@media (min-width: 1024px) {
+  .cc-title {
+    font-size: 3rem;
+  }
+}
+
+/* Mono micro-label: metadata only (timers, counts, positions, tags). Never subtitles or body. */
+.cc-meta {
+  font-family: var(--cc-font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--cc-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long-form reading text. */
+.cc-prose {
+  font-family: var(--cc-font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+.cc-h2,
+.cc-h3 {
+  font-family: var(--cc-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.cc-h2 {
+  font-size: 1.3rem;
+}
+
+.cc-h3 {
+  font-size: 1.1rem;
+}
+
+/* --- Links ------------------------------------------------------------------ */
+
+main a,
+.cc-footer a {
+  text-decoration-color: color-mix(in srgb, currentColor 25%, transparent);
+  text-underline-offset: 2px;
+}
+
+main a:hover,
+.cc-footer a:hover {
+  text-decoration-color: currentColor;
 }
 
 /* --- Focus visibility -------------------------------------------------- */
@@ -39,7 +313,6 @@ body {
 :focus-visible {
   outline: 3px solid var(--cc-focus);
   outline-offset: 2px;
-  border-radius: 2px;
 }
 
 /* Keep a visible ring for browsers that only fire :focus on programmatic focus. */
@@ -60,7 +333,7 @@ body {
   background: var(--cc-accent);
   color: var(--cc-accent-ink);
   font-weight: 600;
-  border-radius: 0 0 0.375rem 0.375rem;
+  border-radius: 0 0 6px 6px;
   transition: top 120ms ease-out;
 }
 
@@ -73,9 +346,9 @@ body {
 .cc-staleness-banner {
   background: var(--cc-notice-bg);
   color: var(--cc-notice-ink);
-  border-bottom: 2px solid #b45309;
+  border-bottom: 1px solid var(--cc-border);
   padding: 0.5rem 1rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   animation: none !important;
   transition: none !important;
@@ -85,67 +358,335 @@ body {
 .cc-staleness-banner a {
   color: var(--cc-notice-ink);
   text-decoration: underline;
+  text-underline-offset: 2px;
   font-weight: 600;
 }
 
 /* --- Chrome ------------------------------------------------------------- */
 
-.cc-header {
-  background: var(--cc-surface);
-  border-bottom: 1px solid var(--cc-border);
+/* #cc-chrome is only a mount point. Without a box of its own, the sticky top bar sticks to the
+ * page instead of to this wrapper. */
+#cc-chrome {
+  display: contents;
 }
 
-.cc-nav a {
+.cc-brand {
+  font-family: var(--cc-font-pixel);
+  font-size: 1.125rem;
+  line-height: 1.2;
   color: var(--cc-text);
-  padding: 0.35rem 0.6rem;
-  border-radius: 0.375rem;
   text-decoration: none;
 }
 
-.cc-nav a:hover {
+.cc-icon {
+  flex: 0 0 auto;
+}
+
+.cc-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Below 1024px: sticky top bar, about 90% opaque with a blur behind it. */
+.cc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--cc-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-topbar-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* 1024px and up: fixed 14rem sidebar; body padding moves the content clear of it. */
+.cc-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  width: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+  background: var(--cc-bg);
+  border-right: 1px solid var(--cc-border);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cc-sidebar .cc-brand {
+  padding: 0 0.5rem;
+}
+
+.cc-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.cc-nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  color: var(--cc-text-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.cc-nav-list a:hover {
+  color: var(--cc-text);
   background: var(--cc-surface-raised);
-  text-decoration: underline;
 }
 
-.cc-nav a[aria-current="page"] {
-  background: var(--cc-accent);
-  color: var(--cc-accent-ink);
+.cc-nav-list a[aria-current="page"] {
+  color: var(--cc-text);
   font-weight: 600;
 }
 
-.cc-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  border: 1px solid var(--cc-border);
+.cc-prefs-slot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--cc-border);
+}
+
+.cc-sidebar .cc-prefs-slot {
+  margin-top: auto;
+}
+
+.cc-prefs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.cc-theme-toggle {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.cc-theme-toggle legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--cc-text-muted);
+}
+
+.cc-theme-toggle label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 0.75rem;
+  cursor: pointer;
+}
+
+/* Below 1024px the menu is a native modal <dialog>, full viewport. Escape closes it natively. */
+.cc-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cc-menu::backdrop {
+  background: color-mix(in srgb, var(--cc-ink, #0a0a0a) 30%, transparent);
+}
+
+html:has(.cc-menu[open]) {
+  overflow: hidden;
+}
+
+.cc-menu-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 0.5rem 1rem 1.5rem;
+}
+
+.cc-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+}
+
+.cc-menu .cc-nav-list a {
+  font-size: 1.0625rem;
+  padding: 0.6rem 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-left: 14rem;
+  }
+
+  .cc-topbar {
+    display: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .cc-sidebar {
+    display: none;
+  }
+}
+
+/* --- Footer and privacy note ------------------------------------------------ */
+
+.cc-footer {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--cc-border);
+  color: var(--cc-text-muted);
+}
+
+.cc-privacy summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 0.875rem;
   color: var(--cc-text);
 }
 
-.cc-tag--new {
-  background: var(--cc-notice-bg);
-  color: var(--cc-notice-ink);
-  border-color: #b45309;
+/* --- Page header and the one halftone accent (index.html only) ------------- */
+
+@media (min-width: 640px) {
+  .cc-page-head {
+    display: flex;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .cc-page-head > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* Decorative dots in their own column, never behind text: an SVG dot tile, not a gradient. */
+.cc-halftone {
+  flex: 0 0 12rem;
+  min-height: 10rem;
+  background-image: var(--cc-halftone);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+  mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+  pointer-events: none;
+}
+
+@media (max-width: 639.98px) {
+  .cc-halftone {
+    display: none;
+  }
+}
+
+/* --- Entrance stagger (index, exam, selfcheck and sources only) ------------
+ * Content is fully visible by default; the animation only runs from an offset, so with
+ * animations off (Effects off, reduced motion) everything simply shows. */
+
+@keyframes cc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.cc-enter > * {
+  animation: cc-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 330ms;
+}
+
+.cc-enter > :nth-child(1) {
+  animation-delay: 50ms;
+}
+
+.cc-enter > :nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.cc-enter > :nth-child(3) {
+  animation-delay: 190ms;
+}
+
+.cc-enter > :nth-child(4) {
+  animation-delay: 260ms;
+}
+
+/* Pills carry meaning (domain, new-in-2026, provenance); the text label always says what it is,
+ * so the variants differ by shape, not colour. */
+.cc-tag {
+  display: inline-block;
+  font-family: var(--cc-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--cc-border-strong);
+  color: var(--cc-text-muted);
+  vertical-align: middle;
 }
 
 .cc-tag--current {
-  background: #064e3b;
-  color: #d1fae5;
-  border-color: #10b981;
+  border-color: var(--cc-text);
+  color: var(--cc-text);
 }
 
 .cc-tag--pre-2026-outline {
-  background: #7c2d12;
-  color: #ffedd5;
-  border-color: #fb923c;
+  background: var(--cc-notice-bg);
+  color: var(--cc-notice-ink);
+  border-color: var(--cc-notice-bg);
 }
 
 .cc-tag--unverified {
-  background: #334155;
-  color: #e2e8f0;
-  border-color: #94a3b8;
+  border-style: dashed;
+  color: var(--cc-text-muted);
+}
+
+.cc-tag--new {
+  border-color: var(--cc-text);
+  color: var(--cc-text);
+}
+
+.cc-tag--new::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.4em;
+  border-radius: 999px;
+  background: currentColor;
+  vertical-align: middle;
 }
 
 /* --- Cards and quiz options --------------------------------------------- */
@@ -153,7 +694,13 @@ body {
 .cc-card {
   background: var(--cc-surface);
   border: 1px solid var(--cc-border);
-  border-radius: 0.75rem;
+  border-radius: 16px;
+  box-shadow: var(--cc-shadow-card);
+}
+
+#cc-quiz .cc-card,
+#cc-mock .cc-card {
+  border-radius: 12px;
 }
 
 /* Opaque on purpose: nothing shows through behind question or option text. */
@@ -164,44 +711,112 @@ body {
   backdrop-filter: none;
 }
 
+/* Options press like buttons: a 2px bottom lip that the press takes away. The inset ring doubles
+ * the 1px border without shifting layout, so selected and feedback states read as 2px borders. */
 .cc-option {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 0.75rem;
   width: 100%;
   text-align: left;
-  border: 2px solid var(--cc-border);
-  border-radius: 0.5rem;
+  border: 1px solid var(--cc-border-strong);
+  border-radius: 12px;
   padding: 0.75rem 0.9rem;
   color: var(--cc-text);
   cursor: pointer;
+  box-shadow: 0 2px 0 var(--cc-border-strong);
+  transform: translateY(0);
+  transition: background-color 0.5s, color 0.5s, border-color 0.5s, transform 0.2s, box-shadow 0.2s;
 }
 
 .cc-option:hover:not([disabled]) {
-  border-color: var(--cc-accent);
+  border-color: var(--cc-ink);
+}
+
+.cc-option:active:not([disabled]) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--cc-border-strong);
 }
 
 .cc-option[aria-pressed="true"] {
-  border-color: var(--cc-accent);
+  border-color: var(--cc-ink);
+  box-shadow: inset 0 0 0 1px var(--cc-ink), 0 2px 0 var(--cc-ink);
   background: var(--cc-surface-raised);
 }
 
+.cc-option[aria-pressed="true"]:active:not([disabled]) {
+  box-shadow: inset 0 0 0 1px var(--cc-ink), 0 0 0 var(--cc-ink);
+}
+
+/* After submit: the right answer and the chosen wrong one get the feedback colour, always next to
+ * a check or cross icon and a text label (.cc-option-verdict). Unchosen wrong options stay neutral;
+ * their explanation box still says "incorrect". */
 .cc-option[data-state="correct"] {
   border-color: var(--cc-correct);
+  box-shadow: inset 0 0 0 1px var(--cc-correct), 0 2px 0 var(--cc-correct);
 }
 
 .cc-option[data-state="incorrect"] {
+  border-color: var(--cc-border-strong);
+}
+
+.cc-option[data-state="incorrect"][aria-pressed="true"] {
   border-color: var(--cc-incorrect);
+  box-shadow: inset 0 0 0 1px var(--cc-incorrect), 0 2px 0 var(--cc-incorrect);
 }
 
 .cc-option-key {
   flex: 0 0 auto;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--cc-border-strong);
+  border-radius: 6px;
+  font-family: var(--cc-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--cc-accent);
+  color: var(--cc-text);
+  background: var(--cc-bg);
+}
+
+.cc-option[aria-pressed="true"] .cc-option-key {
+  background: var(--cc-accent);
+  border-color: var(--cc-accent);
+  color: var(--cc-accent-ink);
+}
+
+.cc-option-text {
+  flex: 1 1 0%;
+  min-width: 0;
+  align-self: center;
+}
+
+/* Its own row under the option text, lined up with the text column. */
+.cc-option-verdict {
+  flex: 1 0 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-left: 2.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cc-option[data-state="correct"] .cc-option-verdict {
+  color: var(--cc-correct);
+}
+
+.cc-option[data-state="incorrect"] .cc-option-verdict {
+  color: var(--cc-incorrect);
 }
 
 .cc-explanation {
-  border-left: 4px solid var(--cc-border);
+  border: 1px solid var(--cc-border);
+  border-radius: 8px;
   padding: 0.5rem 0.75rem;
   margin-top: 0.4rem;
   color: var(--cc-text-muted);
@@ -209,11 +824,41 @@ body {
 }
 
 .cc-explanation--correct {
-  border-left-color: var(--cc-correct);
+  border-color: var(--cc-correct);
 }
 
 .cc-explanation--incorrect {
-  border-left-color: var(--cc-incorrect);
+  border-color: var(--cc-incorrect);
+}
+
+/* Icons inline with a text label (explanation labels, result headings). */
+.cc-explanation > strong .cc-icon,
+.cc-icon-inline .cc-icon {
+  display: inline-block;
+  vertical-align: -3px;
+  margin-right: 0.25rem;
+}
+
+.cc-explanation--correct > strong .cc-icon {
+  color: var(--cc-correct);
+}
+
+.cc-explanation--incorrect > strong .cc-icon {
+  color: var(--cc-incorrect);
+}
+
+/* Feedback colour is for answers only: learn's worked example and uncertainty note, and the
+ * quiz's ladder-rule box, reuse the explanation box but stay monochrome. */
+#cc-learn .cc-explanation,
+#cc-learn .cc-explanation--correct,
+#cc-learn .cc-explanation--incorrect,
+[data-rule].cc-explanation {
+  border-color: var(--cc-border-strong);
+  color: var(--cc-text);
+}
+
+.cc-verdict {
+  font-weight: 700;
 }
 
 .cc-verdict--correct {
@@ -226,13 +871,347 @@ body {
   font-weight: 700;
 }
 
+/* --- Quiz: lesson bar and the bottom feedback sheet ------------------------ */
+
+/* Decorative (aria-hidden): the visible "Question i of N" text is the accessible source. The fill
+ * grows from the previous question's width: --from (set inline) is that width as a fraction of the
+ * new one, animated with transform only. */
+@keyframes cc-lesson-grow {
+  from {
+    transform: scaleX(var(--from, 0));
+  }
+}
+
+.cc-lesson-bar,
+.cc-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cc-border);
+  overflow: hidden;
+}
+
+.cc-lesson-bar {
+  margin-bottom: 1rem;
+}
+
+.cc-lesson-bar > span,
+.cc-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cc-ink);
+}
+
+.cc-lesson-bar > span {
+  transform-origin: left center;
+  animation: cc-lesson-grow 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Completion bars fill from the left once on render. */
+@keyframes cc-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.cc-bar > span {
+  transform-origin: left;
+  animation: cc-fill 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Sticky and opaque: question and option text never shows through it. It bleeds to the card's
+ * edges (the quiz card has p-5 and a 12px radius). */
+.cc-sheet {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 1rem -1.25rem -1.25rem;
+  padding: 0.875rem 1.25rem;
+  background: var(--cc-surface);
+  border-top: 1px solid var(--cc-border);
+  border-radius: 0 0 11px 11px;
+}
+
+.cc-sheet:not([data-state]) .cc-sheet-verdict {
+  display: none;
+}
+
+.cc-sheet-verdict {
+  flex: 1 1 16rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.cc-sheet-verdict .cc-icon {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.cc-sheet-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* The feedback state adds a 2px top edge (border plus inset line, no layout shift). */
+.cc-sheet[data-state="correct"] {
+  border-top-color: var(--cc-correct);
+  box-shadow: inset 0 1px 0 var(--cc-correct);
+}
+
+.cc-sheet[data-state="incorrect"] {
+  border-top-color: var(--cc-incorrect);
+  box-shadow: inset 0 1px 0 var(--cc-incorrect);
+}
+
+.cc-sheet[data-state="correct"] .cc-sheet-verdict {
+  color: var(--cc-correct);
+}
+
+.cc-sheet[data-state="incorrect"] .cc-sheet-verdict {
+  color: var(--cc-incorrect);
+}
+
+/* The sheet can wrap to two lines on a phone; keep focused controls clear of it. */
+html:has(.cc-sheet) {
+  scroll-padding-bottom: 8rem;
+}
+
+/* --- Quiz: set-complete celebration ---------------------------------------- */
+
+.cc-celebrate {
+  margin-bottom: 1.25rem;
+}
+
+.cc-celebrate > * {
+  animation: cc-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cc-celebrate > :nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.cc-celebrate > :nth-child(3) {
+  animation-delay: 240ms;
+}
+
+/* A hairline-divided row of stat cells. */
+.cc-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  border: 1px solid var(--cc-border);
+  border-radius: 8px;
+}
+
+.cc-stats > div {
+  padding: 0.75rem 0.9rem;
+}
+
+.cc-stats > div + div {
+  border-left: 1px solid var(--cc-border);
+}
+
+.cc-stats dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Progress strip: XP, streak, hearts (ink, not red) ---------------------- */
+
+.cc-strip {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+}
+
+.cc-strip-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+}
+
+.cc-strip-cell + .cc-strip-cell {
+  border-left: 1px solid var(--cc-border);
+}
+
+/* Inline-block so the XP bump's transform applies. */
+.cc-strip [data-xp] {
+  display: inline-block;
+}
+
+.cc-hearts {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--cc-text);
+}
+
+/* --- Home path ------------------------------------------------------------- */
+
+.cc-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cc-path-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+/* The 1px connector, from under this marker to the next one. */
+.cc-path-node:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1.125rem - 0.5px);
+  top: 3.25rem;
+  bottom: -1.75rem;
+  width: 1px;
+  background: var(--cc-border-strong);
+}
+
+.cc-path-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: 1rem;
+  border: 1px solid var(--cc-border-strong);
+  border-radius: 999px;
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  font-family: var(--cc-font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-path-node--done .cc-path-marker {
+  background: var(--cc-accent);
+  border-color: var(--cc-accent);
+  color: var(--cc-accent-ink);
+}
+
+.cc-path-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.cc-path-progress .cc-bar {
+  flex: 1 1 auto;
+}
+
+/* --- Self-check: segmented rating pills ------------------------------------ */
+
+/* The label wraps the (visually hidden, still focusable) radio, so the whole pill is one target. */
+.cc-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--cc-border-strong);
+  border-radius: 8px;
+  background: var(--cc-bg);
+}
+
+.cc-segment {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.cc-segment input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cc-segment span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  color: var(--cc-text-muted);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cc-segment:hover span {
+  color: var(--cc-text);
+}
+
+.cc-segment input:checked + span {
+  background: var(--cc-accent);
+  color: var(--cc-accent-ink);
+  font-weight: 600;
+}
+
+.cc-segment:focus-within span {
+  outline: 3px solid var(--cc-focus);
+  outline-offset: 2px;
+}
+
+/* Forced colours drop backgrounds, so show the native radio there. */
+@media (forced-colors: active) {
+  .cc-segment input {
+    position: static;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    align-self: center;
+    margin-left: 0.5rem;
+  }
+}
+
+/* --- Buttons: ink fill with a bottom lip that the press takes away ----------- */
+
 .cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   background: var(--cc-accent);
   color: var(--cc-accent-ink);
   font-weight: 600;
   padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  border: 2px solid transparent;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--cc-btn-lip);
+  transform: translateY(0);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cc-btn[hidden] {
+  display: none;
+}
+
+.cc-btn:active:not([disabled]) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--cc-btn-lip);
 }
 
 .cc-btn[disabled] {
@@ -243,7 +1222,28 @@ body {
 .cc-btn--ghost {
   background: transparent;
   color: var(--cc-text);
-  border-color: var(--cc-border);
+  border-color: var(--cc-border-strong);
+  box-shadow: 0 3px 0 var(--cc-border-strong);
+}
+
+.cc-btn--ghost:active:not([disabled]) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--cc-border-strong);
+}
+
+button,
+a,
+summary,
+.cc-option {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+  .cc-btn,
+  .cc-option {
+    min-height: 44px;
+  }
 }
 
 .cc-sr-only {
@@ -258,49 +1258,34 @@ body {
   border: 0;
 }
 
-/* --- Decorative chrome effects (background only) -------------------------- */
-
-.cc-glow {
-  position: relative;
-  overflow: hidden;
-}
-
-.cc-glow::before {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  z-index: 0;
-  background: radial-gradient(circle at 30% 30%, rgba(125, 211, 252, 0.18), transparent 60%);
-  animation: cc-drift 18s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-.cc-glow > * {
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes cc-drift {
-  from { transform: translate3d(-4%, -2%, 0); }
-  to   { transform: translate3d(4%, 2%, 0); }
-}
-
 /* --- User preferences ----------------------------------------------------- */
 
 /* In-site "Effects off" toggle (cc.v1.prefs.reducedEffects, set from the header by chrome.js).
- * It damps the decorative chrome without touching OS settings; the media queries below still apply
- * on top of it, so this can only ever remove effects, never restore them. */
+ * It removes motion (including the theme crossfade) without touching OS settings; the media
+ * queries below still apply on top of it, so this can only ever remove effects, never restore them. */
 
-body.cc-reduced-effects .cc-glow::before {
-  display: none !important;
-  animation: none !important;
-}
-
+html.cc-reduced-effects,
+html.cc-reduced-effects *,
+html.cc-reduced-effects *::before,
+html.cc-reduced-effects *::after,
+body.cc-reduced-effects,
 body.cc-reduced-effects *,
 body.cc-reduced-effects *::before,
 body.cc-reduced-effects *::after {
   animation: none !important;
   transition: none !important;
+}
+
+html.cc-reduced-effects .cc-topbar,
+body.cc-reduced-effects .cc-topbar {
+  background: var(--cc-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.cc-reduced-effects .cc-halftone,
+body.cc-reduced-effects .cc-halftone {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -313,24 +1298,30 @@ body.cc-reduced-effects *::after {
     scroll-behavior: auto !important;
   }
 
-  .cc-glow::before {
+  /* No waiting out the stagger delays with the content hidden. */
+  .cc-enter > *,
+  .cc-celebrate > * {
     animation: none !important;
-    transform: none !important;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .cc-glow::before {
-    display: none !important;
-  }
-
   .cc-card,
   .cc-stem,
   .cc-option,
-  .cc-explanation,
-  .cc-header {
+  .cc-explanation {
     background: var(--cc-surface) !important;
     backdrop-filter: none !important;
     opacity: 1 !important;
+  }
+
+  .cc-topbar {
+    background: var(--cc-bg) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .cc-halftone {
+    display: none;
   }
 }

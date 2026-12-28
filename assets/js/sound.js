@@ -111,15 +111,19 @@ var CC_SOUND = (function (global) {
     return next;
   }
 
+  function icon(n) {
+    return (global.CC_ICONS && global.CC_ICONS[n]) || "";
+  }
+
   function renderToggle() {
     var mount = document.getElementById("cc-sound-mount");
     if (!mount) return;
     var on = enabled();
 
     mount.innerHTML =
-      '<button type="button" class="cc-btn cc-btn--ghost text-sm" id="cc-sound-toggle"' +
+      '<button type="button" class="cc-btn cc-btn--ghost text-sm cc-icon-btn" id="cc-sound-toggle"' +
       ' aria-pressed="' + String(on) + '">' +
-      '<span aria-hidden="true">' + (on ? "\uD83D\uDD0A" : "\uD83D\uDD07") + "</span> " +
+      icon(on ? "soundOn" : "soundOff") +
       "Sound " + (on ? "on" : "off") +
       "</button>";
 

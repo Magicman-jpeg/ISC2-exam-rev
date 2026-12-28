@@ -5,15 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Self-check · ISC2 CC revision</title>
 <meta name="description" content="Walk the ISC2 CC objective list bullet by bullet and rate whether you can explain each one in a single sentence.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
 <a class="cc-skip-link" href="#main">Skip to main content</a>
 <div id="cc-chrome"></div>
 
-<main id="main" class="max-w-3xl mx-auto px-4 py-6">
-  <h1 class="text-2xl font-bold mb-1">One sentence per bullet</h1>
+<main id="main" class="max-w-3xl mx-auto px-4 py-6 cc-enter">
+  <h1 class="cc-title mb-1">One sentence per bullet</h1>
   <p class="mb-4" style="color:var(--cc-text-muted)">
     Every bullet of the objective list, one at a time. Read it, say the explanation out loud in a
     single sentence, then rate yourself honestly. Ratings are saved in this browser, so you can come
@@ -38,15 +45,17 @@
   <div id="cc-selfcheck"></div>
 </main>
 
-<script src="data/outline.js"></script>
-<script src="assets/js/storage.js"></script>
-<script src="assets/js/chrome.js"></script>
-<script src="assets/js/sound.js"></script>
-<script src="assets/js/selfcheck.js"></script>
+<script src="data/outline.js" defer></script>
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/chrome.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/selfcheck.js" defer></script>
 <script>
-  renderChrome();
-  CC_SOUND.mount();
-  CC_SELFCHECK.start();
+  document.addEventListener("DOMContentLoaded", function () {
+    renderChrome();
+    CC_SOUND.mount();
+    CC_SELFCHECK.start();
+  });
 </script>
 </body>
 </html>

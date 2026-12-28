@@ -24,7 +24,10 @@ local storage.
   question correctly twice in a row.
 - XP, a daily streak and non-punitive hearts (a mock earns XP and streak but spends no hearts: a full
   paper always runs to its own end); WebAudio feedback cues with a persisted mute toggle, and an
-  **Effects on/off** toggle in the header that damps the decorative glow without changing OS settings.
+  **Effects on/off** toggle in the sidebar (or the Menu dialog on small screens). Effects off hides
+  the home-page halftone and turns off the entrance stagger, the theme crossfade, the set-complete
+  celebration, the XP bump and the button press transition, without changing OS settings.
+- Light, dark and system themes, chosen in the same place and remembered in your browser.
 - Keyboard-operable quiz (1–5 to choose, Enter to submit then advance), visible focus, verdicts
   announced through an `aria-live` region, and `prefers-reduced-motion` / `prefers-reduced-transparency`
   respected.
@@ -51,9 +54,12 @@ exam.html         exam technique: BEST/MOST/FIRST, the ordering ladder, option e
 selfcheck.html    one sentence per objective bullet: ?domain=N | ?filter=weak
 mock.html         125 items at the official weights, 120 minutes, scored /1000
 sources.html      every source with a freshness badge, and the unconfirmed subtopics
-assets/css/app.css   palette, focus visibility, motion and transparency preferences
+assets/css/app.css   design tokens (light/dark), fonts, components, focus, motion and transparency preferences
+assets/fonts/     self-hosted Geist, Geist Mono, Geist Pixel Square, Source Serif 4 (woff2) + their OFL licences
 assets/js/
-  chrome.js       staleness banner + header nav + the sound-toggle mount point
+  theme.js        CC_THEME: light / dark / system, applied in <head> before first paint (prefs.theme)
+  icons.js        CC_ICONS: inline SVG icons (check, cross, heart, flame, bolt, menu, sound...)
+  chrome.js       staleness banner, top bar + Menu dialog, sidebar nav, theme/effects/sound toggles, privacy footer
   bank.js         CC_BANK: register / byDomain / byObjective / byTag / byIds / sample / shuffle
   storage.js      the only code that touches localStorage (cc.v1.* keys)
   quiz.js         the quiz engine, keyboard handling and per-option reveal
@@ -71,8 +77,12 @@ data/
 tools/
   validate-bank.mjs  schema validator for the question bank
   smoke.mjs          cross-page integration checks (script order, globals, draws, storage)
-  check.sh           node --check over all JS and data, then the validator, then the smoke checks
+  contrast.mjs       WCAG AA contrast of every text-on-background token pairing, both themes
+  storage-keys.mjs   localStorage key set and stored shapes must match main at 83ef15d
+  check.sh           node --check, contrast, the validator, the smoke checks, then the storage-keys check
 docs/
+  design/bryl-minimal-SKILL.md   the bryl-minimal design language (MIT, Bryl Lim), verbatim
+  design/REDESIGN-ADDENDUM.md    restraint caps and scope limits for the restyle
   BRIEF-ADDENDUM.md     the user's answers that amend the original brief
   EXAM-DAY-ADDENDUM.md  exam-technique requirements from a candidate's first-hand account
 ```
@@ -130,8 +140,22 @@ Conventions the existing bank follows and new items should keep:
 ```sh
 node tools/validate-bank.mjs   # bank schema; prints per-domain and total counts; exits 1 on any violation
 node tools/smoke.mjs           # cross-page integration checks
-./tools/check.sh               # all of the above: node --check, the validator, then the smoke checks
+node tools/contrast.mjs        # WCAG AA contrast for every token pairing in light and dark
+node tools/storage-keys.mjs    # localStorage keys and shapes unchanged from main at 83ef15d
+./tools/check.sh               # all of the above: node --check, contrast, validator, smoke, storage keys
 ```
+
+`tools/contrast.mjs` reads the token blocks in `assets/css/app.css` and computes the WCAG ratio of
+every text-on-background pairing in both themes, including the feedback green and red. Body text
+must reach 4.5:1; the focus ring and the button lip must reach 3:1. It also fails if the two dark
+blocks (explicit `data-theme="dark"` and system dark) differ, or a light token has no dark value.
+
+`tools/storage-keys.mjs` scans every page and script for storage access and fails if any key
+outside `cc.v1.prefs`, `cc.v1.progress`, `cc.v1.missed`, `cc.v1.streak`, `cc.v1.selfcheck` (and the
+transient `cc.v1.probe`) appears, if code other than `storage.js` touches browser storage, or if the
+key set differs from the one on `main` at 83ef15d. It also runs the storage, progress, sound and
+theme modules against a recording store and reads back a prefs object written by main field for
+field.
 
 The validator enforces unique ids, the id/domain match, an `objectiveRef` that exists in
 `data/outline.js`, a non-empty stem, 4–5 options with unique keys, **a non-empty explanation on every
@@ -151,8 +175,8 @@ the missed queue on a wrong answer and retires only after two correct ones, and 
 of time at question 90 queues only the questions actually answered wrongly — the 35 unreached items
 stay out of the review queue and the per-domain counters, score as not-correct on the 1000-point
 scale, and spend no hearts. To prove it bites, delete
-one `<script src>` line from a page and run it. It does **not** check rendering, layout, contrast or
-focus order — those still need the browser walk below.
+one `<script src>` line from a page and run it. It does **not** check rendering, layout or focus
+order (token contrast is covered by `tools/contrast.mjs`) — those still need the browser walk below.
 
 By hand, with the site served, walk the same list the brief asks for: start a quiz in each of the
 five domains; answer one wrongly and confirm an explanation appears for the correct option **and**
@@ -161,6 +185,56 @@ per-domain breakdown; toggle sound off and reload to confirm it stays off; and d
 with the keyboard only. Also open `exam.html`, start the manager's answer drill and confirm the
 reasoning rule appears under the verdict, and open `selfcheck.html`, rate a bullet and reload to
 confirm the rating persisted.
+
+## Design
+
+The visual layer follows **bryl-minimal** by Bryl Lim (MIT), saved at
+`docs/design/bryl-minimal-SKILL.md`: a monochrome token ramp with light, dark and system themes,
+Geist / Geist Mono / Geist Pixel Square / Source Serif 4, hairline borders, the 16 / 12 / 8 / 6
+radius ladder, soft negative-spread shadows, one halftone accent, a fade-up entrance and a 14 rem
+sidebar at 1024 px and wider. `docs/design/REDESIGN-ADDENDUM.md` caps it.
+
+The interaction layer borrows from the Duolingo skills (HKTITAN/duolingo) in bryl terms: the home
+page is an ordered domain path with progress bars and a "Quick 10" lesson per domain, each answer
+gets a bottom feedback sheet, buttons are ink-filled with a bottom lip that depresses on press, a
+completed set shows a short celebration, and XP, streak and hearts sit in one strip. Hearts never
+block study.
+
+Deliberate deviations from bryl-minimal:
+
+| bryl rule | What the site does | Why |
+|---|---|---|
+| No accent colour | One green and one red, for answer feedback only, always with an icon and a text label | WCAG 1.4.1; feedback needs a second channel |
+| Gray 400 for tertiary text | Not used for text in light (`#a3a3a3` on white is 2.52:1) | WCAG AA |
+| Gray 500 `#737373` for secondary text | `#6b6b6b` in light (`#737373` is 4.35:1 on gray-100) | WCAG AA on every fill |
+| Numbered "01 —" section headers | Only real numbers: "Domain 1", objective "1.2" | Addendum §1 |
+| Mono uppercase micro-labels everywhere | Only for metadata: timers, counts, tags, question position | Addendum §1 |
+| Halftone in one or two places per page | Once, on the home page only; never on quiz, learn or mock | Addendum §1 |
+| Lowercase page titles | Authored casing kept | Titles contain ISC2, CC, BEST, MOST, FIRST |
+| Circular view-transition theme reveal | Plain 500 ms crossfade | Optional in the spec; least code |
+| "↗" on external links | Not added | Screen readers read it as noise; links already open in a new tab |
+| Understated primary button | Ink fill with a pressed bottom-edge lip | Duolingo press feedback translated into ink |
+| Google Fonts | Self-hosted woff2 | Fewer network dependencies; no visitor IPs sent to Google |
+
+The feedback colours and their computed contrast (on bg / surface / surface-raised):
+
+| Theme | Correct | Incorrect |
+|---|---|---|
+| Light | `#15803d`: 5.02 / 4.81 / 4.60 | `#b91c1c`: 6.47 / 6.20 / 5.93 |
+| Dark | `#4ade80`: 11.21 / 10.17 / 9.53 | `#f87171`: 7.06 / 6.40 / 6.01 |
+
+**Stored data.** The theme choice is saved as one additive optional field, `prefs.theme`
+(`"light" | "dark" | "system"`, default `"system"`), inside the existing `cc.v1.prefs` key. No key
+was added, renamed or restructured, and a prefs object written before the restyle reads back
+unchanged.
+
+**Fonts.** Geist, Geist Mono and Geist Pixel Square (Vercel, `vercel/geist-font`) and Source Serif 4
+(Adobe, `adobe-fonts/source-serif`) are all under the SIL Open Font License 1.1. The licence texts
+ship next to the files in `assets/fonts/` (`Geist-OFL.txt`, `SourceSerif4-OFL.md`). All use
+`font-display: swap` with system fallbacks.
+
+**Privacy.** The footer note states that progress stays in your browser's local storage, nothing is
+sent to any server, no cookies are set, and Tailwind loads from its CDN.
 
 ## Reported candidate experience, kept separate from fact
 

@@ -5,28 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISC2 CC revision · Home</title>
 <meta name="description" content="Original practice questions and explainers for the ISC2 Certified in Cybersecurity exam outline effective 1 September 2026.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeistPixel-Square.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
 <a class="cc-skip-link" href="#main">Skip to main content</a>
 <div id="cc-chrome"></div>
 
-<main id="main" class="max-w-5xl mx-auto px-4 py-6">
-  <h1 class="text-2xl font-bold mb-1">Certified in Cybersecurity &mdash; revision</h1>
-  <p class="mb-6" style="color:var(--cc-text-muted)">
-    Built against the ISC2 CC exam outline effective 1 September 2026. Every question here is original,
-    written against the published objectives and attributed to its source.
-  </p>
+<main id="main" class="max-w-5xl mx-auto px-4 py-6 cc-enter">
+  <div class="cc-page-head mb-4">
+    <div>
+      <h1 class="cc-title mb-1">Certified in Cybersecurity &mdash; revision</h1>
+      <p class="mb-6" style="color:var(--cc-text-muted)">
+        Built against the ISC2 CC exam outline effective 1 September 2026. Every question here is original,
+        written against the published objectives and attributed to its source.
+      </p>
 
-  <!-- Countdown to the exam (assets/js/schedule.js). -->
-  <div id="cc-countdown" class="mb-4"></div>
+      <!-- Countdown to the exam (assets/js/schedule.js). -->
+      <div id="cc-countdown"></div>
+
+      <!-- The missed-question review queue (assets/js/progress.js), right under the countdown. -->
+      <p class="text-sm mt-4 mb-2" style="color:var(--cc-text-muted)">Your own mistakes are the fastest practice</p>
+      <div id="cc-review-entry"></div>
+    </div>
+    <!-- The page's one halftone accent: decorative, in its own column, hidden below 640px. -->
+    <div class="cc-halftone" aria-hidden="true"></div>
+  </div>
 
   <!-- XP, daily streak and hearts (assets/js/progress.js). -->
-  <div id="cc-progress-strip" class="mb-4"></div>
-
-  <!-- The missed-question review queue (assets/js/progress.js). -->
-  <div id="cc-review-entry" class="mb-6"></div>
+  <div id="cc-progress-strip" class="mb-6"></div>
 
   <!-- Exam technique and the bullet-by-bullet self-check (docs/EXAM-DAY-ADDENDUM.md). -->
   <h2 class="text-xl font-bold mb-3">Before you drill the content</h2>
@@ -57,7 +71,7 @@
   </ul>
 
   <h2 class="text-xl font-bold mb-3">The five domains</h2>
-  <ul id="cc-domains" class="space-y-3 list-none p-0"></ul>
+  <ol id="cc-domains" class="cc-path"></ol>
 
   <h2 class="text-xl font-bold mt-8 mb-3">Your progress path</h2>
   <p class="text-sm mb-3" style="color:var(--cc-text-muted)">
@@ -80,24 +94,26 @@
   </ul>
 </main>
 
-<script src="data/outline.js"></script>
-<script src="assets/js/bank.js"></script>
-<script src="data/questions/d1.js"></script>
-<script src="data/questions/d2.js"></script>
-<script src="data/questions/d3.js"></script>
-<script src="data/questions/d4.js"></script>
-<script src="data/questions/d5.js"></script>
-<script src="assets/js/storage.js"></script>
-<script src="assets/js/chrome.js"></script>
-<script src="assets/js/sound.js"></script>
-<script src="assets/js/progress.js"></script>
-<script src="assets/js/schedule.js"></script>
+<script src="data/outline.js" defer></script>
+<script src="assets/js/bank.js" defer></script>
+<script src="data/questions/d1.js" defer></script>
+<script src="data/questions/d2.js" defer></script>
+<script src="data/questions/d3.js" defer></script>
+<script src="data/questions/d4.js" defer></script>
+<script src="data/questions/d5.js" defer></script>
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/chrome.js" defer></script>
+<script src="assets/js/sound.js" defer></script>
+<script src="assets/js/progress.js" defer></script>
+<script src="assets/js/schedule.js" defer></script>
 <script>
-  renderChrome();
-  CC_SOUND.mount();
-  renderDomainList();
-  CC_PROGRESS.render();
-  CC_SCHEDULE.start();
+  document.addEventListener("DOMContentLoaded", function () {
+    renderChrome();
+    CC_SOUND.mount();
+    renderDomainList();
+    CC_PROGRESS.render();
+    CC_SCHEDULE.start();
+  });
 </script>
 </body>
 </html>
