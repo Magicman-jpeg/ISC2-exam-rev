@@ -159,8 +159,8 @@
       '<div class="cc-lesson-bar" aria-hidden="true"><span style="width:' +
       Math.round((state.index / state.queue.length) * 100) +
       "%;--from:" +
-      Math.round((Math.max(0, state.index - 1) / state.queue.length) * 100) +
-      '%"></span></div>' +
+      (state.index > 0 ? ((state.index - 1) / state.index).toFixed(3) : "0") +
+      '"></span></div>' +
       '<p class="cc-meta">Question ' +
       (state.index + 1) +
       " of " +

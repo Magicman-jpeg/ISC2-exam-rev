@@ -46,7 +46,19 @@ var CC_THEME = (function (global) {
     return theme;
   }
 
+  /* Mirror prefs.reducedEffects onto <html> before first paint, so the Effects-off CSS cancels the
+   * entrance stagger from the start instead of after the deferred scripts run (chrome.js keeps the
+   * class in step when the toggle changes). */
+  function applyEffects() {
+    if (typeof document === "undefined" || !document.documentElement) return;
+    var root = document.documentElement;
+    if (!root.classList) return;
+    var store = global.CC_STORE;
+    root.classList.toggle("cc-reduced-effects", !!(store && store.get("prefs").reducedEffects));
+  }
+
   apply();
+  applyEffects();
 
   return { get: get, set: set, apply: apply };
 })(typeof window !== "undefined" ? window : globalThis);

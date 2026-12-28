@@ -165,7 +165,18 @@
       var target = event.target;
       if (target && target.closest && target.closest("a")) closeMenu();
     });
+    /* quiz.js and mock.js listen for 1-5 and Enter on document. Keys pressed inside the open
+     * menu, or Enter on the Menu button, must not reach them and answer the question behind it.
+     * stopPropagation keeps each key's default action (Escape still closes, Enter still clicks). */
+    menu.addEventListener("keydown", function (event) {
+      event.stopPropagation();
+    });
+    openButton.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") event.stopPropagation();
+    });
     menu.addEventListener("close", function () {
+      // At 1024px and wider the Menu button is display:none; focusing it would drop focus to body.
+      if (openButton.getClientRects && openButton.getClientRects().length === 0) return;
       openButton.focus();
     });
   }
@@ -215,8 +226,12 @@
 
   /** Put (or remove) the body class the CSS gates decorative effects on. */
   function applyEffectsPreference() {
+    var reduced = effectsReduced();
+    // theme.js already set the <html> class before first paint; keep it in step with the toggle.
+    var root = document.documentElement;
+    if (root && root.classList) root.classList.toggle("cc-reduced-effects", reduced);
     if (!document.body) return;
-    if (effectsReduced()) {
+    if (reduced) {
       document.body.classList.add("cc-reduced-effects");
     } else {
       document.body.classList.remove("cc-reduced-effects");

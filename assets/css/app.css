@@ -217,10 +217,6 @@ body,
   transition: background-color 0.5s, color 0.5s, border-color 0.5s;
 }
 
-[id] {
-  scroll-margin-top: 4.5rem;
-}
-
 ::selection {
   background: var(--cc-ink);
   color: var(--cc-bg);
@@ -878,10 +874,11 @@ html:has(.cc-menu[open]) {
 /* --- Quiz: lesson bar and the bottom feedback sheet ------------------------ */
 
 /* Decorative (aria-hidden): the visible "Question i of N" text is the accessible source. The fill
- * grows from the previous question's width (--from, set inline). */
+ * grows from the previous question's width: --from (set inline) is that width as a fraction of the
+ * new one, animated with transform only. */
 @keyframes cc-lesson-grow {
   from {
-    width: var(--from, 0%);
+    transform: scaleX(var(--from, 0));
   }
 }
 
@@ -906,6 +903,7 @@ html:has(.cc-menu[open]) {
 }
 
 .cc-lesson-bar > span {
+  transform-origin: left center;
   animation: cc-lesson-grow 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -1266,6 +1264,10 @@ summary,
  * It removes motion (including the theme crossfade) without touching OS settings; the media
  * queries below still apply on top of it, so this can only ever remove effects, never restore them. */
 
+html.cc-reduced-effects,
+html.cc-reduced-effects *,
+html.cc-reduced-effects *::before,
+html.cc-reduced-effects *::after,
 body.cc-reduced-effects,
 body.cc-reduced-effects *,
 body.cc-reduced-effects *::before,
@@ -1274,12 +1276,14 @@ body.cc-reduced-effects *::after {
   transition: none !important;
 }
 
+html.cc-reduced-effects .cc-topbar,
 body.cc-reduced-effects .cc-topbar {
   background: var(--cc-bg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
+html.cc-reduced-effects .cc-halftone,
 body.cc-reduced-effects .cc-halftone {
   display: none;
 }
