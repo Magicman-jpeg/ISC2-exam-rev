@@ -30,16 +30,17 @@
 
       <!-- Countdown to the exam (assets/js/schedule.js). -->
       <div id="cc-countdown"></div>
+
+      <!-- The missed-question review queue (assets/js/progress.js), right under the countdown. -->
+      <p class="cc-meta mt-4 mb-2">Your own mistakes are the fastest practice</p>
+      <div id="cc-review-entry"></div>
     </div>
     <!-- The page's one halftone accent: decorative, in its own column, hidden below 640px. -->
     <div class="cc-halftone" aria-hidden="true"></div>
   </div>
 
   <!-- XP, daily streak and hearts (assets/js/progress.js). -->
-  <div id="cc-progress-strip" class="mb-4"></div>
-
-  <!-- The missed-question review queue (assets/js/progress.js). -->
-  <div id="cc-review-entry" class="mb-6"></div>
+  <div id="cc-progress-strip" class="mb-6"></div>
 
   <!-- Exam technique and the bullet-by-bullet self-check (docs/EXAM-DAY-ADDENDUM.md). -->
   <h2 class="text-xl font-bold mb-3">Before you drill the content</h2>
@@ -70,7 +71,7 @@
   </ul>
 
   <h2 class="text-xl font-bold mb-3">The five domains</h2>
-  <ul id="cc-domains" class="space-y-3 list-none p-0"></ul>
+  <ol id="cc-domains" class="cc-path"></ol>
 
   <h2 class="text-xl font-bold mt-8 mb-3">Your progress path</h2>
   <p class="text-sm mb-3" style="color:var(--cc-text-muted)">

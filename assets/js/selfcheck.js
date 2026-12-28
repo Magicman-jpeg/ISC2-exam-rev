@@ -121,7 +121,7 @@
     function radio(value, label) {
       var checked = rating === value ? " checked" : "";
       return (
-        '<label class="inline-flex items-center gap-1 mr-4">' +
+        '<label class="cc-segment">' +
         '<input type="radio" name="' + name + '" value="' + value + '"' + checked +
         ' data-objective="' + escapeHTML(objective.id) + '" data-index="' + index + '">' +
         "<span>" + label + "</span>" +
@@ -135,7 +135,7 @@
       '<legend class="font-semibold">' + escapeHTML(text) + "</legend>" +
       '<p class="text-sm mb-2" style="color:var(--cc-text-muted)">Objective ' +
       escapeHTML(objective.id) + ". Say it out loud in one sentence, then rate yourself.</p>" +
-      '<div class="text-sm flex flex-wrap">' +
+      '<div class="cc-segmented text-sm">' +
       radio("yes", "I can explain it") +
       radio("shaky", "Shaky") +
       radio("", "Not rated") +
@@ -211,11 +211,9 @@
       '<p class="mt-1">Of <strong>' + counts.total + "</strong> objective bullets you can explain <strong>" +
       counts.yes + "</strong>, rated <strong>" + counts.shaky + "</strong> shaky and have not yet rated <strong>" +
       counts.unrated + "</strong>.</p>" +
-      '<div class="mt-2 h-2 rounded" style="background:var(--cc-surface-raised)">' +
-      '<div class="h-2 rounded" style="width:' +
+      '<div class="cc-bar mt-2" aria-hidden="true"><span style="width:' +
       (counts.total ? Math.round((counts.yes / counts.total) * 100) : 0) +
-      '%;background:var(--cc-accent)"></div>' +
-      "</div>" +
+      '%"></span></div>' +
       '<div class="mt-3 flex flex-wrap gap-2">' +
       (weakOnly()
         ? '<a class="cc-btn cc-btn--ghost" href="selfcheck.html">Show every bullet</a>'

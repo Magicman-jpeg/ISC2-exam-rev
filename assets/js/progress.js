@@ -120,6 +120,7 @@ var CC_PROGRESS = (function (global) {
 
     save(next);
     render();
+    if (result.xpGained > 0) bumpXP();
 
     result.xp = next.xp;
     result.hearts = next.hearts;
@@ -177,10 +178,14 @@ var CC_PROGRESS = (function (global) {
       .replace(/"/g, "&quot;");
   }
 
+  function icon(n) {
+    return (global.CC_ICONS && global.CC_ICONS[n]) || "";
+  }
+
   function heartsHTML(count) {
     var full = "";
     for (var i = 0; i < MAX_HEARTS; i += 1) {
-      full += i < count ? "\u2665" : "\u2661";
+      full += i < count ? icon("heart") || "\u2665" : icon("heartOutline") || "\u2661";
     }
     return full;
   }
@@ -191,14 +196,35 @@ var CC_PROGRESS = (function (global) {
     if (!mount) return;
     var s = state();
 
-    mount.className = "cc-card p-3 flex flex-wrap gap-x-6 gap-y-1 items-center text-sm";
+    mount.className = "cc-card cc-strip";
     mount.innerHTML =
-      '<p><span class="cc-meta font-semibold" style="color:var(--cc-text)">' + s.xp + " XP</span> earned</p>" +
-      '<p><span class="cc-meta font-semibold" style="color:var(--cc-text)">' + s.days + "</span> day" + (s.days === 1 ? "" : "s") +
+      '<p class="cc-strip-cell">' + icon("bolt") +
+      '<span data-xp class="cc-meta font-semibold" style="color:var(--cc-text)">' + s.xp + " XP</span> earned</p>" +
+      '<p class="cc-strip-cell">' + icon("flame") +
+      '<span class="cc-meta font-semibold" style="color:var(--cc-text)">' + s.days + "</span> day" + (s.days === 1 ? "" : "s") +
       " in a row</p>" +
-      '<p><span aria-hidden="true" style="color:var(--cc-incorrect)">' + heartsHTML(s.hearts) + "</span> " +
+      '<p class="cc-strip-cell"><span class="cc-hearts" aria-hidden="true">' + heartsHTML(s.hearts) + "</span> " +
       '<span class="cc-sr-only">' + s.hearts + " of " + MAX_HEARTS + " hearts remaining. </span>" +
       "hearts this lesson</p>";
+  }
+
+  /**
+   * A 300ms lift on the XP number after XP is earned. CSS `animation: none` does not stop
+   * element.animate(), so this checks reduced motion and the in-site Effects toggle itself, and
+   * every call is guarded because tools/smoke.mjs runs this file against a stub document.
+   */
+  function bumpXP() {
+    var body = typeof document !== "undefined" ? document.body : null;
+    if (!body || (body.classList && body.classList.contains("cc-reduced-effects"))) return;
+    if (typeof global.matchMedia !== "function") return;
+    if (global.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var mount = document.getElementById("cc-progress-strip");
+    var xp = mount && typeof mount.querySelector === "function" ? mount.querySelector("[data-xp]") : null;
+    if (!xp || typeof xp.animate !== "function") return;
+    xp.animate([{ transform: "translateY(-4px)" }, { transform: "none" }], {
+      duration: 300,
+      easing: "cubic-bezier(0.16, 1, 0.3, 1)"
+    });
   }
 
   /** The per-domain progress path, into #cc-progress-path if the page has one. */
@@ -210,7 +236,11 @@ var CC_PROGRESS = (function (global) {
       .map(function (domain) {
         var done = domainCompletion(domain.number);
         var pct = done.total ? Math.round((done.done / done.total) * 100) : 0;
-        var objectives = objectiveCompletion(domain.number)
+        var objectiveList = objectiveCompletion(domain.number);
+        var complete = objectiveList.filter(function (objective) {
+          return objective.total > 0 && objective.done >= objective.total;
+        }).length;
+        var objectives = objectiveList
           .map(function (objective) {
             var label = objective.id + " " + objective.title + ": " + objective.done + " of " + objective.total;
             return (
@@ -231,7 +261,10 @@ var CC_PROGRESS = (function (global) {
           '<div class="mt-2 h-2 rounded" style="background:var(--cc-surface-raised)">' +
           '<div class="h-2 rounded" style="width:' + pct + '%;background:var(--cc-accent)"></div>' +
           "</div>" +
-          '<ul class="mt-2 text-sm list-disc pl-5 space-y-1">' + objectives + "</ul>" +
+          '<details class="mt-2 text-sm"><summary class="cursor-pointer">Objectives (' +
+          complete + " of " + objectiveList.length + " complete)</summary>" +
+          '<ul class="mt-2 list-disc pl-5 space-y-1">' + objectives + "</ul>" +
+          "</details>" +
           "</li>"
         );
       })

@@ -22,7 +22,8 @@
     selected: null,
     submitted: false,
     correctCount: 0,
-    answeredCount: 0
+    answeredCount: 0,
+    xpGained: 0
   };
 
   var el = {};
@@ -93,6 +94,10 @@
     return match ? " \u2014 " + match.title : "";
   }
 
+  function icon(n) {
+    return (global.CC_ICONS && global.CC_ICONS[n]) || "";
+  }
+
   function announce(message) {
     if (el.live) el.live.textContent = message;
   }
@@ -151,6 +156,11 @@
 
     el.root.innerHTML =
       '<div class="cc-card p-5">' +
+      '<div class="cc-lesson-bar" aria-hidden="true"><span style="width:' +
+      Math.round((state.index / state.queue.length) * 100) +
+      "%;--from:" +
+      Math.round((Math.max(0, state.index - 1) / state.queue.length) * 100) +
+      '%"></span></div>' +
       '<p class="cc-meta">Question ' +
       (state.index + 1) +
       " of " +
@@ -170,21 +180,26 @@
       '<ul class="space-y-2 list-none p-0" data-options role="group" aria-labelledby="cc-question-stem">' +
       optionsHTML +
       "</ul>" +
-      '<p class="mt-4" data-verdict></p>' +
       '<div class="mt-3 hidden" data-rule hidden></div>' +
       '<div class="mt-2 hidden" data-sources hidden></div>' +
-      '<div class="mt-4 flex gap-2">' +
-      '<button type="button" class="cc-btn" data-action="submit" disabled>Submit (Enter)</button>' +
-      '<button type="button" class="cc-btn cc-btn--ghost hidden" data-action="next" hidden>Next (Enter)</button>' +
-      "</div>" +
       '<p class="mt-3 text-sm" style="color:var(--cc-text-muted)">Press 1\u2013' +
       item.options.length +
       " to choose an answer, Enter to submit, then Enter again for the next question.</p>" +
+      /* The bottom feedback sheet: sticky and opaque, holding the verdict and the two buttons. */
+      '<div class="cc-sheet" data-sheet>' +
+      '<div class="cc-sheet-verdict"><span data-verdict-icon aria-hidden="true"></span><p data-verdict></p></div>' +
+      '<div class="cc-sheet-actions">' +
+      '<button type="button" class="cc-btn" data-action="submit" disabled>Submit (Enter)</button>' +
+      '<button type="button" class="cc-btn cc-btn--ghost hidden" data-action="next" hidden>Next (Enter)</button>' +
+      "</div>" +
+      "</div>" +
       "</div>";
 
     el.submit = el.root.querySelector('[data-action="submit"]');
     el.next = el.root.querySelector('[data-action="next"]');
     el.verdict = el.root.querySelector("[data-verdict]");
+    el.verdictIcon = el.root.querySelector("[data-verdict-icon]");
+    el.sheet = el.root.querySelector("[data-sheet]");
     el.rule = el.root.querySelector("[data-rule]");
     el.sources = el.root.querySelector("[data-sources]");
 
@@ -227,11 +242,22 @@
 
       button.disabled = true;
       button.setAttribute("data-state", right ? "correct" : "incorrect");
+      /* Colour never alone: the right answer and the chosen one also get an icon and a label. */
+      if (right || option.key === state.selected) {
+        button.insertAdjacentHTML(
+          "beforeend",
+          '<span class="cc-option-verdict">' +
+            icon(right ? "check" : "cross") +
+            (right ? "Correct answer" : "Your answer") +
+            "</span>"
+        );
+      }
 
       box.className = "cc-explanation " + (right ? "cc-explanation--correct" : "cc-explanation--incorrect");
       box.hidden = false;
       box.innerHTML =
         "<strong>" +
+        icon(right ? "check" : "cross") +
         escapeHTML(option.key) +
         " \u2014 " +
         (right ? "correct" : "incorrect") +
@@ -240,7 +266,9 @@
         escapeHTML(option.explanation);
     });
 
-    el.verdict.className = isCorrect ? "mt-4 cc-verdict--correct" : "mt-4 cc-verdict--incorrect";
+    el.verdict.className = "cc-verdict " + (isCorrect ? "cc-verdict--correct" : "cc-verdict--incorrect");
+    el.sheet.setAttribute("data-state", isCorrect ? "correct" : "incorrect");
+    el.verdictIcon.innerHTML = icon(isCorrect ? "check" : "cross");
     el.verdict.textContent = isCorrect
       ? "Correct. " + item.answer + " is the right answer."
       : "Incorrect. You chose " + state.selected + "; the right answer is " + item.answer + ".";
@@ -282,7 +310,8 @@
     CC_STORE.recordAnswer(item, isCorrect);
     if (global.CC_PROGRESS && typeof global.CC_PROGRESS.recordAnswer === "function") {
       /* XP, the daily streak and hearts. The streak cue, if any, is played by progress.js. */
-      global.CC_PROGRESS.recordAnswer(item, isCorrect);
+      var res = global.CC_PROGRESS.recordAnswer(item, isCorrect);
+      if (res && typeof res === "object" && typeof res.xpGained === "number") state.xpGained += res.xpGained;
     }
     if (global.CC_SOUND && typeof global.CC_SOUND.play === "function") {
       global.CC_SOUND.play(isCorrect ? "correct" : "incorrect");
@@ -319,6 +348,9 @@
     var pct = state.answeredCount
       ? Math.round((state.correctCount / state.answeredCount) * 100)
       : 0;
+    var days = global.CC_PROGRESS && typeof global.CC_PROGRESS.state === "function"
+      ? global.CC_PROGRESS.state().days
+      : null;
     el.root.innerHTML =
       '<div class="cc-card p-5">' +
       '<h2 class="text-xl font-bold mb-2">Set complete</h2>' +
@@ -329,6 +361,21 @@
       "</strong> correctly (" +
       pct +
       "%).</p>" +
+      /* Lesson-complete celebration: the score large, then three hairline-divided stat cells. */
+      '<div class="cc-celebrate">' +
+      '<p class="cc-title">' +
+      state.correctCount +
+      " / " +
+      state.answeredCount +
+      "</p>" +
+      '<dl class="cc-stats mt-4">' +
+      '<div><dt class="cc-meta">Accuracy</dt><dd>' + pct + "%</dd></div>" +
+      '<div><dt class="cc-meta">XP this set</dt><dd>+' + state.xpGained + "</dd></div>" +
+      (typeof days === "number"
+        ? '<div><dt class="cc-meta">Streak</dt><dd>' + days + (days === 1 ? " day" : " days") + " in a row</dd></div>"
+        : "") +
+      "</dl>" +
+      "</div>" +
       '<div class="flex flex-wrap gap-2">' +
       '<a class="cc-btn" href="' +
       escapeHTML(global.location.pathname + global.location.search) +

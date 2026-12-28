@@ -322,6 +322,12 @@
     var mount = document.getElementById("cc-domains");
     if (!mount || !global.CC_OUTLINE || !global.CC_BANK) return;
 
+    var progress = global.CC_PROGRESS && typeof global.CC_PROGRESS.domainCompletion === "function"
+      ? global.CC_PROGRESS
+      : null;
+
+    /* A path: one node per domain, the domain number as its marker (ink-filled once every
+     * question has been answered correctly), a completion bar, and the ways into the domain. */
     mount.innerHTML = global.CC_OUTLINE.map(function (domain) {
       var items = global.CC_BANK.byDomain(domain.number).length;
       var newTag = domain.newIn2026
@@ -330,9 +336,23 @@
       var start = items > 0
         ? '<a class="cc-btn" href="quiz.html?domain=' + domain.number + '">Start domain ' + domain.number + ' quiz</a>'
         : '<span class="cc-meta">No questions yet</span>';
+      var quick = items > 0
+        ? '<a class="cc-btn cc-btn--ghost" href="quiz.html?domain=' + domain.number + '&amp;limit=10">Quick 10' +
+          '<span class="cc-sr-only"> from domain ' + domain.number + "</span></a>"
+        : "";
+      var done = progress ? progress.domainCompletion(domain.number) : null;
+      var pct = done && done.total ? Math.round((done.done / done.total) * 100) : 0;
+      var bar = done
+        ? '<div class="cc-path-progress">' +
+          '<div class="cc-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+          '<span class="cc-meta">' + pct + "% done</span>" +
+          "</div>"
+        : "";
 
       return (
-        '<li class="cc-card p-4">' +
+        '<li class="cc-path-node' + (done && done.total > 0 && done.done >= done.total ? " cc-path-node--done" : "") + '">' +
+        '<span class="cc-path-marker" aria-hidden="true">' + domain.number + "</span>" +
+        '<div class="cc-card p-4">' +
         '<h3 class="text-lg font-semibold">Domain ' +
         domain.number +
         " \u2014 " +
@@ -347,11 +367,14 @@
         " authored \u00b7 " +
         domain.objectives.length +
         " objectives</p>" +
+        bar +
         '<div class="flex flex-wrap gap-2 items-center">' +
         start +
         '<a class="cc-btn cc-btn--ghost" href="learn.html?domain=' +
         domain.number +
         '">Learn this domain</a>' +
+        quick +
+        "</div>" +
         "</div>" +
         "</li>"
       );
