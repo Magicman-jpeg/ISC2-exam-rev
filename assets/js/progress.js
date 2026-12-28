@@ -11,6 +11,11 @@
  * an encouraging note, and nothing is ever gated on them. The exam is in days, not weeks; a
  * study tool that blocks study is a bug.
  *
+ * Hearts in MOCK MODE: there are none. A mock is a full paper that has to run to its own end, so
+ * mock.js calls recordAnswer(item, isCorrect, { hearts: false }) and the heart count is left
+ * untouched for the whole sitting. XP and the daily streak still accrue, because sitting a paper is
+ * study. Hearts stay a lesson-level signal and never a reason a mock ends early.
+ *
  * Page contract (all optional mounts): #cc-progress-strip (XP / streak / hearts),
  * #cc-progress-path (per-domain objective completion), #cc-review-entry ("Review mistakes (N)").
  */
@@ -71,8 +76,12 @@ var CC_PROGRESS = (function (global) {
   /**
    * Record one answered item. Returns { xp, xpGained, hearts, heartsRefilled, run, runBonus,
    * days, streakAdvanced } so a caller can celebrate without re-reading the store.
+   *
+   * options.hearts === false leaves the heart count alone, which is what mock.js passes: hearts are
+   * a lesson signal and a full paper must not be shortened or coloured by them.
    */
-  function recordAnswer(item, isCorrect) {
+  function recordAnswer(item, isCorrect, options) {
+    var trackHearts = !(options && options.hearts === false);
     var next = state();
     var result = {
       xpGained: 0,
@@ -99,11 +108,13 @@ var CC_PROGRESS = (function (global) {
       }
     } else {
       next.run = 0;
-      next.hearts -= 1;
-      if (next.hearts <= 0) {
-        /* Non-punitive refill: never a lockout, never a wait. */
-        next.hearts = MAX_HEARTS;
-        result.heartsRefilled = true;
+      if (trackHearts) {
+        next.hearts -= 1;
+        if (next.hearts <= 0) {
+          /* Non-punitive refill: never a lockout, never a wait. */
+          next.hearts = MAX_HEARTS;
+          result.heartsRefilled = true;
+        }
       }
     }
 

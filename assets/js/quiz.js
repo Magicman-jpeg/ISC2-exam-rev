@@ -162,10 +162,12 @@
       newTag +
       managerTag +
       "</p>" +
-      '<h2 class="cc-stem text-lg font-semibold mt-2 mb-4">' +
+      '<h2 class="cc-stem text-lg font-semibold mt-2 mb-4" id="cc-question-stem">' +
       escapeHTML(item.stem) +
       "</h2>" +
-      '<ul class="space-y-2 list-none p-0" data-options>' +
+      /* One four-way choice, not four independent toggles: the group is labelled by the stem so a
+       * screen reader reads the question before the options. */
+      '<ul class="space-y-2 list-none p-0" data-options role="group" aria-labelledby="cc-question-stem">' +
       optionsHTML +
       "</ul>" +
       '<p class="mt-4" data-verdict></p>' +

@@ -22,7 +22,9 @@ local storage.
   five domains by their official weights, with sleep and breaks scheduled explicitly.
 - A **missed-question review queue**: a wrong answer joins it, and leaves only after you answer that
   question correctly twice in a row.
-- XP, a daily streak and non-punitive hearts; WebAudio feedback cues with a persisted mute toggle.
+- XP, a daily streak and non-punitive hearts (a mock earns XP and streak but spends no hearts: a full
+  paper always runs to its own end); WebAudio feedback cues with a persisted mute toggle, and an
+  **Effects on/off** toggle in the header that damps the decorative glow without changing OS settings.
 - Keyboard-operable quiz (1–5 to choose, Enter to submit then advance), visible focus, verdicts
   announced through an `aria-live` region, and `prefers-reduced-motion` / `prefers-reduced-transparency`
   respected.
@@ -134,8 +136,9 @@ node tools/smoke.mjs           # cross-page integration checks
 The validator enforces unique ids, the id/domain match, an `objectiveRef` that exists in
 `data/outline.js`, a non-empty stem, 4–5 options with unique keys, **a non-empty explanation on every
 option including the correct one**, exactly one answer matching an option key, at least one
-`sourceNotes` entry with a url, label and allowed freshness, the 30-word claim limit, and the allowed
-tag and difficulty values. To prove it bites, blank one option's `explanation` and run it: it exits
+`sourceNotes` entry with a url, label and allowed freshness, the 30-word claim limit, the allowed
+tag and difficulty values, and the size floors: **at least 30 items per domain and 150 in total**,
+naming the offending domain and its file when one falls short. To prove it bites, blank one option's `explanation` and run it: it exits
 non-zero naming the item and the option, then restore the file.
 
 `tools/smoke.mjs` covers what breaks when separately built pieces meet, and nothing else: every
@@ -143,8 +146,11 @@ non-zero naming the item and the option, then restore the file.
 loaded before it, all five domains have items and every objective the learn page links to has
 practice, the mock can draw a full unique 125-item form at the official weights with all five domains
 represented, the 700/1000 constants are still in place, the drill has its 25 rule-explained items
-across all five domains, the sound preference defaults ON and survives a reload, and an item enters
-the missed queue on a wrong answer and retires only after two correct ones. To prove it bites, delete
+across all five domains, the sound preference defaults ON and survives a reload, an item enters
+the missed queue on a wrong answer and retires only after two correct ones, and a mock that runs out
+of time at question 90 queues only the questions actually answered wrongly — the 35 unreached items
+stay out of the review queue and the per-domain counters, score as not-correct on the 1000-point
+scale, and spend no hearts. To prove it bites, delete
 one `<script src>` line from a page and run it. It does **not** check rendering, layout, contrast or
 focus order — those still need the browser walk below.
 
@@ -189,6 +195,13 @@ across every domain. Anything published before that date describes a different e
 carries the warning in three places — a non-dismissible one-line banner at the top of every page, a
 per-source freshness badge on `sources.html`, and a "New in the Sept 2026 outline" tag on the affected
 objectives and questions.
+
+The **previous** weights were **26 / 10 / 22 / 24 / 18** (Security Principles; BC, DR & IR Concepts;
+Access Controls Concepts; Network Security; Security Operations), confirmed against the
+[ISC2 CC exam outline page](https://www.isc2.org/certifications/cc/cc-certification-exam-outline) and
+a secondary [CC study guide](https://certstud.com/certifications/isc2/cc/study-guide); the
+26 / 10 / 13 / 24 / 27 figures that `docs/BRIEF-ADDENDUM.md` carried matched no published outline and
+were corrected there on 2026-12-28. Content from both sources was rephrased for licensing compliance.
 
 Stale among the sources in the original brief: the **QCSP lecture series** (four videos) and the
 **2022 Quizlet deck**, both `pre-2026-outline`. They teach the old weights, have no governance

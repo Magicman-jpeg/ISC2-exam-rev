@@ -50,7 +50,9 @@ Research guidance, in order of preference:
    automated fetching; use web search snippets, and secondary sources that quote the outline,
    to reconstruct the subtopic list.
 2. Reputable secondary study guides published after 1 September 2026, cross-checked against each
-   other. Discard anything describing the old weights (26 / 10 / 13 / 24 / 27).
+   other. Discard anything describing the old weights (26 / 10 / 22 / 24 / 18). *Corrected on
+   2026-12-28: this line originally read 26 / 10 / 13 / 24 / 27, which no published outline matches;
+   see README, "The 1 September 2026 outline change".*
 3. Vendor-neutral primary references for the underlying concepts (NIST publications for risk,
    incident response and zero trust; RFCs for networking) where a definition needs an
    authoritative anchor.
