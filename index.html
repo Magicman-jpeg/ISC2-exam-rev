@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISC2 CC revision · Home</title>
+<meta name="description" content="Original practice questions and explainers for the ISC2 Certified in Cybersecurity exam outline effective 1 September 2026.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="cc-skip-link" href="#main">Skip to main content</a>
+<div id="cc-chrome"></div>
+
+<main id="main" class="max-w-5xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold mb-1">Certified in Cybersecurity &mdash; revision</h1>
+  <p class="mb-6" style="color:var(--cc-text-muted)">
+    Built against the ISC2 CC exam outline effective 1 September 2026. Every question here is original,
+    written against the published objectives and attributed to its source.
+  </p>
+
+  <!-- Countdown to the exam (assets/js/schedule.js). -->
+  <div id="cc-countdown" class="mb-4"></div>
+
+  <!-- XP, daily streak and hearts (assets/js/progress.js). -->
+  <div id="cc-progress-strip" class="mb-4"></div>
+
+  <!-- The missed-question review queue (assets/js/progress.js). -->
+  <div id="cc-review-entry" class="mb-6"></div>
+
+  <!-- Exam technique and the bullet-by-bullet self-check (docs/EXAM-DAY-ADDENDUM.md). -->
+  <h2 class="text-xl font-bold mb-3">Before you drill the content</h2>
+  <ul class="space-y-3 list-none p-0 mb-8">
+    <li class="cc-card p-4">
+      <h3 class="text-lg font-semibold">Exam technique: BEST, MOST and FIRST</h3>
+      <p class="text-sm mb-3" style="color:var(--cc-text-muted)">
+        How ISC2 words a scenario question, the ordering rule that decides between two options that
+        both work, option elimination as a method, and how the adaptive exam behaves &mdash;
+        including that <strong>ending early does not mean failure</strong>.
+      </p>
+      <div class="flex flex-wrap gap-2 items-center">
+        <a class="cc-btn" href="exam.html">Read the technique guide</a>
+        <a class="cc-btn cc-btn--ghost" href="quiz.html?mode=managers">Start the manager's answer drill</a>
+      </div>
+    </li>
+    <li class="cc-card p-4">
+      <h3 class="text-lg font-semibold">One sentence per bullet</h3>
+      <p class="text-sm mb-3" style="color:var(--cc-text-muted)">
+        Walk the objective list line by line and rate whether you can explain each bullet in a single
+        sentence. The final-hours activity: it finds the gaps that practice questions hide.
+      </p>
+      <div class="flex flex-wrap gap-2 items-center">
+        <a class="cc-btn" href="selfcheck.html">Open the self-check</a>
+        <a class="cc-btn cc-btn--ghost" href="selfcheck.html?filter=weak">Only the shaky and unrated</a>
+      </div>
+    </li>
+  </ul>
+
+  <h2 class="text-xl font-bold mb-3">The five domains</h2>
+  <ul id="cc-domains" class="space-y-3 list-none p-0"></ul>
+
+  <h2 class="text-xl font-bold mt-8 mb-3">Your progress path</h2>
+  <p class="text-sm mb-3" style="color:var(--cc-text-muted)">
+    One line per objective: how many of its questions you have answered correctly at least once.
+    Follow the link to practise just that objective.
+  </p>
+  <ul id="cc-progress-path" class="space-y-3 list-none p-0"></ul>
+
+  <h2 class="text-xl font-bold mt-8 mb-3">Study schedule</h2>
+  <div id="cc-schedule"></div>
+
+  <h2 class="text-xl font-bold mt-8 mb-3">Other ways in</h2>
+  <ul class="list-disc pl-5 space-y-1">
+    <li><a class="underline" style="color:var(--cc-accent)" href="quiz.html">Mixed quiz across all domains</a></li>
+    <li><a class="underline" style="color:var(--cc-accent)" href="quiz.html?mode=missed">Review the questions you got wrong</a></li>
+    <li><a class="underline" style="color:var(--cc-accent)" href="quiz.html?mode=managers">BEST / MOST / FIRST drill</a></li>
+    <li><a class="underline" style="color:var(--cc-accent)" href="selfcheck.html">One-sentence-per-bullet self-check</a></li>
+    <li><a class="underline" style="color:var(--cc-accent)" href="mock.html">Timed mock exam</a></li>
+    <li><a class="underline" style="color:var(--cc-accent)" href="sources.html">Sources, and which of yours are out of date</a></li>
+  </ul>
+</main>
+
+<script src="data/outline.js"></script>
+<script src="assets/js/bank.js"></script>
+<script src="data/questions/d1.js"></script>
+<script src="data/questions/d2.js"></script>
+<script src="data/questions/d3.js"></script>
+<script src="data/questions/d4.js"></script>
+<script src="data/questions/d5.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/schedule.js"></script>
+<script>
+  renderChrome();
+  CC_SOUND.mount();
+  renderDomainList();
+  CC_PROGRESS.render();
+  CC_SCHEDULE.start();
+</script>
+</body>
+</html>

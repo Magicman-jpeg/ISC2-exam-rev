@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · ISC2 CC revision</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="cc-skip-link" href="#main">Skip to main content</a>
+<div id="cc-chrome"></div>
+
+<main id="main" class="max-w-5xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold mb-1">Sources and freshness</h1>
+  <p class="mb-5" style="color:var(--cc-text-muted)">
+    The ISC2 CC exam outline changed on <strong>1 September 2026</strong>: a new Security Governance
+    domain, new domain weights, cloud security inside the networking domain, and AI material across
+    every domain. Anything written before that date describes a different exam.
+  </p>
+
+  <h2 class="text-xl font-bold mb-2">What the badges mean</h2>
+  <ul class="list-none p-0 space-y-1 mb-5">
+    <li><span class="cc-tag cc-tag--current">current</span> Published on or after 1 September 2026.</li>
+    <li><span class="cc-tag cc-tag--pre-2026-outline">pre-2026-outline</span> Predates the current outline, so parts of it are now wrong.</li>
+    <li><span class="cc-tag cc-tag--unverified">unverified</span> Could not be fetched or cross-checked.</li>
+  </ul>
+
+  <div class="cc-card p-4 mb-5">
+    <h2 class="text-lg font-semibold mb-1">Your own material</h2>
+    <p>
+      The four QCSP lecture videos and the 2022 Quizlet deck are marked
+      <span class="cc-tag cc-tag--pre-2026-outline">pre-2026-outline</span>. They teach the old weights
+      (26 / 10 / 22 / 24 / 18), have no Security Governance domain, no cloud security in Domain 4,
+      and nothing on threat intelligence or quantum-resistant cryptography. Use them for the
+      unchanged fundamentals only.
+    </p>
+  </div>
+
+  <div class="cc-card p-4 mb-5">
+    <h2 class="text-lg font-semibold mb-1">
+      Legend: <span class="cc-tag cc-tag--new">New in the Sept 2026 outline</span>
+    </h2>
+    <p>
+      This tag appears on an objective in <a class="underline" style="color:var(--cc-accent)" href="learn.html">Learn</a>
+      and under a question in <a class="underline" style="color:var(--cc-accent)" href="quiz.html">Quiz</a> whenever the
+      material arrived with the outline effective 1 September 2026, so you can see at a glance that none of your
+      pre-September-2026 notes covers it. It is carried by the whole <strong>Security Governance</strong> domain, by the
+      AI material in every domain, and in Domain 5 by threat intelligence, threat actors, threat frameworks, data masking,
+      sanitization and quantum-resistant cryptography.
+    </p>
+  </div>
+
+  <div class="cc-card p-4 mb-5">
+    <h2 class="text-lg font-semibold mb-1">
+      Rows tagged <span class="cc-tag">candidate-opinion</span>
+    </h2>
+    <p class="mb-2">
+      Some rows below record what <strong>one candidate who recently passed the CC exam</strong> said
+      about a study resource. Those notes are that person's experience as reported to us, not our
+      assessment of the material, not an endorsement or a criticism, and not anything ISC2 confirms.
+      We did not evaluate any of them, and none of the content on this site was written from them.
+    </p>
+    <p>
+      The same account is the only source for the exam-day behaviour described on
+      <a class="underline" style="color:var(--cc-accent)" href="exam.html">Exam technique</a>,
+      where every claim from it carries a
+      <span class="cc-tag cc-tag--unverified">candidate account</span> or
+      <span class="cc-tag cc-tag--unverified">hearsay, unconfirmed</span> badge. The official
+      mechanics &mdash; 100 to 125 items, 2 hours, 700 out of 1000 to pass &mdash; come from the
+      outline and are badged separately.
+    </p>
+  </div>
+
+  <h2 class="text-xl font-bold mb-2">Subtopics the research could not confirm</h2>
+  <p class="mb-3" style="color:var(--cc-text-muted)">
+    The official outline page blocks automated fetching, so the subtopic detail on this site was reconstructed from
+    search snippets and post-September-2026 secondary guides. The objectives below carry
+    <code>confidence: "uncertain"</code> in <code>data/outline.js</code>, and this list is generated from those flags.
+    Questions written against them are phrased to stand without the subdomain number.
+  </p>
+  <ul id="cc-uncertain" class="space-y-3 list-none p-0 mb-5"></ul>
+
+  <h2 class="text-xl font-bold mb-3">Every source</h2>
+  <ul id="cc-sources" class="space-y-3 list-none p-0"></ul>
+
+  <div class="cc-card p-4 mt-6">
+    <h2 class="text-lg font-semibold mb-1">Content integrity and licensing</h2>
+    <p class="mb-2">
+      Every question on this site is original, written from the published exam objectives. Nothing is
+      copied or reworded from question dumps, flash-card decks, or any source that may reproduce real
+      exam items; the dump repository listed above was deliberately excluded for that reason.
+    </p>
+    <p>
+      Factual claims are attributed inline with a link and a freshness badge. No source is quoted
+      beyond short factual labels &mdash; never more than 30 consecutive words from any single source
+      anywhere on this site. Where a source's wording could not be used, the content was rephrased in
+      our own words for licensing compliance. Subtopics that the research could not confirm are
+      marked uncertain in <code>data/outline.js</code> rather than presented as fact.
+    </p>
+  </div>
+</main>
+
+<script src="data/outline.js"></script>
+<script src="data/sources.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/sound.js"></script>
+<script>
+  renderChrome();
+  CC_SOUND.mount();
+  renderUncertainSubtopics();
+  renderSources();
+</script>
+</body>
+</html>

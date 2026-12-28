@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock exam · ISC2 CC revision</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="cc-skip-link" href="#main">Skip to main content</a>
+<div id="cc-chrome"></div>
+
+<main id="main" class="max-w-3xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold mb-1">Timed mock exam</h1>
+  <p class="mb-4" style="color:var(--cc-text-muted)">
+    125 questions drawn at the official domain weights, 120 minutes, scored out of 1000 with the pass
+    mark at 700.
+  </p>
+
+  <div class="cc-card p-4 mb-4">
+    <h2 class="text-base font-semibold mb-1">How this differs from the real exam</h2>
+    <p class="text-sm">
+      The real CC exam is <strong>computerized adaptive testing</strong>: it picks each next question
+      from how you answered the previous ones and reports a scaled score, which is why two candidates
+      can see different numbers of questions and why the score is not a straight percentage. This mock
+      is a fixed 125-item form, so it <strong>approximates that scale rather than reproducing it</strong>
+      &mdash; treat the number as a progress signal, not a prediction. The real exam is
+      <strong>100&ndash;125 items in 2 hours, passing at 700 out of 1000</strong>
+      (<a class="underline" style="color:var(--cc-accent)" href="https://www.isc2.org/Certifications/CC/Certification-Exam-Outline" rel="noopener noreferrer" target="_blank">ISC2 CC exam outline</a>).
+    </p>
+  </div>
+
+  <!-- Score, verdicts and question changes are announced here for screen readers. -->
+  <div id="cc-live" class="cc-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="cc-mock"></div>
+</main>
+
+<script src="data/outline.js"></script>
+<script src="assets/js/bank.js"></script>
+<script src="data/questions/d1.js"></script>
+<script src="data/questions/d2.js"></script>
+<script src="data/questions/d3.js"></script>
+<script src="data/questions/d4.js"></script>
+<script src="data/questions/d5.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/mock.js"></script>
+<script>
+  renderChrome();
+  CC_SOUND.mount();
+  CC_MOCK.init();
+</script>
+</body>
+</html>
