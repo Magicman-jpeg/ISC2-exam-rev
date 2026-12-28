@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock exam · ISC2 CC revision</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="cc-skip-link" href="#main">Skip to main content</a>
+<div id="cc-chrome"></div>
+
+<main id="main" class="max-w-3xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold mb-1">Timed mock exam</h1>
+  <p class="mb-5" style="color:var(--cc-text-muted)">
+    125 questions drawn at the official domain weights, 120 minutes, scored out of 1000 with the pass
+    mark at 700. The real exam is adaptive, so a fixed form like this only approximates the scale.
+  </p>
+
+  <div class="cc-card p-5">
+    <h2 class="text-lg font-semibold mb-2">The mock opens once the bank is big enough</h2>
+    <p class="mb-3">
+      The timed form arrives with a later feature, and it needs a fuller question bank to draw a
+      realistic paper. Practise by domain in the meantime.
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a class="cc-btn" href="index.html">Practise by domain</a>
+      <a class="cc-btn cc-btn--ghost" href="quiz.html?mode=missed">Review mistakes</a>
+    </div>
+  </div>
+
+  <!-- Mock mount; assets/js/mock.js is wired in a later feature. -->
+  <div id="cc-mock" class="mt-6"></div>
+</main>
+
+<script src="data/outline.js"></script>
+<script src="assets/js/bank.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script>
+  renderChrome();
+</script>
+</body>
+</html>

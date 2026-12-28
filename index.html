@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISC2 CC revision · Home</title>
+<meta name="description" content="Original practice questions and explainers for the ISC2 Certified in Cybersecurity exam outline effective 1 September 2026.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="cc-skip-link" href="#main">Skip to main content</a>
+<div id="cc-chrome"></div>
+
+<main id="main" class="max-w-5xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold mb-1">Certified in Cybersecurity &mdash; revision</h1>
+  <p class="mb-6" style="color:var(--cc-text-muted)">
+    Built against the ISC2 CC exam outline effective 1 September 2026. Every question here is original,
+    written against the published objectives and attributed to its source.
+  </p>
+
+  <h2 class="text-xl font-bold mb-3">The five domains</h2>
+  <ul id="cc-domains" class="space-y-3 list-none p-0"></ul>
+
+  <h2 class="text-xl font-bold mt-8 mb-3">Other ways in</h2>
+  <ul class="list-disc pl-5 space-y-1">
+    <li><a class="underline" style="color:var(--cc-accent)" href="quiz.html">Mixed quiz across all domains</a></li>
+    <li><a class="underline" style="color:var(--cc-accent)" href="quiz.html?mode=missed">Review the questions you got wrong</a></li>
+    <li><a class="underline" style="color:var(--cc-accent)" href="mock.html">Timed mock exam</a></li>
+    <li><a class="underline" style="color:var(--cc-accent)" href="sources.html">Sources, and which of yours are out of date</a></li>
+  </ul>
+</main>
+
+<script src="data/outline.js"></script>
+<script src="assets/js/bank.js"></script>
+<script src="data/questions/d1.js"></script>
+<script src="data/questions/d2.js"></script>
+<script src="data/questions/d3.js"></script>
+<script src="data/questions/d4.js"></script>
+<script src="data/questions/d5.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script>
+  renderChrome();
+  renderDomainList();
+</script>
+</body>
+</html>

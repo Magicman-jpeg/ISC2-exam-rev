@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · ISC2 CC revision</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="cc-skip-link" href="#main">Skip to main content</a>
+<div id="cc-chrome"></div>
+
+<main id="main" class="max-w-5xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold mb-1">Sources and freshness</h1>
+  <p class="mb-5" style="color:var(--cc-text-muted)">
+    The ISC2 CC exam outline changed on <strong>1 September 2026</strong>: a new Security Governance
+    domain, new domain weights, cloud security inside the networking domain, and AI material across
+    every domain. Anything written before that date describes a different exam.
+  </p>
+
+  <h2 class="text-xl font-bold mb-2">What the badges mean</h2>
+  <ul class="list-none p-0 space-y-1 mb-5">
+    <li><span class="cc-tag cc-tag--current">current</span> Published on or after 1 September 2026.</li>
+    <li><span class="cc-tag cc-tag--pre-2026-outline">pre-2026-outline</span> Predates the current outline, so parts of it are now wrong.</li>
+    <li><span class="cc-tag cc-tag--unverified">unverified</span> Could not be fetched or cross-checked.</li>
+  </ul>
+
+  <div class="cc-card p-4 mb-5">
+    <h2 class="text-lg font-semibold mb-1">Your own material</h2>
+    <p>
+      The four QCSP lecture videos and the 2022 Quizlet deck are marked
+      <span class="cc-tag cc-tag--pre-2026-outline">pre-2026-outline</span>. They teach the old weights
+      (26 / 10 / 22 / 24 / 18), have no Security Governance domain, no cloud security in Domain 4,
+      and nothing on threat intelligence or quantum-resistant cryptography. Use them for the
+      unchanged fundamentals only.
+    </p>
+  </div>
+
+  <h2 class="text-xl font-bold mb-3">Every source</h2>
+  <ul id="cc-sources" class="space-y-3 list-none p-0"></ul>
+
+  <div class="cc-card p-4 mt-6">
+    <h2 class="text-lg font-semibold mb-1">Content integrity and licensing</h2>
+    <p class="mb-2">
+      Every question on this site is original, written from the published exam objectives. Nothing is
+      copied or reworded from question dumps, flash-card decks, or any source that may reproduce real
+      exam items; the dump repository listed above was deliberately excluded for that reason.
+    </p>
+    <p>
+      Factual claims are attributed inline with a link and a freshness badge. No source is quoted
+      beyond short factual labels &mdash; never more than 30 consecutive words from any single source
+      anywhere on this site. Where a source's wording could not be used, the content was rephrased in
+      our own words for licensing compliance. Subtopics that the research could not confirm are
+      marked uncertain in <code>data/outline.js</code> rather than presented as fact.
+    </p>
+  </div>
+</main>
+
+<script src="data/sources.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script>
+  renderChrome();
+  renderSources();
+</script>
+</body>
+</html>

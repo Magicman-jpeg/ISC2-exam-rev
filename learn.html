@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn · ISC2 CC revision</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="cc-skip-link" href="#main">Skip to main content</a>
+<div id="cc-chrome"></div>
+
+<main id="main" class="max-w-3xl mx-auto px-4 py-6">
+  <h1 class="text-2xl font-bold mb-1">Learn</h1>
+  <p class="mb-5" style="color:var(--cc-text-muted)">
+    Concept explainer, then a worked example, then practice, then a domain checkpoint &mdash; one path
+    per domain, written for someone meeting the topic for the first time.
+  </p>
+
+  <div class="cc-card p-5">
+    <h2 class="text-lg font-semibold mb-2">Explainers are still being written</h2>
+    <p class="mb-3">
+      The domain explainers land with the content features. The question bank and the quiz engine
+      work now, so you can start practising straight away.
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a class="cc-btn" href="quiz.html">Start a mixed quiz</a>
+      <a class="cc-btn cc-btn--ghost" href="index.html">See the five domains</a>
+    </div>
+  </div>
+
+  <!-- Explainer mount; data/explainers/dN.js and assets/js/learn.js are wired in a later feature. -->
+  <div id="cc-learn" class="mt-6"></div>
+</main>
+
+<script src="data/outline.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script>
+  renderChrome();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/*
+ * assets/js/chrome.js — the shared page chrome: staleness banner + header nav.
+ *
+ * Every page calls renderChrome() once. The banner is rendered first, in the normal document
+ * flow above the page heading, so keyboard users reach it and screen readers read it in order.
+ * It has no close control by design (plan A3): the whole point is that it cannot be dismissed
+ * and forgotten between study sessions.
+ */
+(function (global) {
+  "use strict";
+
+  var NAV = [
+    { href: "index.html", label: "Home" },
+    { href: "learn.html", label: "Learn" },
+    { href: "quiz.html", label: "Quiz" },
+    { href: "mock.html", label: "Mock exam" },
+    { href: "sources.html", label: "Sources" }
+  ];
+
+  function currentPage() {
+    var path = global.location.pathname;
+    var file = path.substring(path.lastIndexOf("/") + 1);
+    return file === "" ? "index.html" : file;
+  }
+
+  function bannerHTML() {
+    return (
+      '<div class="cc-staleness-banner" role="note" data-cc-banner="staleness">' +
+      '<p class="max-w-5xl mx-auto">' +
+      "<strong>Outline changed on 1 September 2026.</strong> " +
+      "Some of your own study material predates it and is now partly wrong \u2014 " +
+      '<a href="sources.html">see which sources are stale</a>.' +
+      "</p>" +
+      "</div>"
+    );
+  }
+
+  function headerHTML(page) {
+    var links = NAV.map(function (item) {
+      var current = item.href === page ? ' aria-current="page"' : "";
+      return '<a href="' + item.href + '"' + current + ">" + item.label + "</a>";
+    }).join("");
+
+    return (
+      '<header class="cc-header">' +
+      '<div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center gap-x-4 gap-y-2">' +
+      '<a href="index.html" class="font-bold tracking-tight text-lg">CC Revision</a>' +
+      '<nav class="cc-nav flex flex-wrap items-center gap-1 text-sm" aria-label="Main">' +
+      links +
+      "</nav>" +
+      '<div class="ml-auto" id="cc-sound-mount"></div>' +
+      "</div>" +
+      "</header>"
+    );
+  }
+
+  /**
+   * Inject the staleness banner and the header into #cc-chrome (or the top of <body>).
+   * Safe to call once per page load; a second call replaces the existing chrome.
+   */
+  function renderChrome() {
+    var mount = document.getElementById("cc-chrome");
+    if (!mount) {
+      mount = document.createElement("div");
+      mount.id = "cc-chrome";
+      document.body.insertBefore(mount, document.body.firstChild);
+    }
+    mount.innerHTML = bannerHTML() + headerHTML(currentPage());
+    return mount;
+  }
+
+  function escapeHTML(value) {
+    return String(value === undefined || value === null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /**
+   * Render the five-domain path into #cc-domains: weight, authored item count and a link that
+   * starts that domain's quiz. Needs data/outline.js and assets/js/bank.js on the page.
+   */
+  function renderDomainList() {
+    var mount = document.getElementById("cc-domains");
+    if (!mount || !global.CC_OUTLINE || !global.CC_BANK) return;
+
+    mount.innerHTML = global.CC_OUTLINE.map(function (domain) {
+      var items = global.CC_BANK.byDomain(domain.number).length;
+      var newTag = domain.newIn2026
+        ? ' <span class="cc-tag cc-tag--new">New in the Sept 2026 outline</span>'
+        : "";
+      var start = items > 0
+        ? '<a class="cc-btn" href="quiz.html?domain=' + domain.number + '">Start domain ' + domain.number + ' quiz</a>'
+        : '<span class="cc-tag">No questions yet</span>';
+
+      return (
+        '<li class="cc-card p-4">' +
+        '<h3 class="text-lg font-semibold">Domain ' +
+        domain.number +
+        " \u2014 " +
+        escapeHTML(domain.title) +
+        newTag +
+        "</h3>" +
+        '<p class="text-sm mb-3" style="color:var(--cc-text-muted)">' +
+        domain.weight +
+        "% of the exam \u00b7 " +
+        items +
+        (items === 1 ? " question" : " questions") +
+        " authored \u00b7 " +
+        domain.objectives.length +
+        " objectives</p>" +
+        '<div class="flex flex-wrap gap-2 items-center">' +
+        start +
+        '<a class="cc-btn cc-btn--ghost" href="learn.html?domain=' +
+        domain.number +
+        '">Learn this domain</a>' +
+        "</div>" +
+        "</li>"
+      );
+    }).join("");
+  }
+
+  /**
+   * Render data/sources.js into #cc-sources, one row per source with its freshness badge.
+   * Needs data/sources.js on the page.
+   */
+  function renderSources() {
+    var mount = document.getElementById("cc-sources");
+    if (!mount || !global.CC_SOURCES) return;
+
+    mount.innerHTML = global.CC_SOURCES.map(function (source) {
+      return (
+        '<li class="cc-card p-4">' +
+        '<div class="flex flex-wrap items-baseline gap-2">' +
+        '<h3 class="text-lg font-semibold">' +
+        escapeHTML(source.title) +
+        "</h3>" +
+        '<span class="cc-tag cc-tag--' +
+        escapeHTML(source.freshness) +
+        '">' +
+        escapeHTML(source.freshness) +
+        "</span>" +
+        '<span class="cc-tag">' +
+        escapeHTML(source.use) +
+        "</span>" +
+        "</div>" +
+        '<p class="text-sm mt-1" style="color:var(--cc-text-muted)">' +
+        escapeHTML(source.kind) +
+        " \u00b7 " +
+        '<a class="underline" style="color:var(--cc-accent)" href="' +
+        escapeHTML(source.url) +
+        '" rel="noopener noreferrer" target="_blank">' +
+        escapeHTML(source.url) +
+        "</a></p>" +
+        '<p class="mt-2">' +
+        escapeHTML(source.note) +
+        "</p>" +
+        "</li>"
+      );
+    }).join("");
+  }
+
+  global.renderChrome = renderChrome;
+  global.renderDomainList = renderDomainList;
+  global.renderSources = renderSources;
+})(window);
