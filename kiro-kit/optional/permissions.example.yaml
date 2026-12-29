@@ -10,16 +10,56 @@
 
 rules:
   # Allow all capabilities, as requested.
-  - effect: allow
-    capabilities: ["*"]
+  - capability: all
+    effect: allow
 
   # Recommended to keep: allow-all gains nothing for normal work and these
   # paths expose credentials. You may delete them.
-  - effect: deny
-    paths:
-      - /root/.ssh/
-      - /root/.gnupg/
-      - /root/.docker/
-      - /root/.kube/
-      - /var/run/docker.sock
-      - /root/.bash_history
+  - capability: fs_read
+    match:
+      - "/root/.ssh/"
+    effect: deny
+  - capability: fs_write
+    match:
+      - "/root/.ssh/"
+    effect: deny
+  - capability: fs_read
+    match:
+      - "/root/.gnupg/"
+    effect: deny
+  - capability: fs_write
+    match:
+      - "/root/.gnupg/"
+    effect: deny
+  - capability: fs_read
+    match:
+      - "/root/.docker/"
+    effect: deny
+  - capability: fs_write
+    match:
+      - "/root/.docker/"
+    effect: deny
+  - capability: fs_read
+    match:
+      - "/root/.kube/"
+    effect: deny
+  - capability: fs_write
+    match:
+      - "/root/.kube/"
+    effect: deny
+  - capability: fs_read
+    match:
+      - "/var/run/docker.sock"
+    effect: deny
+  - capability: fs_write
+    match:
+      - "/var/run/docker.sock"
+    effect: deny
+  - capability: fs_read
+    match:
+      - "/root/.bash_history"
+    effect: deny
+  - capability: fs_write
+    match:
+      - "/root/.bash_history"
+    effect: deny
