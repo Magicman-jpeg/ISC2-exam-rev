@@ -1,0 +1,46 @@
+# Kiro user-level permissions: auto-allow everything, keep credentials locked.
+#
+# INSTALL (you do this, not the agent. Kiro blocks agents from writing here):
+#   macOS/Linux:  ~/.kiro/settings/permissions.yaml
+#   Windows:      %USERPROFILE%\.kiro\settings\permissions.yaml
+# This applies to every project. For one project only, use the custom agent
+# in autonomous.json instead.
+#
+# How Kiro evaluates this (https://kiro.dev/docs/permissions/):
+#   - The most restrictive effect wins: deny > ask > allow > evaluate.
+#   - Rule order and scope do not matter. A deny anywhere beats this allow.
+#   - "all" covers every capability except sandbox_network.
+#
+# Kiro still asks, whatever this file says, before writes to .git/, .vscode/,
+# *.code-workspace, and the agents, hooks, workflows and powers folders under
+# .kiro. Those are hardcoded and cannot be turned off.
+
+rules:
+  # Auto-allow every tool action: file reads and writes, shell, web, MCP,
+  # sub-agents, skills, powers.
+  - capability: all
+    effect: allow
+
+  # Recommended: block credential stores. Allowing them gains nothing for
+  # normal work, and a prompt injected through a web page or repo could
+  # otherwise read your keys. Delete these rules if you really need to.
+  - capability: filesystem
+    match:
+      - "~/.ssh/**"
+      - "~/.gnupg/**"
+      - "~/.aws/credentials"
+      - "~/.docker/config.json"
+      - "~/.kube/config"
+      - "**/*.pem"
+      - "**/*.key"
+    effect: deny
+
+  # Recommended: block commands that destroy data or escalate privilege.
+  - capability: shell
+    match:
+      - "rm -rf /*"
+      - "rm -rf ~*"
+      - "sudo *"
+      - "git push --force*"
+      - "git push -f*"
+    effect: deny

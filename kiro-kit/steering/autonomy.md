@@ -16,4 +16,4 @@ Everything else: proceed.
 
 ## What this does NOT do
 
-The agent will not edit its own permission files or widen its own sandbox access. That is a deliberate boundary. The user changes permissions in their own settings (see `optional/permissions.example.yaml`).
+The agent will not edit its own permission files or widen its own sandbox access. That is a deliberate boundary. The user changes permissions in their own settings (see `autonomy/README.md`).

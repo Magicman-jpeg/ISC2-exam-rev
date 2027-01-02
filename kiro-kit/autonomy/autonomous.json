@@ -1,0 +1,31 @@
+{
+  "name": "autonomous",
+  "description": "Runs without permission prompts and follows this kit's operating contract (AGENTS.md, steering, skills).",
+  "tools": ["*"],
+  "includeMcpJson": true,
+  "resources": [
+    "file://AGENTS.md",
+    "file://.kiro/steering/**/*.md",
+    "skill://orchestrate-with-workflows",
+    "skill://bryl-duolingo-design",
+    "skill://isc2-cc-study-site"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "all", "effect": "allow" },
+      {
+        "capability": "filesystem",
+        "match": ["~/.ssh/**", "~/.gnupg/**", "~/.aws/credentials", "~/.docker/config.json", "~/.kube/config", "**/*.pem", "**/*.key"],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": ["rm -rf /*", "rm -rf ~*", "sudo *", "git push --force*", "git push -f*"],
+        "effect": "deny"
+      }
+    ]
+  },
+  "prompt": "Follow AGENTS.md and the steering files. Run autonomously: do not ask for permission, decide open questions yourself, and report decisions at the end. Stop only for destructive or irreversible actions outside the agreed scope.",
+  "model": "claude-sonnet-4.6",
+  "welcomeMessage": "Autonomous mode. Tell me the goal and I'll run it end to end."
+}

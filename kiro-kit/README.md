@@ -8,7 +8,7 @@ A portable set of operating rules, playbooks and skills for running an orchestra
 2. Copy `kiro-kit/AGENTS.md` to the workspace root.
 3. Copy `kiro-kit/steering/*.md` to `.kiro/steering/`.
 4. Copy the folders in `kiro-kit/skills/` to `.kiro/skills/` (each folder keeps its `SKILL.md`).
-5. Start a new session. Optionally copy `reference/` into `docs/` so the design and brief files travel with the repo, and read `optional/permissions.example.yaml` if you want to change permissions yourself.
+5. Start a new session. Optionally copy `reference/` into `docs/` so the design and brief files travel with the repo. To stop permission prompts, follow `autonomy/README.md`.
 
 ## Install in Claude Code
 
@@ -34,5 +34,5 @@ A portable set of operating rules, playbooks and skills for running an orchestra
 | `reference/bryl-minimal-SKILL.md` | Upstream bryl-minimal design skill (MIT, attribution kept). |
 | `reference/REDESIGN-ADDENDUM.md` | Redesign amendment used mid-run. |
 | `reference/BRIEF-ADDENDUMS.md` | Brief and exam-day addenda from the original build. |
-| `optional/permissions.example.yaml` | Permission template you install yourself in your own settings. |
+| `autonomy/` | Auto-allow setup: `permissions.yaml`, an `autonomous` custom agent, Claude Code settings, and install steps. You install these yourself. |
 | `build-zip.sh` | Rebuilds `../kiro-kit.zip`. Safe to rerun. |
